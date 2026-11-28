@@ -58,14 +58,16 @@ ${REEL ? '.page{padding:280px 110px 420px 92px}.mid{zoom:1.14}.foot{bottom:330px
 .codeblock{font-family:"Mono",monospace;direction:ltr;text-align:left;white-space:pre;background:#0A131B;border:2px solid #2F4657;border-radius:16px;padding:26px 28px;font-size:29px;line-height:1.55;color:#F3EFE6}
 .codeblock b{color:#F2A541;font-weight:500}
 .q{background:#F2A541;color:#0E1A24;border-radius:28px;padding:48px 52px;font-size:60px;font-weight:700;line-height:1.4}
+.banner{position:absolute;left:92px;right:110px;bottom:450px;background:#F2A541;color:#0E1A24;font-weight:700;font-size:46px;text-align:center;border-radius:22px;padding:24px 28px}
 `;
 
 const arrow = '<svg viewBox="0 0 54 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M52 12H3M13 2 3 12l10 10"/></svg>';
 
-const shell = (tag, i, n, inner, last) => `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>
+const shell = (tag, i, n, inner, last, banner) => `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>
 <div class="grid"></div><div class="band"></div>
 <div class="page"><div class="top"><span class="tag">${tag}</span><span class="n">${String(i).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span></div>
 <div class="mid">${inner}</div></div>
+${banner ? `<style>.page{padding-bottom:600px}</style><div class="banner">${banner}</div>` : ''}
 <div class="foot"><span class="h"><img src="${LOGO}" alt="">${HANDLE}</span>${last ? '<span></span>' : `<span class="swipe">اسحب ${arrow}</span>`}</div>
 </body></html>`;
 
@@ -871,6 +873,7 @@ print(Counter(ips).most_common(5))</div><p class="note">جرّبه على سجل
   'launch': {
     tag: 'دورات ديسمبر',
     end: false,
+    banner: 'رابط التسجيل في البايو',
     slides: [
       `<h1>التسجيل <em>مفتوح</em></h1><p class="sub">دورات ديسمبر 2026 في الأمن السيبراني والشبكات والذكاء الاصطناعي</p>`,
       `<div class="big">01</div><h2>أساسيات الجاهزية السيبرانية</h2><p class="body">نقطة البداية لكل من يدخل المجال: مفاهيم الحماية، والمخاطر، والثغرات.</p>`,
@@ -939,6 +942,7 @@ print(score(<b>"Muscat@2026"</b>))</div><p class="note">لا تكتب كلمة �
   'course-ccna': {
     tag: 'دورات ديسمبر',
     end: false,
+    banner: 'رابط التسجيل في البايو',
     slides: [
       `<h1>الشبكات المتقدمة <em>CCNA</em></h1><p class="sub">دورة ديسمبر 2026، بالعربي وبمختبرات عملية</p>`,
       `<h2>لمن هذه الدورة؟</h2><p class="body">لطلاب التقنية، ومن يعمل في الدعم الفني، ولكل من يريد أساسًا قويًا في الشبكات قبل دخول الأمن السيبراني.</p>`,
@@ -965,7 +969,7 @@ print(score(<b>"Muscat@2026"</b>))</div><p class="note">لا تكتب كلمة �
     fs.mkdirSync(dir, { recursive: true });
     const n = set.slides.length;
     for (let i = 0; i < n; i++) {
-      await page.setContent(shell(set.tag, i + 1, n, set.slides[i], i === n - 1));
+      await page.setContent(shell(set.tag, i + 1, n, set.slides[i], i === n - 1, set.banner));
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: path.join(dir, `${name}-${String(i + 1).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 92 });
     }
