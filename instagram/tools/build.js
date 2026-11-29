@@ -67,7 +67,7 @@ const shell = (tag, i, n, inner, last, banner) => `<!doctype html><html lang="ar
 <div class="grid"></div><div class="band"></div>
 <div class="page"><div class="top"><span class="tag">${tag}</span><span class="n">${String(i).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span></div>
 <div class="mid">${inner}</div></div>
-${banner ? `<style>.page{padding-bottom:600px}</style><div class="banner">${banner}</div>` : ''}
+${banner ? (REEL ? `<style>.page{padding-bottom:600px}</style><div class="banner">${banner}</div>` : `<style>.page{padding-bottom:300px}.banner{bottom:150px}</style><div class="banner">${banner}</div>`) : ''}
 <div class="foot"><span class="h"><img src="${LOGO}" alt="">${HANDLE}</span>${last ? '<span></span>' : `<span class="swipe">اسحب ${arrow}</span>`}</div>
 </body></html>`;
 
