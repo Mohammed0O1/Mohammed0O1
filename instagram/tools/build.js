@@ -957,6 +957,64 @@ print(score(<b>"Muscat@2026"</b>))</div><p class="note">لا تكتب كلمة �
       `<div class="q">احجز مقعدك الآن</div><p class="sub">التفاصيل والرسوم في رابط البايو، أو واتساب <bdi dir="ltr" style="white-space:nowrap">7999 5041</bdi></p>`,
     ],
   },
+  'port-sec': {
+    tag: 'الشبكات · CCNA',
+    slides: [
+      `<h1>أمن منافذ <em>السويتش</em></h1><p class="sub">ميزة Port Security تمنع أي جهاز غريب من الاتصال بشبكتك</p>`,
+      `<h2>المشكلة</h2><p class="body">أي شخص يوصل لابتوب بمنفذ شبكة مفتوح في المكتب يصبح داخل شبكتك مباشرة.</p>`,
+      `<div class="big">01</div><h2>حدّد العدد</h2><p class="body">اسمح بعنوان MAC واحد أو اثنين فقط على كل منفذ.</p>`,
+      `<div class="big">02</div><h2>تعلّم تلقائي</h2><p class="body">خاصية sticky تحفظ عنوان الجهاز الأول وتثبته في الإعدادات.</p>`,
+      `<h2>الإعداد على سيسكو</h2><div class="codeblock"><b>interface</b> g0/1
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown</div><p class="note">جرّبها في Packet Tracer أو في مختبرك.</p>`,
+      `<h2>عند المخالفة</h2><p class="body">وضع shutdown يغلق المنفذ فورًا، و restrict يمنع الجهاز ويسجّل الحدث، و protect يمنعه بصمت.</p>`,
+      `<div class="q">أي وضع تختار لمنافذ مكتبك؟</div><p class="sub">اكتب إجابتك في التعليقات.</p>`,
+    ],
+  },
+  'soc-eng': {
+    tag: 'أساسيات الأمن السيبراني',
+    slides: [
+      `<h1>الهندسة <em>الاجتماعية</em></h1><p class="sub">المهاجم لا يخترق جهازك، بل يقنعك أنت</p>`,
+      `<div class="big">01</div><h2>انتحال الصفة</h2><p class="body">مكالمة من «الدعم الفني» تطلب رمز التحقق أو كلمة المرور.</p>`,
+      `<div class="big">02</div><h2>الإلحاح</h2><p class="body">رسالة تقول إن حسابك سيُغلق خلال ساعة إن لم تتصرف الآن.</p>`,
+      `<div class="big">03</div><h2>الطُعم</h2><p class="body">فلاشة «مفقودة» عند باب الشركة، أو رابط جائزة لم تشارك فيها.</p>`,
+      `<h2>القاعدة الذهبية</h2><p class="body">توقف، وتحقق من الطلب بقناة أخرى قبل أن تعطي أي معلومة. الجهات الرسمية لا تطلب رمز التحقق.</p>`,
+      `<div class="q">أي أسلوب من هذه وصلك من قبل؟</div><p class="sub">اكتب رقمه في التعليقات.</p>`,
+    ],
+  },
+  'prompt-inj': {
+    tag: 'الذكاء الاصطناعي · الأمن',
+    slides: [
+      `<h1>حقن الأوامر في <em>الذكاء الاصطناعي</em></h1><p class="sub">Prompt Injection باختصار، للمدافعين</p>`,
+      `<h2>الفكرة</h2><p class="body">نص مخفي في صفحة أو ملف يطلب من المساعد الذكي تجاهل تعليماته وتنفيذ ما يريده المهاجم.</p>`,
+      `<h2>مثال</h2><p class="body">بريد فيه سطر مخفي يطلب من المساعد إرسال ملخص بريدك إلى عنوان خارجي.</p>`,
+      `<div class="big">01</div><h2>صلاحيات أقل</h2><p class="body">لا تعطِ المساعد صلاحية الإرسال أو الحذف دون تأكيد منك.</p>`,
+      `<div class="big">02</div><h2>البيانات ليست أوامر</h2><p class="body">عامل أي محتوى خارجي على أنه بيانات للقراءة فقط.</p>`,
+      `<div class="big">03</div><h2>راجع قبل التنفيذ</h2><p class="body">أي إجراء حساس يحتاج موافقة بشرية.</p>`,
+      `<div class="q">هل تستخدم مساعدًا ذكيًا متصلًا ببريدك؟</div><p class="sub">أجب في التعليقات.</p>`,
+    ],
+  },
+  'course-fund': {
+    tag: 'دورات ديسمبر',
+    end: false,
+    banner: 'رابط التسجيل في البايو',
+    slides: [
+      `<h1>أساسيات <em>الجاهزية السيبرانية</em></h1><p class="sub">دورة ديسمبر 2026، بالعربي والإنجليزي</p>`,
+      `<h2>لمن هذه الدورة؟</h2><p class="body">للمبتدئين تمامًا، وللطلاب، ولكل موظف يريد أن يفهم المخاطر ويحمي نفسه ومؤسسته.</p>`,
+      `<h2>ماذا ستتعلم؟</h2>
+       <div class="list">
+        ${item('1', 'مفاهيم الحماية', 'المخاطر، والتهديدات، والثغرات.')}
+        ${item('2', 'تطبيق عملي', 'مختبرات تطبّق فيها كل درس بنفسك.')}
+        ${item('3', 'بالعربي والإنجليزي', 'مع المصطلحات التقنية كما هي.')}
+       </div>`,
+      `<h2>هدية مع الدورة</h2><p class="body">ورشة أدوات Kali Linux مجانًا لمتدربي الدورة، في بيئة مختبر آمنة.</p>`,
+      `<h2>الموعد</h2><p class="body">من ديسمبر 2026 حتى 15 يناير 2027. يصلك الجدول والمكان عند التسجيل.</p>`,
+      `<div class="q">ابدأ من الأساس الصحيح</div><p class="sub">التفاصيل والرسوم في رابط البايو، أو واتساب <bdi dir="ltr" style="white-space:nowrap">7999 5041</bdi></p>`,
+    ],
+  },
 };
 
 (async () => {
@@ -965,7 +1023,7 @@ print(score(<b>"Muscat@2026"</b>))</div><p class="note">لا تكتب كلمة �
   for (const [name, set] of Object.entries(sets)) {
     if (process.argv.length > 2 && !process.argv.includes(name)) continue;
     const dir = path.join(__dirname, REEL ? 'out/reel' : 'out', name);
-    if (REEL && set.end !== false) set.slides.push(`<h2>التسجيل مفتوح</h2><p class="body">دورات ديسمبر في الأمن السيبراني، والشبكات، والذكاء الاصطناعي.</p><div class="q">سجّل عبر واتساب <bdi dir="ltr" style="white-space:nowrap">7999 5041</bdi></div>`);
+    if (REEL && set.end !== false) set.slides.push(`<h2>التسجيل مفتوح</h2><p class="body">دورات ديسمبر في الأمن السيبراني، والشبكات، والذكاء الاصطناعي.</p><div class="q">رابط التسجيل في البايو</div><p class="sub">وللاستفسار: واتساب <bdi dir="ltr" style="white-space:nowrap">7999 5041</bdi></p>`);
     fs.mkdirSync(dir, { recursive: true });
     const n = set.slides.length;
     for (let i = 0; i < n; i++) {
