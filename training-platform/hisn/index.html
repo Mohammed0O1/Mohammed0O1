@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>منصة حصن</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one app shell. Dark terminal look by default; the school track switches to a clean light cyber look. Sound is part of the experience, controlled from the top bar. */
+:root{
+  --bg:#050806; --surface:#0B120E; --sunken:#070D0A; --line:#1F3A2A;
+  --ink:#D6F5DF; --muted:#86A592;
+  --accent:#3DDC84; --accent-ink:#04120A; --accent-soft:#0F2A1B;
+  --danger:#FF5C5C; --danger-soft:#2E1114; --warn:#E8B93C; --warn-soft:#2B2410;
+  --display:"Alexandria","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:8px; color-scheme:dark;
+}
+:root.th-school{
+  --bg:#EEF7FB; --surface:#FFFFFF; --sunken:#E2F0F6; --line:#C4DCE8;
+  --ink:#0E2A3B; --muted:#50697A;
+  --accent:#0A7EA4; --accent-ink:#FFFFFF; --accent-soft:#D9EEF6;
+  --danger:#C23636; --danger-soft:#F9E0E0; --warn:#9A6208; --warn-soft:#F7ECD2;
+  --r:14px; color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{font-family:var(--display);line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:1.625rem;font-weight:700} h2{font-size:1.1875rem;font-weight:600} h3{font-size:1rem;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.04em}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-family:var(--display);font-weight:700;font-size:1.25rem}
+.logo small{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.2em}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:3px 12px;font-size:.875rem;color:var(--muted)}
+.chip[aria-pressed="true"],.chip.on{border-color:var(--accent);color:var(--accent)}
+main.wrap{padding-block:22px 56px;display:flex;flex-direction:column;gap:18px}
+.fx::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:25;background:repeating-linear-gradient(0deg,rgba(61,220,132,.035) 0 1px,transparent 1px 3px)}
+:root.th-school .fx::after{display:none}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card.hero{padding:28px 20px;gap:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.sub{color:var(--muted);font-size:.9375rem}
+.tag{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.12em;direction:ltr;unicode-bidi:isolate}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:var(--r);padding:8px 18px;font-weight:600}
+.btn.ghost{background:none;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:.875rem;color:var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:8px 12px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.good{color:var(--accent);background:var(--accent-soft)} .pill.bad{color:var(--danger);background:var(--danger-soft)} .pill.idle{color:var(--muted);background:var(--sunken)}
+
+.brandmark{font-family:var(--display);font-weight:700;font-size:clamp(3rem,12vw,5.5rem);line-height:1;color:var(--accent)}
+.track{text-align:start;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.track:hover{border-color:var(--accent)}
+.track .meta{font-size:.8125rem;color:var(--muted)}
+ul.plain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.lesson{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--surface);width:100%;text-align:start}
+.lesson:hover{border-color:var(--accent)}
+.meter{height:10px;background:var(--sunken);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .4s}
+.meter.risk i{background:var(--danger)}
+.opt{display:flex;gap:10px;align-items:baseline;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;background:none;text-align:start;width:100%}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--accent);background:var(--accent-soft)} .opt.no{border-color:var(--danger);background:var(--danger-soft)}
+.quote{border:1px dashed var(--line);border-radius:var(--r);padding:16px;font-size:1.0625rem;background:var(--sunken)}
+.term{font-family:var(--mono);direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:.875rem;line-height:1.8;overflow-x:auto;white-space:pre;color:var(--accent)}
+.in{border:1px solid var(--line);background:var(--sunken);border-radius:var(--r);padding:8px 12px;width:100%;max-width:420px}
+.in.m{font-family:var(--mono);direction:ltr;text-align:left}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+legend{font-weight:600;padding:0;margin-bottom:6px}
+.choice{display:flex;gap:10px;align-items:baseline;font-weight:400}
+.cert{border:2px solid var(--accent);border-radius:4px;padding:28px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;position:relative}
+.cert .nm{font-family:var(--display);font-size:1.75rem;font-weight:700;color:var(--accent);min-height:2.4rem;overflow-wrap:anywhere}
+.code{font-family:var(--mono);direction:ltr;font-size:1.25rem;letter-spacing:.12em;color:var(--accent);border:1px solid var(--line);background:var(--sunken);border-radius:var(--r);padding:8px 14px}
+.stamp{position:absolute;inset-block-start:10px;inset-inline-start:10px;font-size:.75rem;color:var(--warn);border:1px solid var(--warn);padding:0 8px;border-radius:4px}
+.scroll{overflow-x:auto}
+.spark{display:grid;grid-template-columns:minmax(110px,1fr) minmax(150px,2fr) auto;gap:10px 14px;align-items:center}
+@media (max-width:560px){.spark{grid-template-columns:1fr auto}.spark svg{grid-column:1/-1;order:3}}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+
+<div id="app"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const B=(ar,en)=>({ar,en});
+const S={lang:'ar',view:'welcome',track:null,hp:null,sound:false,lessons:{s:{},e:{},p:{}},passed:{},ans:{},
+  G:null,sv:{rating:null,topics:[],hard:null,sector:'',rec:null,comment:'',email:'',consent:false},
+  cert:null,name:'',responses:[]};
+try{const l=localStorage.getItem('hisn-lang');if(l==='ar'||l==='en')S.lang=l}catch(e){}
+const T=o=>o[S.lang];
+const U={
+ insights:B('مؤشر الاحتياج','Needs insights'),privacy:B('الخصوصية','Privacy'),sound:B('الصوت','Sound'),
+ tagline:B('تعلّم. احمِ نفسك. ابدأ مهنتك.','Learn. Protect yourself. Start your career.'),
+ beta:B('منصة تجريبية مجانية. رأيك يطوّرها، ولهذا نطلب استبياناً قصيراً قبل إصدار شهادتك.','A free pilot platform. Your feedback shapes it, so we ask for a short survey before issuing your certificate.'),
+ enterSound:B('ادخل بالصوت','Enter with sound'),enterQuiet:B('ادخل بدون صوت','Enter without sound'),
+ hpHint:B('للتجربة الكاملة ضع السماعات. الصوت يتولّد في متصفحك ولا يحمّل ملفات.','Wear headphones for the full experience. Sound is generated in your browser, nothing to download.'),
+ hpTitle:B('اختبار السماعات','Headphone check'),
+ hpDesc:B('سنشغّل نغمتين. الأولى في الأذن اليسرى، والثانية في اليمنى.','Two tones will play. The first in your left ear, the second in your right.'),
+ hpPlay:B('شغّل النغمتين','Play the tones'),hpHeard:B('سمعتهما بالترتيب','I heard both, in order'),hpSkip:B('تابع بدون سماعات','Continue without headphones'),
+ hpNoAudio:B('متصفحك لا يدعم الصوت. يمكنك المتابعة بدون صوت.','Your browser does not support audio. You can continue without sound.'),
+ pick:B('اختر مسارك','Choose your track'),pickSub:B('كل مسار ينتهي بمهمة تفاعلية. أكملها لتصل إلى الاستبيان ثم الشهادة.','Each track ends with an interactive mission. Finish it to reach the survey, then your certificate.'),
+ lessons:B('دروس','lessons'),min:B('دقيقة','min'),mission:B('المهمة الأخيرة','Final mission'),
+ back:B('رجوع','Back'),next:B('التالي','Next'),done:B('تم','Done'),
+ progress:B('تقدمك','Your progress'),locked:B('تفتح بعد إكمال الدروس الثلاثة','Unlocks after the three lessons'),
+ start:B('ابدأ','Start'),check:B('تحقق','Check'),retry:B('أعد المحاولة','Try again'),toSurvey:B('إلى الاستبيان','To the survey'),
+ right:B('إجابة صحيحة','Correct'),wrong:B('إجابة غير صحيحة','Not quite'),
+ real:B('حقيقية','Real'),fake:B('مزيفة','Fake'),
+ svTitle:B('رأيك قبل الشهادة','Your feedback before the certificate'),
+ svSub:B('هذه منصة تجريبية. إجاباتك مجهولة وتُجمّع مع غيرها لتطوير الدورات.','This is a pilot. Your answers are anonymous and pooled with others to improve the courses.'),
+ q1:B('كيف تقيّم التجربة؟','How would you rate the experience?'),
+ q2:B('ما المواضيع التي تحتاجها أكثر؟ (اختر واحداً أو أكثر)','Which topics do you need most? (pick one or more)'),
+ q3:B('كيف وجدت صعوبة المحتوى؟','How hard was the content?'),
+ q4:B('جهة عملك أو دراستك','Your sector'),
+ q5:B('هل توصي بالمنصة لغيرك؟','Would you recommend it?'),
+ q6:B('ملاحظة أو اقتراح (اختياري)','A note or suggestion (optional)'),
+ easy:B('سهل','Easy'),okay:B('مناسب','Just right'),hard:B('صعب','Hard'),
+ yes:B('نعم','Yes'),maybe:B('ربما','Maybe'),no:B('لا','No'),
+ sGov:B('جهة حكومية','Government'),sPriv:B('قطاع خاص','Private sector'),sEdu:B('تعليم','Education'),sInd:B('فرد / باحث عن عمل','Individual / job seeker'),sNone:B('أفضّل عدم الإفصاح','Prefer not to say'),
+ choose:B('اختر','Choose'),
+ emailL:B('بريدك لدعوتك إلى دورات متقدمة (اختياري)','Your email, to invite you to advanced courses (optional)'),
+ consentL:B('أوافق على استخدام بريدي لهذا الغرض فقط، ويمكنني الانسحاب في أي وقت.','I agree my email is used for this purpose only, and I can withdraw any time.'),
+ svNote:B('في هذا النموذج لا يُرسل شيء خارج متصفحك. عند الإطلاق ستُرسل الإجابات المجهولة فقط.','In this prototype nothing leaves your browser. At launch only the anonymous answers will be sent.'),
+ svSend:B('أرسل واحصل على الشهادة','Submit and get my certificate'),svMissing:B('أكمل التقييم والمواضيع وجهتك للمتابعة.','Complete rating, topics and sector to continue.'),
+ certT:B('شهادة إنجاز','Certificate of completion'),certName:B('اسمك كما تريده على الشهادة','Your name as it should appear'),
+ certNameH:B('يُكتب في متصفحك فقط ولا يُحفظ عندنا.','Typed in your browser only. We do not store it.'),
+ certBody:B('أتمّ بنجاح المسار التجريبي','has successfully completed the pilot track'),
+ certCode:B('رمز الشهادة','Certificate code'),certVerify:B('التحقق من الرمز يتاح عند الإطلاق الرسمي.','Code verification becomes available at official launch.'),
+ pilot:B('نسخة تجريبية','Pilot'),copy:B('انسخ الرمز','Copy code'),copied:B('تم النسخ','Copied'),
+ proCta:B('أظهرت قدرة جيدة. دوراتنا المتقدمة في الدفاع والهجوم السيبراني مناسبة لمستواك.','You showed real skill. Our advanced defence and offence courses suit your level.'),
+ demo:B('بيانات تجريبية للشرح فقط، وليست أرقاماً حقيقية.','Sample data for illustration only, not real figures.'),
+ inTitle:B('مؤشر الاحتياج التدريبي','Training needs insights'),
+ inSub:B('كيف تتحول الاستبيانات المجهولة إلى توقع لما سيحتاجه المجتمع من دورات.','How anonymous surveys become a forecast of what training the community will need.'),
+ demandT:B('الطلب الأسبوعي على المواضيع (آخر 8 أسابيع وتوقع 4 أسابيع)','Weekly demand by topic (last 8 weeks, 4-week forecast)'),
+ sectorT:B('توزيع المستجيبين حسب القطاع','Respondents by sector'),
+ thisSession:B('ردود هذه الجلسة','Responses in this session'),
+ rules:B('قواعد النزاهة في العرض','Integrity rules for reporting'),
+ rule1:B('لا تُعرض أي مجموعة أقل من 20 مستجيباً حتى لا يمكن التعرف على أحد.','No group under 20 respondents is shown, so nobody can be identified.'),
+ rule2:B('لا تُربط الردود باسم أو بريد، ولا تُجمع بيانات قاصرين.','Answers are never linked to a name or email, and no data is collected from minors.'),
+ rule3:B('التوقع تقدير إحصائي بسيط (خط اتجاه) يُعرض بخط متقطع على أنه تقدير، ولا يُقدَّم كحقيقة.','The forecast is a simple trend-line estimate, drawn dashed and presented as an estimate, not as fact.'),
+ prT:B('الخصوصية والامتثال','Privacy and compliance'),
+ prDraft:B('مسودة مبدئية. تُراجع من مستشار قانوني وتُطابق نظام حماية البيانات المعمول به في بلدك قبل الإطلاق.','Initial draft. To be reviewed by legal counsel and matched to your country’s data protection law before launch.'),
+ footer:B('منصة حصن · نسخة تجريبية مجانية','Hisn Platform · free pilot'),
+ shield:B('درع المدينة','City shield'),risk:B('مؤشر الخطر','Risk meter'),
+ wellDone:B('أحسنت!','Well done!'),tryAgain:B('لم تكتمل المهمة بعد.','Mission not complete yet.'),
+ final:B('اكتملت المهمة','Mission complete')
+};
+const u=k=>T(U[k]);
+
+/* ---------- content ---------- */
+const TRACKS={
+ s:{tag:'TRACK-S',name:B('حُماة المدينة الرقمية','Digital City Guardians'),who:B('لطلاب المدارس','For school students'),
+    desc:B('قصص وألعاب قصيرة تعلّمك كيف تبقى آمناً على الإنترنت.','Short stories and games on staying safe online.'),
+    mname:B('أنقذ المدينة','Save the City'),min:20},
+ e:{tag:'TRACK-E',name:B('يوم عمل آمن','A Safe Workday'),who:B('للموظفين من غير المتخصصين','For non-specialist employees'),
+    desc:B('مواقف من يوم العمل: التصيّد، البيانات، والذكاء الاصطناعي.','Real workday situations: phishing, data and AI.'),
+    mname:B('يوم في المكتب','A Day at the Office'),min:30},
+ p:{tag:'TRACK-P',name:B('مختبر القدرات السيبرانية','Cyber Skills Lab'),who:B('للباحثين والخريجين والمتخصصين','For graduates and IT specialists'),
+    desc:B('دروس تقنية وألغاز حقيقية تكشف مستواك.','Technical lessons and real puzzles that reveal your level.'),
+    mname:B('الغرفة المغلقة','The Sealed Room'),min:45}
+};
+const LESSONS={
+ s:[
+  {t:B('كلمة المرور كمفتاح بيتك','Your password is your house key'),
+   b:B('لا تعطِ مفتاح بيتك لأحد، وكذلك كلمة مرورك. أقوى كلمة مرور جملة طويلة يسهل عليك تذكّرها.','You never hand out your house key, and the same goes for passwords. The strongest password is a long phrase you can remember.'),
+   q:B('أي كلمة مرور هي الأقوى؟','Which password is strongest?'),
+   o:[B('12345','123456'),B('محمد2015','mike2015'),B('قطتي-تحب-السمك-في-الصيف!','my-cat-loves-fish-in-summer!')],a:2,
+   w:B('الجملة الطويلة يصعب تخمينها، ويسهل تذكّرها.','A long phrase is hard to guess and easy to remember.')},
+  {t:B('أسرارك ليست للغرباء','Your secrets are not for strangers'),
+   b:B('اسم مدرستك وعنوانك وصورك أسرار. شخص لا تعرفه في الواقع يبقى غريباً مهما كان لطيفاً.','Your school, address and photos are private. Someone you do not know in real life is a stranger, however friendly.'),
+   q:B('شخص في لعبة طلب صورتك واسم مدرستك. ماذا تفعل؟','Someone in a game asks for your photo and school name. What do you do?'),
+   o:[B('أرسلهما، فهو لطيف','Send them, they seem nice'),B('أخبر شخصاً بالغاً أثق به وأحظر الغريب','Tell a trusted adult and block them'),B('أسأله من يكون ثم أقرر','Ask who they are, then decide')],a:1,
+   w:B('إخبار شخص بالغ يحميك ويحمي غيرك.','Telling an adult protects you and others.')},
+  {t:B('جوائز مزيفة','Fake prizes'),
+   b:B('«فزت بجائزة! اضغط الآن» رسالة خدعة تريد بياناتك. الجوائز الحقيقية لا تطلب منك شيئاً.','«You won a prize! Click now» is a trick to get your data. Real prizes never ask you for anything.'),
+   q:B('وصلتك رسالة: فزت بلعبة مجانية، اضغط هنا. الصواب:','A message says you won a free game, click here. The right move:'),
+   o:[B('أضغط بسرعة قبل انتهاء الوقت','Click fast before time runs out'),B('أتجاهلها وأخبر شخصاً بالغاً','Ignore it and tell an adult'),B('أرسلها لأصدقائي','Forward it to friends')],a:1,
+   w:B('الاستعجال علامة خدعة.','Rushing you is a sign of a trick.')}
+ ],
+ e:[
+  {t:B('كيف تكشف التصيّد','Spotting phishing'),
+   b:B('علامات التصيّد: استعجال، مرسل بنطاق غريب، رابط لا يطابق الاسم، وطلب بيانات سرية.','Signs of phishing: urgency, an odd sender domain, a link that does not match, and a request for secrets.'),
+   q:B('رسالة من hr@company-support.co تطلب تأكيد كلمة مرورك خلال ساعة. ماذا تفعل؟','A message from hr@company-support.co asks you to confirm your password within an hour. You:'),
+   o:[B('أؤكدها لأن المهلة قصيرة','Confirm it, the deadline is short'),B('أبلّغ فريق الأمن ولا أرد','Report it to security and do not reply'),B('أرد وأسأل عن السبب','Reply and ask why')],a:1,
+   w:B('لا جهة محترمة تطلب كلمة المرور. الإبلاغ يحمي زملاءك.','No legitimate team asks for your password. Reporting protects colleagues.')},
+  {t:B('حماية بيانات العمل','Protecting work data'),
+   b:B('بيانات العملاء والعقود تُتداول عبر القنوات المعتمدة فقط، لا عبر البريد الشخصي أو تطبيقات المحادثة.','Customer and contract data moves only through approved channels, never personal email or chat apps.'),
+   q:B('تريد العمل من البيت. هل ترسل قائمة العملاء إلى بريدك الشخصي؟','You want to work from home. Do you email the customer list to your personal inbox?'),
+   o:[B('نعم، مرة واحدة فقط','Yes, just once'),B('لا، أستخدم الوصول المعتمد عن بعد','No, I use the approved remote access'),B('نعم لكن بملف مضغوط','Yes, but zipped')],a:1,
+   w:B('الضغط لا يحمي البيانات خارج بيئة العمل.','Zipping does not protect data outside the work environment.')},
+  {t:B('استخدام الذكاء الاصطناعي بأمان','Using AI safely'),
+   b:B('ما تكتبه في أداة ذكاء اصطناعي عامة قد يُخزَّن. لا تدخل أسراراً أو بيانات أشخاص.','What you type into a public AI tool may be stored. Never enter secrets or personal data.'),
+   q:B('تريد تلخيص عقد سري بأداة ذكاء اصطناعي عامة. الصواب:','You want to summarise a confidential contract with a public AI tool. The right move:'),
+   o:[B('ألصقه كاملاً لتوفير الوقت','Paste it in full to save time'),B('أستخدم أداة معتمدة من جهتي أو أحذف البيانات الحساسة','Use an approved tool or remove sensitive data first'),B('أكتب نصفه فقط','Paste only half')],a:1,
+   w:B('الأداة المعتمدة أو إزالة الحساس هما الطريقان الآمنان.','An approved tool or stripping sensitive parts are the safe routes.')}
+ ],
+ p:[
+  {t:B('الثلاثية السرية والسلامة والإتاحة','The CIA triad'),
+   b:B('السرية، السلامة، الإتاحة: ثلاثة أهداف يُقاس بها أي نظام آمن. الهجوم يستهدف واحداً أو أكثر.','Confidentiality, Integrity, Availability: the three goals any secure system is measured by. Attacks target one or more.'),
+   q:B('مهاجم يغيّر مبلغ تحويل أثناء انتقاله. أي هدف انكسر؟','An attacker changes a transfer amount in transit. Which goal broke?'),
+   o:[B('السرية','Confidentiality'),B('السلامة','Integrity'),B('الإتاحة','Availability')],a:1,
+   w:B('تعديل البيانات دون إذن كسرٌ للسلامة.','Altering data without authorisation breaks integrity.')},
+  {t:B('التجزئة والتشفير','Hashing vs encryption'),
+   b:B('التجزئة اتجاه واحد ولا تُعكس. التشفير يُعكس بالمفتاح الصحيح.','Hashing is one-way and cannot be reversed. Encryption can be reversed with the right key.'),
+   q:B('أيهما يمكن فك نتيجته بالمفتاح؟','Which can be reversed using a key?'),
+   o:[B('التجزئة SHA-256','SHA-256 hashing'),B('التشفير AES','AES encryption'),B('كلاهما','Both')],a:1,
+   w:B('AES تشفير متماثل يُفك بالمفتاح، أما SHA-256 فلا يُعكس.','AES is symmetric and reversible with the key; SHA-256 is not.')},
+  {t:B('حقن SQL','SQL injection'),
+   b:B('حين يُدمج إدخال المستخدم في استعلام قاعدة البيانات دون معالجة، يستطيع المهاجم تغيير معنى الاستعلام.','When user input is merged into a database query unsanitised, an attacker can change the query’s meaning.'),
+   q:B("الإدخال ' OR '1'='1 في حقل الدخول يستهدف:","The input ' OR '1'='1 in a login field targets:"),
+   o:[B('حقن SQL','SQL injection'),B('هجوم حجب الخدمة','Denial of service'),B('التصيّد','Phishing')],a:0,
+   w:B('الدفاع: استعلامات معلَّمة (Parameterised queries).','Defence: parameterised queries.')}
+ ]
+};
+const MSGS=[
+ {x:B('معلمتك: واجب الرياضيات يُسلَّم الخميس على منصة المدرسة.','Your teacher: maths homework is due Thursday on the school platform.'),real:true,w:B('مرسل معروف ومطلب عادي بلا استعجال.','Known sender and an ordinary request.')},
+ {x:B('اربح هاتفاً مجاناً!! اضغط الآن قبل انتهاء الوقت.','WIN a free phone!! Click now before time runs out.'),real:false,w:B('جائزة واستعجال: خدعة.','A prize plus rushing: a trick.')},
+ {x:B('أنا من شركة اللعبة. أرسل كلمة مرورك لأصلح حسابك.','I am from the game company. Send me your password to fix your account.'),real:false,w:B('لا أحد يطلب كلمة مرورك.','Nobody should ask for your password.')},
+ {x:B('أمي: سأمرّ عليك الساعة الثالثة.','Mum: I will pick you up at three.'),real:true,w:B('من شخص تعرفه وبطلب عادي.','From someone you know with an ordinary message.')},
+ {x:B('سيُحذف حسابك بعد ساعة إلا إذا أرسلت رمز التحقق.','Your account will be deleted in one hour unless you send your code.'),real:false,w:B('تهديد واستعجال وطلب رمز سري.','A threat, rushing, and a secret code.')},
+ {x:B('المكتبة: كتابك جاهز للاستلام.','Library: your book is ready for pickup.'),real:true,w:B('رسالة متوقعة من جهة تعرفها.','An expected message from a place you know.')}
+];
+const SCEN=[
+ {x:B('وجدت ذاكرة USB في موقف السيارات مكتوب عليها «رواتب».','You find a USB stick in the car park labelled «Salaries».'),
+  o:[[B('أسلّمها لفريق الأمن دون توصيلها','Hand it to security without plugging it in'),0,B('تصرف صحيح. الذواكر المتروكة أسلوب هجوم معروف.','Correct. Dropped USB sticks are a known attack.')],[B('أوصلها بجهاز العمل لأعرف صاحبها','Plug it into my work PC to find the owner'),3,B('خطر كبير. قد تحمل برمجية خبيثة.','High risk. It may carry malware.')],[B('أتركها مكانها','Leave it there'),1,B('أفضل من التوصيل، لكن التسليم يمنع غيرك من توصيلها.','Better than plugging it in, but handing it in stops others.')]]},
+ {x:B('اتصل بك شخص يقول إنه من الدعم الفني ويطلب رمز التحقق الذي وصلك.','Someone calls claiming to be IT support and asks for the verification code you just received.'),
+  o:[[B('أرفض وأبلّغ الأمن','Refuse and report it'),0,B('صحيح. الرمز لا يُعطى لأحد.','Correct. The code is never shared.')],[B('أعطيه الرمز لأنه يعرف اسمي','Give it, he knows my name'),3,B('الاسم معلومة يسهل الحصول عليها.','Names are easy to obtain.')],[B('أطلب منه إرساله بالبريد','Ask him to email me instead'),1,B('لا يحل المشكلة، فالطلب نفسه مشبوه.','Does not fix it, the request itself is suspicious.')]]},
+ {x:B('أنت في مقهى وتريد فتح نظام الرواتب على شبكة مجانية.','You are in a café and need the payroll system on free Wi-Fi.'),
+  o:[[B('أنتظر أو أستخدم اتصال جهة العمل الآمن','Wait or use the secure work connection'),0,B('صحيح. الشبكات العامة قد تُراقَب.','Correct. Public networks can be watched.')],[B('أفتحه فوراً، المهم إنجاز العمل','Open it now, work comes first'),2,B('بيانات حساسة على شبكة غير موثوقة.','Sensitive data on an untrusted network.')],[B('أسأل زميلاً ماذا يفعل','Ask a colleague'),1,B('أفضل من التجاهل لكنه لا يحمي الجلسة.','Better than ignoring it, but it does not protect the session.')]]},
+ {x:B('زميل مستعجل يطلب كلمة مرورك ليُنهي مهمة بدلاً منك.','A rushed colleague asks for your password to finish a task for you.'),
+  o:[[B('أرفض وأطلب له صلاحية رسمية','Decline and request proper access for them'),0,B('صحيح. الحسابات شخصية.','Correct. Accounts are personal.')],[B('أعطيه إياها بالهاتف','Tell him by phone'),3,B('تُنسب إليك كل أفعاله.','Everything he does is attributed to you.')],[B('أرسلها له برسالة نصية','Send it by text message'),2,B('تبقى مسجلة في الرسائل.','It stays in the message history.')]]}
+];
+const B64={w:'c2VudGluZWw=',a:'sentinel'}, CAE={w:'iluhzdoo',a:'firewall'};
+const LOG='03:12:01 FAIL admin 10.0.4.17\n03:12:03 FAIL root  185.22.9.4\n03:12:04 FAIL root  185.22.9.4\n03:12:05 OK   sara  10.0.4.9\n03:12:07 FAIL admin 185.22.9.4\n03:12:08 FAIL root  185.22.9.4\n03:12:10 FAIL test  10.0.4.17\n03:12:11 FAIL root  185.22.9.4';
+const DIRS=[['L',B('يسار','Left'),-4,0],['R',B('يمين','Right'),4,0],['B',B('خلف','Behind'),0,4]];
+const TOPICS=[
+ ['phish',B('التصيّد والاحتيال','Phishing and scams'),['s','e','p']],
+ ['pass',B('الحسابات وكلمات المرور','Accounts and passwords'),['s','e','p']],
+ ['data',B('حماية البيانات','Data protection'),['e','p']],
+ ['ai',B('الاستخدام الآمن للذكاء الاصطناعي','Safe AI use'),['s','e','p']],
+ ['kids',B('سلامة الأطفال على الإنترنت','Children’s online safety'),['s','e']],
+ ['py',B('أساسيات Python','Python basics'),['e','p']],
+ ['js',B('فهم JavaScript','Understanding JavaScript'),['e','p']],
+ ['net',B('أساسيات الشبكات','Networking basics'),['p']],
+ ['ir',B('الاستجابة للحوادث','Incident response'),['p']]
+];
+const DEMO={
+ phish:[40,44,47,52,55,61,66,70],ai:[12,15,19,24,30,38,47,58],data:[30,31,33,33,36,38,39,41],
+ py:[22,24,23,27,28,30,29,33],kids:[18,20,25,26,31,33,34,38]
+};
+const SECT=[['sPriv',41],['sGov',34],['sEdu',15],['sInd',10]];
+
+/* ---------- audio (generated, no files) ---------- */
+const A={ctx:null,master:null,on:false,amb:null,timer:null,kids:false,
+ init(){if(this.ctx){try{this.ctx.resume()}catch(e){}return true}
+  try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();this.master=this.ctx.createGain();this.master.gain.value=0;this.master.connect(this.ctx.destination);return true}catch(e){this.ctx=null;return false}},
+ enable(v){this.on=v;S.sound=v;if(!this.ctx)return;const t=this.ctx.currentTime;this.master.gain.cancelScheduledValues(t);this.master.gain.setTargetAtTime(v?.6:0,t,.05);v?this.startAmb():this.stopAmb()},
+ mode(k){if(this.kids!==k){this.kids=k;if(this.on){this.stopAmb();this.startAmb()}}},
+ startAmb(){if(!this.ctx||this.amb)return;const c=this.ctx,k=this.kids;
+  const g=c.createGain();g.gain.value=k?.05:.07;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=k?900:380;g.connect(lp);lp.connect(this.master);
+  const o1=c.createOscillator();o1.type=k?'sine':'sawtooth';o1.frequency.value=k?110:55;
+  const o2=c.createOscillator();o2.type='sine';o2.frequency.value=k?165:82.4;o1.connect(g);o2.connect(g);
+  const lfo=c.createOscillator();lfo.frequency.value=.12;const lg=c.createGain();lg.gain.value=.025;lfo.connect(lg);lg.connect(g.gain);
+  o1.start();o2.start();lfo.start();this.amb=[o1,o2,lfo];
+  const loop=()=>{if(!this.on)return;this.blip();this.timer=setTimeout(loop,1800+Math.random()*3200)};loop()},
+ stopAmb(){clearTimeout(this.timer);if(this.amb){this.amb.forEach(n=>{try{n.stop()}catch(e){}});this.amb=null}},
+ blip(){const sc=this.kids?[523,587,659,784,880]:[220,261,311,392,466];const f=sc[Math.floor(Math.random()*sc.length)];
+  this.ping(f,(Math.random()*8-4),-(1+Math.random()*3),.35,.05,false,this.kids?'sine':'square')},
+ ping(f,x,z,dur=.3,vol=.2,muffle=false,type='sine'){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime;
+  const o=c.createOscillator();o.type=type;o.frequency.value=f;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  const p=c.createPanner();p.panningModel='HRTF';p.distanceModel='inverse';p.refDistance=1;
+  if(p.positionX){p.positionX.value=x;p.positionY.value=0;p.positionZ.value=z}else if(p.setPosition){p.setPosition(x,0,z)}
+  o.connect(g);let last=g;if(muffle){const l=c.createBiquadFilter();l.type='lowpass';l.frequency.value=700;g.connect(l);last=l}
+  last.connect(p);p.connect(this.master);o.start(t);o.stop(t+dur+.05)},
+ tone(f,dur=.15,vol=.15,pan=0,type='sine',delay=0){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+delay;
+  const o=c.createOscillator();o.type=type;o.frequency.value=f;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);let last=g;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);last=p}
+  last.connect(this.master);o.start(t);o.stop(t+dur+.05)},
+ click(){this.tone(this.kids?880:520,.05,.07)},
+ good(){this.tone(this.kids?660:440,.12,.14);this.tone(this.kids?990:660,.18,.14,0,'sine',.1)},
+ bad(){this.tone(150,.28,.16,0,'sawtooth')},
+ win(){[523,659,784,1046].forEach((f,i)=>this.tone(f,.2,.14,0,'sine',i*.12))}
+};
+
+/* ---------- views ---------- */
+const tr=()=>TRACKS[S.track];
+const doneCount=()=>Object.keys(S.lessons[S.track]).length;
+const pill=(k,t)=>`<span class="pill ${k}">${t}</span>`;
+const dir=()=>S.lang==='ar'?'rtl':'ltr';
+
+function topbar(){return `<header class="top"><div class="wrap">
+ <button class="logo" data-go="welcome" aria-label="${esc(T(B('حصن - الرئيسية','Hisn - home')))}"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 26 6v8c0 7-4.600 11.600-11 14C8.600 25.600 4 21 4 14V6z" fill="var(--accent)"/><path d="m10 15 3.500 3.500L20.500 11" fill="none" stroke="var(--accent-ink)" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${S.lang==='ar'?'حصن':'Hisn'}</span><small>HISN</small></button>
+ <div class="bar">
+  <button class="chip" data-go="insights">${u('insights')}</button>
+  <button class="chip" data-go="privacy">${u('privacy')}</button>
+  <button class="chip" data-act="sound" aria-pressed="${S.sound}">${u('sound')}: ${S.sound?T(B('يعمل','on')):T(B('متوقف','off'))}</button>
+  <button class="chip" data-act="lang" aria-label="Language">${S.lang==='ar'?'English':'العربية'}</button>
+ </div></div></header>`}
+
+const V={
+welcome(){return `
+ <section class="card hero">
+  <span class="tag">// HISN.PILOT</span>
+  <div class="brandmark">${S.lang==='ar'?'حصن':'Hisn'}</div>
+  <h1>${u('tagline')}</h1>
+  <p class="note">${u('beta')}</p>
+  <p class="sub">${u('hpHint')}</p>
+  <div class="row" style="justify-content:flex-start;gap:12px">
+   <button class="btn" data-act="enter-sound">${u('enterSound')}</button>
+   <button class="btn ghost" data-act="enter-quiet">${u('enterQuiet')}</button>
+  </div>
+ </section>`},
+
+hp(){return `
+ <section class="card"><span class="tag">// AUDIO.CHECK</span><h1>${u('hpTitle')}</h1>
+  <p>${u('hpDesc')}</p>
+  ${S.hp==='noaudio'?`<p class="note">${u('hpNoAudio')}</p>`:''}
+  <div class="row" style="justify-content:flex-start;gap:10px">
+   <button class="btn" data-act="hp-play">${u('hpPlay')}</button>
+   <button class="btn ghost" data-act="hp-ok">${u('hpHeard')}</button>
+   <button class="chip" data-act="hp-skip">${u('hpSkip')}</button>
+  </div></section>`},
+
+tracks(){return `
+ <div><h1>${u('pick')}</h1><p class="sub">${u('pickSub')}</p></div>
+ <div class="grid">${Object.entries(TRACKS).map(([k,x])=>`
+  <button class="track" data-track="${k}"><span class="tag">${x.tag}</span><h2>${T(x.name)}</h2>
+   <span class="sub">${T(x.who)}</span><p>${T(x.desc)}</p>
+   <span class="meta">3 ${u('lessons')} · ${x.min} ${u('min')} · ${u('mission')}: ${T(x.mname)}</span></button>`).join('')}</div>`},
+
+track(){const x=tr(),n=doneCount(),ls=LESSONS[S.track];return `
+ <div class="row"><div><span class="tag">${x.tag}</span><h1>${T(x.name)}</h1></div><button class="chip" data-go="tracks">${u('back')}</button></div>
+ <section class="card"><div class="row"><h2>${u('progress')}</h2><span class="mono">${n}/3</span></div>
+  <div class="meter"><i style="width:${n/3*100}%"></i></div></section>
+ <ul class="plain">${ls.map((l,i)=>`<li><button class="lesson" data-lesson="${i}"><span>${i+1}. ${T(l.t)}</span>${S.lessons[S.track][i]?pill('good',u('done')):pill('idle','~10 '+u('min'))}</button></li>`).join('')}</ul>
+ <section class="card"><div class="row"><h2>${u('mission')}: ${T(x.mname)}</h2>${n===3?pill('good',u('start')):pill('idle',u('locked'))}</div>
+  <div><button class="btn" data-act="mission" ${n<3?'disabled':''}>${u('start')}</button></div></section>`},
+
+lesson(){const l=LESSONS[S.track][S.cur],k=S.track+S.cur,a=S.ans[k];return `
+ <div class="row"><h1>${T(l.t)}</h1><button class="chip" data-go="track">${u('back')}</button></div>
+ <section class="card"><p>${T(l.b)}</p><h3>${T(l.q)}</h3>
+  <div style="display:flex;flex-direction:column;gap:8px">${l.o.map((o,j)=>`<button class="opt ${a!==undefined?(j===l.a?'ok':a===j?'no':''):''}" data-ans="${j}" ${a!==undefined&&a===l.a?'disabled':''}><span ${/[a-z]/i.test(T(o))&&S.lang==='ar'?'class="mono"':''}>${T(o)}</span></button>`).join('')}</div>
+  ${a!==undefined?`<p role="status">${a===l.a?pill('good',u('right')):pill('bad',u('wrong'))} ${T(l.w)}</p>`:''}
+  ${S.lessons[S.track][S.cur]?`<div><button class="btn" data-go="track">${u('next')}</button></div>`:''}</section>`},
+
+game(){return G[S.track]()},
+
+survey(){const sv=S.sv,sc=S.track==='s',list=TOPICS.filter(t=>t[2].includes(S.track));
+ const radio=(name,vals)=>vals.map(([v,l])=>`<label class="choice"><input type="radio" name="${name}" id="${name}-${v}" value="${v}" ${String(sv[name])===String(v)?'checked':''}><span>${l}</span></label>`).join('');
+ return `
+ <div><span class="tag">// FEEDBACK</span><h1>${u('svTitle')}</h1><p class="sub">${u('svSub')}</p></div>
+ <section class="card">
+  <fieldset><legend>${u('q1')}</legend><div class="row" style="justify-content:flex-start;gap:16px">${radio('rating',[1,2,3,4,5].map(n=>[n,n]))}</div></fieldset>
+  <fieldset><legend>${u('q2')}</legend>${list.map(t=>`<label class="choice"><input type="checkbox" id="tp-${t[0]}" data-topic="${t[0]}" ${sv.topics.includes(t[0])?'checked':''}><span>${T(t[1])}</span></label>`).join('')}</fieldset>
+  ${sc?'':`<fieldset><legend>${u('q3')}</legend>${radio('hard',[['easy',u('easy')],['okay',u('okay')],['hard',u('hard')]])}</fieldset>
+  <label class="f" for="sector">${u('q4')}<select class="in" id="sector"><option value="">${u('choose')}</option>${['sGov','sPriv','sEdu','sInd','sNone'].map(k=>`<option value="${k}" ${sv.sector===k?'selected':''}>${u(k)}</option>`).join('')}</select></label>`}
+  <fieldset><legend>${u('q5')}</legend><div class="row" style="justify-content:flex-start;gap:16px">${radio('rec',[['yes',u('yes')],['maybe',u('maybe')],['no',u('no')]])}</div></fieldset>
+  <label class="f" for="comment">${u('q6')}<textarea class="in" id="comment" rows="3" maxlength="400">${esc(sv.comment)}</textarea></label>
+  ${S.track==='p'?`<label class="f" for="email">${u('emailL')}<input class="in m" id="email" type="email" autocomplete="off" value="${esc(sv.email)}"></label>
+  <label class="choice"><input type="checkbox" id="consent" ${sv.consent?'checked':''}><span>${u('consentL')}</span></label>`:''}
+  <p class="sub">${u('svNote')}</p>
+  ${svReady()?'':`<p class="sub" role="status">${u('svMissing')}</p>`}
+  <div><button class="btn" data-act="sv-send" ${svReady()?'':'disabled'}>${u('svSend')}</button></div>
+ </section>`},
+
+cert(){const x=tr(),p=S.track==='p';return `
+ <div><h1>${u('final')}</h1></div>
+ <section class="card"><label class="f" for="nm">${u('certName')}<input class="in" id="nm" maxlength="40" autocomplete="off" value="${esc(S.name)}"></label><p class="sub">${u('certNameH')}</p></section>
+ <section class="cert"><span class="stamp">${u('pilot')}</span><span class="tag">// HISN.CERT</span>
+  <h2>${u('certT')}</h2><div class="nm" id="nmOut">${esc(S.name)||'&nbsp;'}</div>
+  <p>${u('certBody')}<br><b>${T(x.name)}</b></p>
+  <p class="sub">${u('certCode')}</p><div class="code" id="code">${S.cert}</div>
+  <div><button class="btn ghost" data-act="copy">${u('copy')}</button></div>
+  <p class="sub">${u('certVerify')}</p></section>
+ ${p?`<section class="card"><p>${u('proCta')}</p></section>`:''}
+ <div><button class="btn ghost" data-go="tracks">${u('pick')}</button></div>`},
+
+insights(){
+ const proj=a=>{const n=a.length,mx=(n-1)/2,my=a.reduce((s,v)=>s+v,0)/n;let nu=0,de=0;a.forEach((v,i)=>{nu+=(i-mx)*(v-my);de+=(i-mx)**2});const m=nu/de,b=my-m*mx;return [1,2,3,4].map(k=>Math.max(0,b+m*(n-1+k)))};
+ const names=Object.fromEntries(TOPICS.map(t=>[t[0],t[1]]));
+ const rows=Object.entries(DEMO).map(([k,a])=>{const p=proj(a),all=[...a,...p],mn=Math.min(...all),mxv=Math.max(...all),X=i=>6+i/11*188,Y=v=>46-(v-mn)/(mxv-mn||1)*38;
+  const ch=Math.round((p[3]/a[7]-1)*100);
+  return `<div class="spark"><span>${T(names[k])}</span>
+   <svg viewBox="0 0 200 52" role="img" aria-label="${esc(T(names[k]))}" style="width:100%;max-width:260px;height:auto"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/><polyline fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 3" points="${[a[7],...p].map((v,i)=>X(7+i)+','+Y(v)).join(' ')}"/><circle cx="${X(7)}" cy="${Y(a[7])}" r="3" fill="var(--accent)"/><circle cx="${X(11)}" cy="${Y(p[3])}" r="3" fill="var(--warn)"/></svg>
+   <b class="mono">${ch>=0?'+':''}${ch}%</b></div>`}).join('');
+ const mine={};S.responses.forEach(r=>r.topics.forEach(t=>mine[t]=(mine[t]||0)+1));
+ return `
+ <div><span class="tag">// NEEDS.INSIGHTS</span><h1>${u('inTitle')}</h1><p class="sub">${u('inSub')}</p></div>
+ <p class="note">${u('demo')}</p>
+ <section class="card"><h2>${u('demandT')}</h2><div style="display:flex;flex-direction:column;gap:12px">${rows}</div>
+  <p class="sub"><span class="dot"></span> ${T(B('الأسابيع الفعلية','Actual weeks'))} &nbsp; <span class="dot" style="background:var(--warn)"></span> ${T(B('التوقع','Forecast'))}</p></section>
+ <section class="card"><h2>${u('sectorT')}</h2>${SECT.map(([k,v])=>`<div class="row" style="flex-wrap:nowrap"><span style="min-width:9em">${u(k)}</span><div class="meter" style="flex:1"><i style="width:${v}%"></i></div><b class="mono">${v}%</b></div>`).join('')}</section>
+ <section class="card"><h2>${u('thisSession')}: <span class="mono">${S.responses.length}</span></h2>
+  ${S.responses.length?`<ul class="plain">${Object.entries(mine).map(([k,v])=>`<li>${T(names[k])} <b class="mono">×${v}</b></li>`).join('')}</ul>`:`<p class="sub">${T(B('أكمل مساراً لتظهر ردودك هنا.','Finish a track and your answers appear here.'))}</p>`}</section>
+ <section class="card"><h2>${u('rules')}</h2><ul class="plain"><li>${u('rule1')}</li><li>${u('rule2')}</li><li>${u('rule3')}</li></ul></section>`},
+
+privacy(){const P=[
+  [B('ما نجمعه','What we collect'),B('المسار المختار، الدروس المكتملة، وإجابات الاستبيان. كلها مجهولة وتُجمّع للإحصاء.','The chosen track, completed lessons and survey answers. All anonymous and pooled for statistics.')],
+  [B('ما لا نجمعه','What we do not collect'),B('لا اسم ولا بريد إلا بموافقة صريحة في مسار المتخصصين. لا إعلانات ولا أدوات تتبّع من أطراف أخرى.','No name and no email, except with explicit consent in the specialist track. No ads and no third-party trackers.')],
+  [B('الاسم على الشهادة','Name on the certificate'),B('يُكتب ويُعرض في متصفحك فقط، ولا يصل إلينا.','Typed and shown in your browser only. It never reaches us.')],
+  [B('القاصرون','Minors'),B('مسار الطلاب لا يجمع أي بيانات شخصية، وتُعرض نتائجه مجمّعة فقط.','The student track collects no personal data, and its results appear only in aggregate.')],
+  [B('حقوقك','Your rights'),B('تستطيع طلب حذف بريدك أو سحب موافقتك في أي وقت.','You can ask to delete your email or withdraw consent at any time.')],
+  [B('حدود العرض','Reporting limits'),B('لا تُنشر مجموعة أقل من 20 مستجيباً، والتوقعات تقديرية.','No group under 20 respondents is published, and forecasts are estimates.')]];
+ return `<div><span class="tag">// PRIVACY.BY.DESIGN</span><h1>${u('prT')}</h1></div><p class="note">${u('prDraft')}</p>
+ ${P.map(([h,b])=>`<section class="card"><h2>${T(h)}</h2><p>${T(b)}</p></section>`).join('')}`}
+};
+
+/* ---------- missions ---------- */
+const G={
+ s(){const g=S.G,m=MSGS[g.i];if(g.end)return endCard(g.score>=4,`${g.score}/${MSGS.length}`);
+  return `<div class="row"><h1>${T(TRACKS.s.mname)}</h1><span class="mono">${g.i+1}/${MSGS.length}</span></div>
+  <section class="card"><div class="row"><b>${u('shield')}</b><span class="mono">${g.score}/${MSGS.length}</span></div><div class="meter"><i style="width:${g.score/MSGS.length*100}%"></i></div>
+  <div class="quote">${T(m.x)}</div>
+  ${g.fb?`<p role="status">${g.fb.ok?pill('good',u('right')):pill('bad',u('wrong'))} ${T(m.w)}</p><div><button class="btn" data-act="g-next">${u('next')}</button></div>`
+        :`<div class="row" style="justify-content:flex-start;gap:10px"><button class="btn" data-act="g-real">${u('real')}</button><button class="btn ghost" data-act="g-fake">${u('fake')}</button></div>`}</section>`},
+ e(){const g=S.G,sc=SCEN[g.i],max=SCEN.length*3;if(g.end)return endCard(g.risk<=4,`${u('risk')}: ${g.risk}/${max}`);
+  return `<div class="row"><h1>${T(TRACKS.e.mname)}</h1><span class="mono">${g.i+1}/${SCEN.length}</span></div>
+  <section class="card"><div class="row"><b>${u('risk')}</b><span class="mono">${g.risk}/${max}</span></div><div class="meter risk"><i style="width:${g.risk/max*100}%"></i></div>
+  <div class="quote">${T(sc.x)}</div>
+  ${g.fb?`<p role="status">${g.fb[1]===0?pill('good',u('right')):pill('bad',u('wrong'))} ${T(g.fb[2])}</p><div><button class="btn" data-act="g-next">${u('next')}</button></div>`
+        :`<div style="display:flex;flex-direction:column;gap:8px">${sc.o.map((o,j)=>`<button class="opt" data-pick="${j}">${T(o[0])}</button>`).join('')}</div>`}</section>`},
+ p(){const g=S.G;if(g.end)return endCard(true,'HISN{'+g.frags.join('_')+'}',true);
+  const stages=[
+   {t:B('المرحلة 1: فك الترميز','Stage 1: Decode'),d:B('اكتشفت الرسالة التالية على بوابة الغرفة. فك ترميز Base64 وأدخل الكلمة.','You found this message on the room’s gate. Decode the Base64 and enter the word.'),show:B64.w},
+   {t:B('المرحلة 2: الشيفرة','Stage 2: The cipher'),d:B('شيفرة قيصر بإزاحة 3 إلى الأمام. أعد كل حرف 3 خطوات للخلف.','A Caesar cipher shifted 3 forward. Move each letter back 3 steps.'),show:CAE.w},
+   {t:B('المرحلة 3: السجلات','Stage 3: The logs'),d:B('أي عنوان IP له أكبر عدد من محاولات الدخول الفاشلة؟','Which IP address has the most failed login attempts?'),show:LOG},
+   {t:B('المرحلة 4: تتبّع الإشارة','Stage 4: Trace the signal'),d:B('سيصدر صوت 3 مرات من اتجاهات مختلفة. حدّد اتجاه كل مرة. السماعات تساعدك.','A sound plays 3 times from different directions. Pick each direction. Headphones help.'),show:null}];
+  const s=stages[g.stage];
+  return `<div class="row"><h1>${T(TRACKS.p.mname)}</h1><span class="mono">${g.stage+1}/4</span></div>
+  <section class="card"><div class="meter"><i style="width:${g.stage/4*100}%"></i></div><h2>${T(s.t)}</h2><p>${T(s.d)}</p>
+   ${s.show?`<div class="term">${esc(s.show)}</div>`:''}
+   ${g.stage<3?`<label class="f" for="pz">${T(B('إجابتك','Your answer'))}<input class="in m" id="pz" autocomplete="off" spellcheck="false"></label>
+    <p role="status" class="sub" id="pzmsg">${g.err?pill('bad',u('wrong')):''}</p><div><button class="btn" data-act="pz-check">${u('check')}</button></div>`
+   :audioStage(g)}
+   ${g.frags.length?`<div class="term">${esc('> '+g.frags.join('\n> '))}</div>`:''}</section>`}
+};
+function audioStage(g){
+ if(!S.sound||!A.ctx)return `<p class="note">${T(B('الصوت متوقف. فعّله من الأعلى، أو تجاوز هذه المرحلة.','Sound is off. Turn it on above, or skip this stage.'))}</p><div><button class="btn ghost" data-act="au-skip">${T(B('تجاوز بدون سماعات','Skip without headphones'))}</button></div>`;
+ return `<p class="mono">${g.round}/3</p><div class="row" style="justify-content:flex-start;gap:10px"><button class="btn ghost" data-act="au-play">${T(B('شغّل الإشارة','Play the signal'))}</button>
+  ${DIRS.map(d=>`<button class="btn" data-dir="${d[0]}">${T(d[1])}</button>`).join('')}</div><p role="status" class="sub" id="aumsg">${g.err?pill('bad',u('wrong')):''}</p>`}
+function endCard(ok,res,flag){return `<section class="card"><h1>${ok?u('wellDone'):u('tryAgain')}</h1>
+  <p class="${flag?'code':'mono'}">${esc(res)}</p>
+  <div class="row" style="justify-content:flex-start;gap:10px">${ok?`<button class="btn" data-act="to-survey">${u('toSurvey')}</button>`:`<button class="btn" data-act="mission">${u('retry')}</button>`}<button class="chip" data-go="track">${u('back')}</button></div></section>`}
+
+function svReady(){const s=S.sv;if(!s.rating||!s.topics.length)return false;if(S.track!=='s'&&(!s.sector||!s.hard))return false;return true}
+function rnd(n){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<n;i++)r+=a[Math.floor(Math.random()*a.length)];return r}
+
+/* ---------- render + events ---------- */
+function render(){
+ const school=S.track==='s'&&['track','lesson','game','survey','cert'].includes(S.view);
+ document.documentElement.classList.toggle('th-school',school);
+ document.documentElement.lang=S.lang;document.documentElement.dir=dir();
+ A.mode(school);
+ $('#app').innerHTML=`<div class="fx" dir="${dir()}">${topbar()}<main class="wrap">${V[S.view]()}</main>
+  <footer class="wrap sub" style="padding-block:0 24px;font-size:.8125rem">${u('footer')}</footer></div>`;
+}
+function go(v){S.view=v;render();window.scrollTo(0,0)}
+function resetG(){const t=S.track;S.G=t==='s'?{i:0,score:0,fb:null,end:false}:t==='e'?{i:0,risk:0,fb:null,end:false}:{stage:0,frags:[],err:false,end:false,round:1,seq:[],ex:null}}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){A.click();return go(d.go)}
+ if(d.track){S.track=d.track;A.click();return go('track')}
+ if(d.lesson!==undefined){S.cur=+d.lesson;A.click();return go('lesson')}
+ if(d.ans!==undefined){const l=LESSONS[S.track][S.cur],j=+d.ans,k=S.track+S.cur;S.ans[k]=j;if(j===l.a){S.lessons[S.track][S.cur]=true;A.good()}else{A.bad()}return render()}
+ if(d.pick!==undefined){const o=SCEN[S.G.i].o[+d.pick];S.G.risk+=o[1];S.G.fb=o;o[1]===0?A.good():A.bad();return render()}
+ if(d.dir){return auPick(d.dir)}
+ switch(d.act){
+  case 'lang':S.lang=S.lang==='ar'?'en':'ar';try{localStorage.setItem('hisn-lang',S.lang)}catch(x){}return render();
+  case 'sound':if(!S.sound){if(A.init())A.enable(true);}else A.enable(false);return render();
+  case 'enter-sound':if(A.init()){A.enable(true);S.hp=null;return go('hp')}S.hp='noaudio';return go('hp');
+  case 'enter-quiet':return go('tracks');
+  case 'hp-play':if(!A.init()){S.hp='noaudio';return render()}A.enable(true);A.tone(440,.5,.25,-1);A.tone(660,.5,.25,1,'sine',.8);return render();
+  case 'hp-ok':case 'hp-skip':return go('tracks');
+  case 'mission':resetG();A.click();return go('game');
+  case 'g-real':case 'g-fake':{const g=S.G,ok=(d.act==='g-real')===MSGS[g.i].real;if(ok)g.score++;g.fb={ok};ok?A.good():A.bad();return render()}
+  case 'g-next':{const g=S.G,n=S.track==='s'?MSGS.length:SCEN.length;g.fb=null;g.i++;if(g.i>=n){g.end=true;g.i=n-1;(S.track==='s'?g.score>=4:g.risk<=4)?A.win():A.bad()}return render()}
+  case 'pz-check':return pzCheck();
+  case 'au-play':return auPlay();
+  case 'au-skip':{const g=S.G;g.frags.push('NOAUDIO');g.end=true;A.click();return render()}
+  case 'to-survey':S.passed[S.track]=true;return go('survey');
+  case 'sv-send':{const s=S.sv;S.responses.push({track:S.track,topics:[...s.topics],sector:s.sector});
+    const d2=new Date(),ymd=d2.getFullYear()+String(d2.getMonth()+1).padStart(2,'0')+String(d2.getDate()).padStart(2,'0');
+    S.cert=`HSN-${S.track.toUpperCase()}-${ymd}-${rnd(5)}`;A.win();return go('cert')}
+  case 'copy':{const c=S.cert;const ok=()=>{b.textContent=u('copied')};try{navigator.clipboard.writeText(c).then(ok,()=>{})}catch(x){}return}
+ }
+});
+document.addEventListener('change',e=>{const t=e.target,s=S.sv;
+ if(t.name==='rating'||t.name==='hard'||t.name==='rec'){s[t.name]=t.name==='rating'?+t.value:t.value;return render()}
+ if(t.dataset&&t.dataset.topic){const k=t.dataset.topic;s.topics=t.checked?[...s.topics,k]:s.topics.filter(x=>x!==k);return render()}
+ if(t.id==='sector'){s.sector=t.value;return render()}
+ if(t.id==='consent'){s.consent=t.checked}
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='nm'){S.name=t.value;$('#nmOut').textContent=t.value||' '}
+ if(t.id==='comment')S.sv.comment=t.value;
+ if(t.id==='email')S.sv.email=t.value;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pz'){e.preventDefault();pzCheck()}});
+
+function pzCheck(){const g=S.G,v=($('#pz').value||'').trim().toLowerCase();
+ const ans=[B64.a,CAE.a,'185.22.9.4'][g.stage];
+ if(v===ans){g.frags.push(['sentinel','firewall','ip185'][g.stage]);g.stage++;g.err=false;if(g.stage===3){g.round=1;g.seq=[];g.ex=null}A.good()}else{g.err=true;A.bad()}
+ render()}
+function auPlay(){const g=S.G;if(!g.ex){g.ex=DIRS[Math.floor(Math.random()*3)]}
+ const d=g.ex;A.ping(d[0]==='B'?330:660,d[2],d[3],.5,.5,d[0]==='B')}
+function auPick(k){const g=S.G;if(!g.ex){g.err=false;auPlay();return}
+ if(g.ex[0]===k){g.seq.push(k);g.ex=null;g.err=false;A.good();if(g.round>=3){g.frags.push(g.seq.join(''));g.end=true;A.win()}else g.round++}else{g.err=true;A.bad()}
+ render()}
+render();
+</script>
+</body>
+</html>
