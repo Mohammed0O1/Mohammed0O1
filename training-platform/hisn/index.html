@@ -10,7 +10,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: one app shell. Dark terminal look by default; the school track switches to a clean light cyber look. Sound is part of the experience, controlled from the top bar. */
+/* Layout: one app shell. Terminal-dark look by default, clean light look for the school track. A formal paper certificate sits inside it. Progress is gamified with XP, levels and badges. */
 :root{
   --bg:#050806; --surface:#0B120E; --sunken:#070D0A; --line:#1F3A2A;
   --ink:#D6F5DF; --muted:#86A592;
@@ -29,28 +29,26 @@
   --r:14px; color-scheme:light;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
-h1,h2,h3{font-family:var(--display);line-height:1.35;margin:0;text-wrap:balance}
-h1{font-size:1.625rem;font-weight:700} h2{font-size:1.1875rem;font-weight:600} h3{font-size:1rem;font-weight:600}
+h1,h2,h3{font-family:var(--display);line-height:1.4;margin:0;text-wrap:balance}
+h1{font-size:1.625rem;font-weight:700} h2{font-size:1.1875rem;font-weight:600} h3{font-size:1.0625rem;font-weight:600}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wrap{max-width:980px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.04em}
-
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-block:8px}
 .logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-family:var(--display);font-weight:700;font-size:1.25rem}
 .logo small{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.2em}
 .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chip{border:1px solid var(--line);background:none;border-radius:999px;padding:3px 12px;font-size:.875rem;color:var(--muted)}
-.chip[aria-pressed="true"],.chip.on{border-color:var(--accent);color:var(--accent)}
+.chip.on{border-color:var(--accent);color:var(--accent)}
 main.wrap{padding-block:22px 56px;display:flex;flex-direction:column;gap:18px}
-.fx::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:25;background:repeating-linear-gradient(0deg,rgba(61,220,132,.035) 0 1px,transparent 1px 3px)}
+.fx::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:25;background:repeating-linear-gradient(0deg,rgba(61,220,132,.03) 0 1px,transparent 1px 3px)}
 :root.th-school .fx::after{display:none}
-
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .card.hero{padding:28px 20px;gap:16px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
@@ -64,36 +62,81 @@ main.wrap{padding-block:22px 56px;display:flex;flex-direction:column;gap:18px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600;border-radius:999px;padding:1px 10px;white-space:nowrap}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .pill.good{color:var(--accent);background:var(--accent-soft)} .pill.bad{color:var(--danger);background:var(--danger-soft)} .pill.idle{color:var(--muted);background:var(--sunken)}
-
 .brandmark{font-family:var(--display);font-weight:700;font-size:clamp(3rem,12vw,5.5rem);line-height:1;color:var(--accent)}
+.feat{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.feat div{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;background:var(--sunken);font-size:.9375rem}
+.feat b{display:block;color:var(--accent);font-family:var(--display)}
 .track{text-align:start;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .track:hover{border-color:var(--accent)}
 .track .meta{font-size:.8125rem;color:var(--muted)}
 ul.plain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
-.lesson{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--surface);width:100%;text-align:start}
-.lesson:hover{border-color:var(--accent)}
 .meter{height:10px;background:var(--sunken);border-radius:6px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .4s}
-.meter.risk i{background:var(--danger)}
+.meter.risk i{background:var(--danger)} .meter.warn i{background:var(--warn)}
 .opt{display:flex;gap:10px;align-items:baseline;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;background:none;text-align:start;width:100%}
 .opt:hover:not(:disabled){border-color:var(--accent)}
 .opt.ok{border-color:var(--accent);background:var(--accent-soft)} .opt.no{border-color:var(--danger);background:var(--danger-soft)}
 .quote{border:1px dashed var(--line);border-radius:var(--r);padding:16px;font-size:1.0625rem;background:var(--sunken)}
 .term{font-family:var(--mono);direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:.875rem;line-height:1.8;overflow-x:auto;white-space:pre;color:var(--accent)}
-.in{border:1px solid var(--line);background:var(--sunken);border-radius:var(--r);padding:8px 12px;width:100%;max-width:420px}
+.in{border:1px solid var(--line);background:var(--sunken);border-radius:var(--r);padding:8px 12px;width:100%;max-width:460px}
 .in.m{font-family:var(--mono);direction:ltr;text-align:left}
 label.f{display:flex;flex-direction:column;gap:6px;font-weight:600}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 legend{font-weight:600;padding:0;margin-bottom:6px}
 .choice{display:flex;gap:10px;align-items:baseline;font-weight:400}
-.cert{border:2px solid var(--accent);border-radius:4px;padding:28px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;position:relative}
-.cert .nm{font-family:var(--display);font-size:1.75rem;font-weight:700;color:var(--accent);min-height:2.4rem;overflow-wrap:anywhere}
-.code{font-family:var(--mono);direction:ltr;font-size:1.25rem;letter-spacing:.12em;color:var(--accent);border:1px solid var(--line);background:var(--sunken);border-radius:var(--r);padding:8px 14px}
-.stamp{position:absolute;inset-block-start:10px;inset-inline-start:10px;font-size:.75rem;color:var(--warn);border:1px solid var(--warn);padding:0 8px;border-radius:4px}
 .scroll{overflow-x:auto}
 .spark{display:grid;grid-template-columns:minmax(110px,1fr) minmax(150px,2fr) auto;gap:10px 14px;align-items:center}
 @media (max-width:560px){.spark{grid-template-columns:1fr auto}.spark svg{grid-column:1/-1;order:3}}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+
+/* reading */
+.sec{display:flex;flex-direction:column;gap:6px}
+.sec p{font-size:1.0625rem;line-height:1.95;max-width:68ch}
+.exbox{border:1px solid var(--line);background:var(--sunken);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.exbox .lab{font-family:var(--mono);font-size:.75rem;color:var(--warn);letter-spacing:.1em}
+.keys li{display:flex;gap:10px;align-items:flex-start}
+.keys svg{flex:none;margin-top:6px}
+.qhead{display:flex;gap:6px;align-items:center}
+.qhead i{flex:1;height:6px;border-radius:3px;background:var(--sunken)} .qhead i.on{background:var(--accent)}
+
+/* path */
+.path{display:flex;flex-direction:column;gap:0}
+.node{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:stretch}
+.node .rail{display:flex;flex-direction:column;align-items:center}
+.node .rail b{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--mono);background:var(--surface);flex:none}
+.node .rail s{flex:1;width:2px;background:var(--line);margin-block:2px}
+.node:last-child .rail s{display:none}
+.node.done .rail b{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.node.done .rail s{background:var(--accent)}
+.node .body{padding-bottom:14px}
+.lesson{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--surface);width:100%;text-align:start}
+.lesson:hover:not(:disabled){border-color:var(--accent)}
+.lesson:disabled{opacity:.55;cursor:not-allowed}
+
+/* profile and badges */
+.badges{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.badge{border:1px solid var(--line);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:.8125rem;color:var(--muted)}
+.badge b{font-family:var(--display);font-size:.875rem;color:var(--ink)}
+.badge.on{border-color:var(--accent)} .badge.on svg path{fill:var(--accent)} .badge.off svg path{fill:var(--line)}
+.fact{border:1px dashed var(--accent);border-radius:var(--r);padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+
+/* certificate: a paper document, always light */
+.certwrap{container-type:inline-size}
+.paper{--navy:#14274A;--gold:#A67C1F;background:#FBF8EF;color:#14274A;position:relative;padding:clamp(22px,5cqw,48px);border:3px solid #14274A;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6cqw,16px);text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.paper::before{content:"";position:absolute;inset:7px;border:1.5px solid #A67C1F;pointer-events:none}
+.paper::after{content:"";position:absolute;inset:13px;border:1px solid rgba(20,39,74,.45);pointer-events:none}
+.paper .iss{font-size:clamp(.75rem,1.9cqw,.95rem);letter-spacing:.06em;color:#8A6615;font-weight:600}
+.paper h2{font-family:var(--display);font-size:clamp(1.5rem,5.4cqw,2.75rem);color:#14274A;letter-spacing:.02em}
+.paper .lead{font-size:clamp(.85rem,2cqw,1.05rem)}
+.paper .nm{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,4.6cqw,2.3rem);border-bottom:1.5px solid #A67C1F;min-width:60%;max-width:100%;padding-inline:14px;min-height:1.7em;overflow-wrap:anywhere}
+.paper .body{font-size:clamp(.85rem,2.1cqw,1.05rem);max-width:46em;line-height:2}
+.paper .foot{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;width:100%;align-items:end;margin-top:10px}
+.paper .foot>div{display:flex;flex-direction:column;gap:2px;font-size:clamp(.7rem,1.7cqw,.875rem);min-width:0}
+.paper .foot .c{align-items:center}
+.paper .sig{border-top:1px solid #14274A;padding-top:4px;margin-top:22px}
+.paper .cd{font-family:var(--mono);direction:ltr;letter-spacing:.08em;font-weight:500;overflow-wrap:anywhere}
+.paper .fine{font-size:clamp(.65rem,1.5cqw,.78rem);color:#5B6780}
+@media (max-width:520px){.paper .foot{grid-template-columns:1fr}.paper .foot .c{order:-1}}
 @media (prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
 
@@ -104,56 +147,63 @@ legend{font-weight:600;padding:0;margin-bottom:6px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const B=(ar,en)=>({ar,en});
-const S={lang:'ar',view:'welcome',track:null,hp:null,sound:false,lessons:{s:{},e:{},p:{}},passed:{},ans:{},
-  G:null,sv:{rating:null,topics:[],hard:null,sector:'',rec:null,comment:'',email:'',consent:false},
-  cert:null,name:'',responses:[]};
+const S={lang:'ar',view:'welcome',track:null,cur:0,lessons:{s:{},e:{},p:{}},passed:{},ls:null,G:null,xp:0,aw:{},flags:{},fact:0,
+  sv:{rating:null,topics:[],hard:null,sector:'',rec:null,comment:'',email:'',consent:false},
+  cert:null,certInfo:null,name:'',responses:[],pw:'',url:''};
 try{const l=localStorage.getItem('hisn-lang');if(l==='ar'||l==='en')S.lang=l}catch(e){}
 const T=o=>o[S.lang];
+const dir=()=>S.lang==='ar'?'rtl':'ltr';
 const U={
- insights:B('مؤشر الاحتياج','Needs insights'),privacy:B('الخصوصية','Privacy'),sound:B('الصوت','Sound'),
+ insights:B('مؤشر الاحتياج','Needs insights'),privacy:B('الخصوصية','Privacy'),lab:B('المختبر','Lab'),
  tagline:B('تعلّم. احمِ نفسك. ابدأ مهنتك.','Learn. Protect yourself. Start your career.'),
  beta:B('منصة تجريبية مجانية. رأيك يطوّرها، ولهذا نطلب استبياناً قصيراً قبل إصدار شهادتك.','A free pilot platform. Your feedback shapes it, so we ask for a short survey before issuing your certificate.'),
- enterSound:B('ادخل بالصوت','Enter with sound'),enterQuiet:B('ادخل بدون صوت','Enter without sound'),
- hpHint:B('للتجربة الكاملة ضع السماعات. الصوت يتولّد في متصفحك ولا يحمّل ملفات.','Wear headphones for the full experience. Sound is generated in your browser, nothing to download.'),
- hpTitle:B('اختبار السماعات','Headphone check'),
- hpDesc:B('سنشغّل نغمتين. الأولى في الأذن اليسرى، والثانية في اليمنى.','Two tones will play. The first in your left ear, the second in your right.'),
- hpPlay:B('شغّل النغمتين','Play the tones'),hpHeard:B('سمعتهما بالترتيب','I heard both, in order'),hpSkip:B('تابع بدون سماعات','Continue without headphones'),
- hpNoAudio:B('متصفحك لا يدعم الصوت. يمكنك المتابعة بدون صوت.','Your browser does not support audio. You can continue without sound.'),
- pick:B('اختر مسارك','Choose your track'),pickSub:B('كل مسار ينتهي بمهمة تفاعلية. أكملها لتصل إلى الاستبيان ثم الشهادة.','Each track ends with an interactive mission. Finish it to reach the survey, then your certificate.'),
+ enter:B('ابدأ الرحلة','Start the journey'),
+ f1t:B('مجانية','Free'),f1d:B('دروس واختبارات ومهام وشهادة دون رسوم.','Lessons, quizzes, missions and a certificate at no cost.'),
+ f2t:B('بلغتين','Two languages'),f2d:B('عربية وإنجليزية بضغطة واحدة.','Arabic and English in one tap.'),
+ f3t:B('خصوصية أولاً','Privacy first'),f3d:B('لا حسابات ولا بيانات شخصية للتعلّم.','No accounts and no personal data to learn.'),
+ pick:B('اختر مسارك','Choose your track'),pickSub:B('اقرأ الدروس، أجب عن الاختبارات، ثم أنجز المهمة الأخيرة لتصل إلى الشهادة.','Read the lessons, pass the quizzes, then finish the final mission to reach your certificate.'),
  lessons:B('دروس','lessons'),min:B('دقيقة','min'),mission:B('المهمة الأخيرة','Final mission'),
  back:B('رجوع','Back'),next:B('التالي','Next'),done:B('تم','Done'),
- progress:B('تقدمك','Your progress'),locked:B('تفتح بعد إكمال الدروس الثلاثة','Unlocks after the three lessons'),
+ progress:B('تقدمك','Your progress'),locked:B('تفتح بعد إكمال الدروس','Unlocks after the lessons'),
  start:B('ابدأ','Start'),check:B('تحقق','Check'),retry:B('أعد المحاولة','Try again'),toSurvey:B('إلى الاستبيان','To the survey'),
  right:B('إجابة صحيحة','Correct'),wrong:B('إجابة غير صحيحة','Not quite'),
  real:B('حقيقية','Real'),fake:B('مزيفة','Fake'),
+ xp:B('نقطة','XP'),level:B('المستوى','Level'),badgesT:B('أوسمتك','Your badges'),
+ factT:B('هل تعلم؟','Did you know?'),anotherFact:B('معلومة أخرى','Another fact'),
+ read:B('اقرأ بتمهّل','Read carefully'),readTime:B('زمن القراءة التقريبي','Estimated reading time'),
+ example:B('مثال من الواقع','Real-life example'),keyT:B('أهم ما يجب تذكره','Key points'),
+ finishedRead:B('أنهيت القراءة، ابدأ الاختبار','I finished reading, start the quiz'),
+ quizT:B('اختبار الدرس','Lesson quiz'),question:B('سؤال','Question'),of:B('من','of'),
+ passedL:B('اجتزت الدرس','Lesson passed'),failedL:B('لم تجتز بعد. تحتاج إجابتين صحيحتين على الأقل.','Not yet. You need at least two correct answers.'),
+ reread:B('أعد قراءة الدرس','Re-read the lesson'),toPath:B('العودة إلى المسار','Back to the path'),
+ hint:B('تلميح (−5 نقاط)','Hint (−5 XP)'),score:B('نتيجتك','Your score'),
  svTitle:B('رأيك قبل الشهادة','Your feedback before the certificate'),
  svSub:B('هذه منصة تجريبية. إجاباتك مجهولة وتُجمّع مع غيرها لتطوير الدورات.','This is a pilot. Your answers are anonymous and pooled with others to improve the courses.'),
  q1:B('كيف تقيّم التجربة؟','How would you rate the experience?'),
  q2:B('ما المواضيع التي تحتاجها أكثر؟ (اختر واحداً أو أكثر)','Which topics do you need most? (pick one or more)'),
  q3:B('كيف وجدت صعوبة المحتوى؟','How hard was the content?'),
- q4:B('جهة عملك أو دراستك','Your sector'),
- q5:B('هل توصي بالمنصة لغيرك؟','Would you recommend it?'),
+ q4:B('جهة عملك أو دراستك','Your sector'),q5:B('هل توصي بالمنصة لغيرك؟','Would you recommend it?'),
  q6:B('ملاحظة أو اقتراح (اختياري)','A note or suggestion (optional)'),
- easy:B('سهل','Easy'),okay:B('مناسب','Just right'),hard:B('صعب','Hard'),
- yes:B('نعم','Yes'),maybe:B('ربما','Maybe'),no:B('لا','No'),
+ easy:B('سهل','Easy'),okay:B('مناسب','Just right'),hard:B('صعب','Hard'),yes:B('نعم','Yes'),maybe:B('ربما','Maybe'),no:B('لا','No'),
  sGov:B('جهة حكومية','Government'),sPriv:B('قطاع خاص','Private sector'),sEdu:B('تعليم','Education'),sInd:B('فرد / باحث عن عمل','Individual / job seeker'),sNone:B('أفضّل عدم الإفصاح','Prefer not to say'),
  choose:B('اختر','Choose'),
  emailL:B('بريدك لدعوتك إلى دورات متقدمة (اختياري)','Your email, to invite you to advanced courses (optional)'),
  consentL:B('أوافق على استخدام بريدي لهذا الغرض فقط، ويمكنني الانسحاب في أي وقت.','I agree my email is used for this purpose only, and I can withdraw any time.'),
  svNote:B('في هذا النموذج لا يُرسل شيء خارج متصفحك. عند الإطلاق ستُرسل الإجابات المجهولة فقط.','In this prototype nothing leaves your browser. At launch only the anonymous answers will be sent.'),
  svSend:B('أرسل واحصل على الشهادة','Submit and get my certificate'),svMissing:B('أكمل التقييم والمواضيع وجهتك للمتابعة.','Complete rating, topics and sector to continue.'),
- certT:B('شهادة إنجاز','Certificate of completion'),certName:B('اسمك كما تريده على الشهادة','Your name as it should appear'),
+ final:B('اكتملت المهمة','Mission complete'),certNameL:B('اسمك كما تريده على الشهادة','Your name as it should appear'),
  certNameH:B('يُكتب في متصفحك فقط ولا يُحفظ عندنا.','Typed in your browser only. We do not store it.'),
- certBody:B('أتمّ بنجاح المسار التجريبي','has successfully completed the pilot track'),
- certCode:B('رمز الشهادة','Certificate code'),certVerify:B('التحقق من الرمز يتاح عند الإطلاق الرسمي.','Code verification becomes available at official launch.'),
- pilot:B('نسخة تجريبية','Pilot'),copy:B('انسخ الرمز','Copy code'),copied:B('تم النسخ','Copied'),
+ issuer:B('منصة حصن للتوعية والتدريب السيبراني','Hisn Platform for Cyber Awareness and Training'),
+ certT:B('شهادة إتمام','Certificate of Completion'),certLead:B('تشهد منصة حصن بأن','Hisn Platform hereby certifies that'),
+ certDate:B('تاريخ الإصدار','Date of issue'),certNo:B('رقم الشهادة','Certificate no.'),certSig:B('مدير البرنامج','Programme director'),
+ certFine:B('شهادة تجريبية. يتاح التحقق من الرقم عند الإطلاق الرسمي.','Pilot certificate. Number verification becomes available at official launch.'),
+ copy:B('انسخ الرقم','Copy number'),copied:B('تم النسخ','Copied'),
  proCta:B('أظهرت قدرة جيدة. دوراتنا المتقدمة في الدفاع والهجوم السيبراني مناسبة لمستواك.','You showed real skill. Our advanced defence and offence courses suit your level.'),
  demo:B('بيانات تجريبية للشرح فقط، وليست أرقاماً حقيقية.','Sample data for illustration only, not real figures.'),
  inTitle:B('مؤشر الاحتياج التدريبي','Training needs insights'),
  inSub:B('كيف تتحول الاستبيانات المجهولة إلى توقع لما سيحتاجه المجتمع من دورات.','How anonymous surveys become a forecast of what training the community will need.'),
  demandT:B('الطلب الأسبوعي على المواضيع (آخر 8 أسابيع وتوقع 4 أسابيع)','Weekly demand by topic (last 8 weeks, 4-week forecast)'),
- sectorT:B('توزيع المستجيبين حسب القطاع','Respondents by sector'),
- thisSession:B('ردود هذه الجلسة','Responses in this session'),
+ sectorT:B('توزيع المستجيبين حسب القطاع','Respondents by sector'),thisSession:B('ردود هذه الجلسة','Responses in this session'),
  rules:B('قواعد النزاهة في العرض','Integrity rules for reporting'),
  rule1:B('لا تُعرض أي مجموعة أقل من 20 مستجيباً حتى لا يمكن التعرف على أحد.','No group under 20 respondents is shown, so nobody can be identified.'),
  rule2:B('لا تُربط الردود باسم أو بريد، ولا تُجمع بيانات قاصرين.','Answers are never linked to a name or email, and no data is collected from minors.'),
@@ -163,82 +213,148 @@ const U={
  footer:B('منصة حصن · نسخة تجريبية مجانية','Hisn Platform · free pilot'),
  shield:B('درع المدينة','City shield'),risk:B('مؤشر الخطر','Risk meter'),
  wellDone:B('أحسنت!','Well done!'),tryAgain:B('لم تكتمل المهمة بعد.','Mission not complete yet.'),
- final:B('اكتملت المهمة','Mission complete')
+ labT:B('مختبر الأدوات','Tools lab'),labSub:B('أدوات تعمل داخل متصفحك فقط. لا يُرسل ما تكتبه إلى أي مكان.','Tools that run only in your browser. Nothing you type is sent anywhere.'),
+ pwT:B('فاحص قوة كلمة المرور','Password strength checker'),pwWarn:B('لا تكتب كلمة مرورك الحقيقية. جرّب كلمات أو جملاً مشابهة.','Do not type your real password. Try similar words or phrases.'),
+ pwPh:B('اكتب كلمة مرور تجريبية','Type a sample password'),
+ urlT:B('فاحص الروابط المشبوهة','Suspicious link inspector'),urlWarn:B('يفحص شكل الرابط فقط ولا يفتحه ولا يتصل به.','Checks the link’s shape only; it never opens or contacts it.'),
+ urlPh:B('الصق رابطاً للفحص','Paste a link to inspect'),inspect:B('افحص','Inspect'),tryEx:B('جرّب مثالاً:','Try an example:')
 };
 const u=k=>T(U[k]);
+const SEC=(h,p)=>[h,p];
 
 /* ---------- content ---------- */
 const TRACKS={
  s:{tag:'TRACK-S',name:B('حُماة المدينة الرقمية','Digital City Guardians'),who:B('لطلاب المدارس','For school students'),
-    desc:B('قصص وألعاب قصيرة تعلّمك كيف تبقى آمناً على الإنترنت.','Short stories and games on staying safe online.'),
-    mname:B('أنقذ المدينة','Save the City'),min:20},
+    desc:B('قصص وألعاب قصيرة تعلّمك كيف تبقى آمناً على الإنترنت.','Short stories and games on staying safe online.'),mname:B('أنقذ المدينة','Save the City'),min:40,pass:6},
  e:{tag:'TRACK-E',name:B('يوم عمل آمن','A Safe Workday'),who:B('للموظفين من غير المتخصصين','For non-specialist employees'),
-    desc:B('مواقف من يوم العمل: التصيّد، البيانات، والذكاء الاصطناعي.','Real workday situations: phishing, data and AI.'),
-    mname:B('يوم في المكتب','A Day at the Office'),min:30},
+    desc:B('مواقف من يوم العمل: التصيّد، البيانات، والذكاء الاصطناعي.','Real workday situations: phishing, data and AI.'),mname:B('يوم في المكتب','A Day at the Office'),min:55},
  p:{tag:'TRACK-P',name:B('مختبر القدرات السيبرانية','Cyber Skills Lab'),who:B('للباحثين والخريجين والمتخصصين','For graduates and IT specialists'),
-    desc:B('دروس تقنية وألغاز حقيقية تكشف مستواك.','Technical lessons and real puzzles that reveal your level.'),
-    mname:B('الغرفة المغلقة','The Sealed Room'),min:45}
+    desc:B('دروس تقنية وألغاز حقيقية تكشف مستواك.','Technical lessons and real puzzles that reveal your level.'),mname:B('الغرفة المغلقة','The Sealed Room'),min:75}
 };
 const LESSONS={
- s:[
-  {t:B('كلمة المرور كمفتاح بيتك','Your password is your house key'),
-   b:B('لا تعطِ مفتاح بيتك لأحد، وكذلك كلمة مرورك. أقوى كلمة مرور جملة طويلة يسهل عليك تذكّرها.','You never hand out your house key, and the same goes for passwords. The strongest password is a long phrase you can remember.'),
-   q:B('أي كلمة مرور هي الأقوى؟','Which password is strongest?'),
-   o:[B('12345','123456'),B('محمد2015','mike2015'),B('قطتي-تحب-السمك-في-الصيف!','my-cat-loves-fish-in-summer!')],a:2,
-   w:B('الجملة الطويلة يصعب تخمينها، ويسهل تذكّرها.','A long phrase is hard to guess and easy to remember.')},
-  {t:B('أسرارك ليست للغرباء','Your secrets are not for strangers'),
-   b:B('اسم مدرستك وعنوانك وصورك أسرار. شخص لا تعرفه في الواقع يبقى غريباً مهما كان لطيفاً.','Your school, address and photos are private. Someone you do not know in real life is a stranger, however friendly.'),
-   q:B('شخص في لعبة طلب صورتك واسم مدرستك. ماذا تفعل؟','Someone in a game asks for your photo and school name. What do you do?'),
-   o:[B('أرسلهما، فهو لطيف','Send them, they seem nice'),B('أخبر شخصاً بالغاً أثق به وأحظر الغريب','Tell a trusted adult and block them'),B('أسأله من يكون ثم أقرر','Ask who they are, then decide')],a:1,
-   w:B('إخبار شخص بالغ يحميك ويحمي غيرك.','Telling an adult protects you and others.')},
-  {t:B('جوائز مزيفة','Fake prizes'),
-   b:B('«فزت بجائزة! اضغط الآن» رسالة خدعة تريد بياناتك. الجوائز الحقيقية لا تطلب منك شيئاً.','«You won a prize! Click now» is a trick to get your data. Real prizes never ask you for anything.'),
-   q:B('وصلتك رسالة: فزت بلعبة مجانية، اضغط هنا. الصواب:','A message says you won a free game, click here. The right move:'),
-   o:[B('أضغط بسرعة قبل انتهاء الوقت','Click fast before time runs out'),B('أتجاهلها وأخبر شخصاً بالغاً','Ignore it and tell an adult'),B('أرسلها لأصدقائي','Forward it to friends')],a:1,
-   w:B('الاستعجال علامة خدعة.','Rushing you is a sign of a trick.')}
- ],
- e:[
-  {t:B('كيف تكشف التصيّد','Spotting phishing'),
-   b:B('علامات التصيّد: استعجال، مرسل بنطاق غريب، رابط لا يطابق الاسم، وطلب بيانات سرية.','Signs of phishing: urgency, an odd sender domain, a link that does not match, and a request for secrets.'),
-   q:B('رسالة من hr@company-support.co تطلب تأكيد كلمة مرورك خلال ساعة. ماذا تفعل؟','A message from hr@company-support.co asks you to confirm your password within an hour. You:'),
-   o:[B('أؤكدها لأن المهلة قصيرة','Confirm it, the deadline is short'),B('أبلّغ فريق الأمن ولا أرد','Report it to security and do not reply'),B('أرد وأسأل عن السبب','Reply and ask why')],a:1,
-   w:B('لا جهة محترمة تطلب كلمة المرور. الإبلاغ يحمي زملاءك.','No legitimate team asks for your password. Reporting protects colleagues.')},
-  {t:B('حماية بيانات العمل','Protecting work data'),
-   b:B('بيانات العملاء والعقود تُتداول عبر القنوات المعتمدة فقط، لا عبر البريد الشخصي أو تطبيقات المحادثة.','Customer and contract data moves only through approved channels, never personal email or chat apps.'),
-   q:B('تريد العمل من البيت. هل ترسل قائمة العملاء إلى بريدك الشخصي؟','You want to work from home. Do you email the customer list to your personal inbox?'),
-   o:[B('نعم، مرة واحدة فقط','Yes, just once'),B('لا، أستخدم الوصول المعتمد عن بعد','No, I use the approved remote access'),B('نعم لكن بملف مضغوط','Yes, but zipped')],a:1,
-   w:B('الضغط لا يحمي البيانات خارج بيئة العمل.','Zipping does not protect data outside the work environment.')},
-  {t:B('استخدام الذكاء الاصطناعي بأمان','Using AI safely'),
-   b:B('ما تكتبه في أداة ذكاء اصطناعي عامة قد يُخزَّن. لا تدخل أسراراً أو بيانات أشخاص.','What you type into a public AI tool may be stored. Never enter secrets or personal data.'),
-   q:B('تريد تلخيص عقد سري بأداة ذكاء اصطناعي عامة. الصواب:','You want to summarise a confidential contract with a public AI tool. The right move:'),
-   o:[B('ألصقه كاملاً لتوفير الوقت','Paste it in full to save time'),B('أستخدم أداة معتمدة من جهتي أو أحذف البيانات الحساسة','Use an approved tool or remove sensitive data first'),B('أكتب نصفه فقط','Paste only half')],a:1,
-   w:B('الأداة المعتمدة أو إزالة الحساس هما الطريقان الآمنان.','An approved tool or stripping sensitive parts are the safe routes.')}
- ],
- p:[
-  {t:B('الثلاثية السرية والسلامة والإتاحة','The CIA triad'),
-   b:B('السرية، السلامة، الإتاحة: ثلاثة أهداف يُقاس بها أي نظام آمن. الهجوم يستهدف واحداً أو أكثر.','Confidentiality, Integrity, Availability: the three goals any secure system is measured by. Attacks target one or more.'),
-   q:B('مهاجم يغيّر مبلغ تحويل أثناء انتقاله. أي هدف انكسر؟','An attacker changes a transfer amount in transit. Which goal broke?'),
-   o:[B('السرية','Confidentiality'),B('السلامة','Integrity'),B('الإتاحة','Availability')],a:1,
-   w:B('تعديل البيانات دون إذن كسرٌ للسلامة.','Altering data without authorisation breaks integrity.')},
-  {t:B('التجزئة والتشفير','Hashing vs encryption'),
-   b:B('التجزئة اتجاه واحد ولا تُعكس. التشفير يُعكس بالمفتاح الصحيح.','Hashing is one-way and cannot be reversed. Encryption can be reversed with the right key.'),
-   q:B('أيهما يمكن فك نتيجته بالمفتاح؟','Which can be reversed using a key?'),
-   o:[B('التجزئة SHA-256','SHA-256 hashing'),B('التشفير AES','AES encryption'),B('كلاهما','Both')],a:1,
-   w:B('AES تشفير متماثل يُفك بالمفتاح، أما SHA-256 فلا يُعكس.','AES is symmetric and reversible with the key; SHA-256 is not.')},
-  {t:B('حقن SQL','SQL injection'),
-   b:B('حين يُدمج إدخال المستخدم في استعلام قاعدة البيانات دون معالجة، يستطيع المهاجم تغيير معنى الاستعلام.','When user input is merged into a database query unsanitised, an attacker can change the query’s meaning.'),
-   q:B("الإدخال ' OR '1'='1 في حقل الدخول يستهدف:","The input ' OR '1'='1 in a login field targets:"),
-   o:[B('حقن SQL','SQL injection'),B('هجوم حجب الخدمة','Denial of service'),B('التصيّد','Phishing')],a:0,
-   w:B('الدفاع: استعلامات معلَّمة (Parameterised queries).','Defence: parameterised queries.')}
- ]
-};
+s:[
+{t:B('كلمة المرور كمفتاح بيتك','Your password is your house key'),min:6,
+ secs:[
+  SEC(B('لماذا نحتاج كلمة مرور؟','Why do we need a password?'),B('كلمة المرور تحمي حسابك مثل قفل الباب. إذا عرفها شخص آخر استطاع أن يدخل ويرى صورك ورسائلك ويتصرف باسمك.','A password protects your account like a lock on a door. If someone else learns it, they can get in, see your photos and messages, and act in your name.')),
+  SEC(B('ما الذي يجعلها قوية؟','What makes it strong?'),B('الطول أهم من التعقيد. جملة من أربع كلمات أو أكثر مثل «قطتي-تحب-السمك-في-الصيف» أقوى من كلمة قصيرة فيها رموز كثيرة. وتجنّب اسمك وتاريخ ميلادك والأرقام المتسلسلة مثل 12345.','Length matters more than complexity. A phrase of four or more words like «my-cat-loves-fish-in-summer» beats a short word full of symbols. Avoid your name, your birthday and runs of numbers like 12345.')),
+  SEC(B('من يحق له معرفتها؟','Who may know it?'),B('أنت فقط، ويمكن لوالديك مساعدتك على حفظها. لا تعطها لأصدقائك حتى لو كانوا مقرّبين، فقد يخطئون أو يغضبون يوماً ما.','Only you, and your parents can help you keep it safe. Do not give it to friends, even close ones; people make mistakes or fall out.')),
+  SEC(B('قاعدة ذهبية','A golden rule'),B('لكل حساب مهم كلمة مرور مختلفة. إن عرف أحدهم كلمة واحدة فلن يفتح بها كل أبوابك.','Use a different password for every important account. If someone learns one, they cannot open all your doors with it.'))],
+ ex:B('هند استخدمت كلمة المرور نفسها في لعبتها وبريدها. سُرقت كلمة مرور اللعبة من موقع ضعيف، فدخل المحتال إلى بريدها أيضاً.','Hind used the same password for her game and her email. The game password leaked from a weak site, and the trickster got into her email too.'),
+ key:[B('اجعلها جملة طويلة','Make it a long phrase'),B('لا تشاركها إلا مع والديك','Share it only with your parents'),B('كلمة مختلفة لكل حساب مهم','A different one for every important account')],
+ qs:[
+  {q:B('أي كلمة مرور هي الأقوى؟','Which password is strongest?'),o:[B('12345','123456'),B('محمد2015','mike2015'),B('قطتي-تحب-السمك-في-الصيف!','my-cat-loves-fish-in-summer!')],a:2,w:B('الجملة الطويلة يصعب تخمينها ويسهل تذكّرها.','A long phrase is hard to guess and easy to remember.')},
+  {q:B('صديقتك تريد كلمة مرور لعبتك لتلعب بدلاً منك. الصواب؟','Your friend wants your game password to play for you. What is right?'),o:[B('أعطيها فهي صديقتي','Give it, she is my friend'),B('لا أعطيها وأعرض أن نلعب معاً','No, I offer to play together'),B('أعطيها نصف الكلمة','Give her half of it')],a:1,w:B('كلمة المرور لك وحدك، ويمكنكما اللعب معاً دون مشاركتها.','The password is yours alone; you can play together without sharing it.')},
+  {q:B('لماذا لا نستخدم كلمة المرور نفسها في كل مكان؟','Why not use the same password everywhere?'),o:[B('لأنها تُنسى بسرعة','It is forgotten quickly'),B('لأن معرفتها في مكان واحد تفتح كل الحسابات','Learning it in one place opens every account'),B('لأن المواقع تمنع ذلك','Websites forbid it')],a:1,w:B('كلمة واحدة مسروقة تفتح كل حساب تستخدمها فيه.','One stolen password opens every account that uses it.')}]},
+{t:B('أسرارك ليست للغرباء','Your secrets are not for strangers'),min:6,
+ secs:[
+  SEC(B('ما المعلومات الخاصة؟','What is private information?'),B('اسمك الكامل، عنوانك، اسم مدرستك، رقم هاتفك، صورك، ومكانك الآن. هذه أشياء لا نعطيها لمن لا نعرفه في الحياة الحقيقية.','Your full name, address, school, phone number, photos and where you are right now. We never give these to someone we do not know in real life.')),
+  SEC(B('الغريب قد يكون لطيفاً','A stranger can seem friendly'),B('بعض الناس يتظاهرون بأنهم أطفال في مثل عمرك، ويتحدثون بلطف ويقدّمون هدايا داخل الألعاب ثم يطلبون صورة أو سراً. اللطف وحده لا يعني الأمان.','Some people pretend to be kids your age, speak kindly and offer gifts in games, then ask for a photo or a secret. Being kind does not mean being safe.')),
+  SEC(B('علامات تنبيه','Warning signs'),B('أن يطلب منك إبقاء الحديث سراً عن والديك، أو يطلب صوراً، أو يعرض هدية مقابل معلومات، أو يدعوك للانتقال إلى تطبيق آخر.','Asking you to keep the chat secret from your parents, asking for photos, offering a gift for information, or inviting you to move to another app.')),
+  SEC(B('ماذا تفعل؟','What should you do?'),B('توقف عن الرد، واحفظ الرسالة، وأخبر شخصاً بالغاً تثق به فوراً، ثم احظر الحساب. لن يلومك أحد لأنك أخبرت، بل سيفخرون بك.','Stop replying, keep the message, tell a trusted adult right away, then block the account. Nobody will blame you for telling; they will be proud of you.'))],
+ ex:B('طلب لاعب في لعبة جماعية من ياسر صورة من مدرسته مقابل شخصية نادرة. أخبر ياسر أمه، فحظرا الحساب وبلّغا إدارة اللعبة.','A player in a team game asked Yasser for a photo of his school in return for a rare character. Yasser told his mum, and together they blocked the account and reported it to the game.'),
+ key:[B('الخاص يبقى خاصاً','Private stays private'),B('اللطف لا يعني الأمان','Kind does not mean safe'),B('أخبر شخصاً بالغاً فوراً','Tell an adult right away')],
+ qs:[
+  {q:B('شخص في لعبة طلب صورتك واسم مدرستك. ماذا تفعل؟','Someone in a game asks for your photo and school name. What do you do?'),o:[B('أرسلهما، فهو لطيف','Send them, they seem nice'),B('أخبر شخصاً بالغاً أثق به وأحظر الغريب','Tell a trusted adult and block them'),B('أسأله من يكون ثم أقرر','Ask who they are, then decide')],a:1,w:B('إخبار شخص بالغ يحميك ويحمي غيرك.','Telling an adult protects you and others.')},
+  {q:B('أي مما يلي معلومة خاصة؟','Which of these is private information?'),o:[B('لوني المفضل','My favourite colour'),B('اسم مدرستي وصفّي','My school and class'),B('اسم لعبتي المفضلة','My favourite game')],a:1,w:B('اسم المدرسة يكشف أين تكون كل يوم.','Your school shows where you are every day.')},
+  {q:B('طلب منك لاعب ألا تخبر أحداً بحديثكما. هذه علامة:','A player tells you not to tell anyone about your chat. This is a sign of:'),o:[B('صديق جيد','A good friend'),B('تنبيه يستدعي إخبار شخص بالغ','A warning: tell an adult'),B('أمر عادي','Something normal')],a:1,w:B('طلب السرية عن الأهل علامة خطر.','Asking for secrecy from your family is a danger sign.')}]},
+{t:B('الرسائل المزيفة والجوائز','Fake messages and prizes'),min:6,
+ secs:[
+  SEC(B('الخدعة بسيطة','The trick is simple'),B('يرسل المحتال رسالة تبدو مفرحة: «ربحت!» أو مخيفة: «سيُغلق حسابك!». يريد أن تضغط بسرعة دون تفكير.','The trickster sends a message that sounds exciting: «You won!» or scary: «Your account will be closed!». They want you to click fast without thinking.')),
+  SEC(B('ثلاث علامات','Three signs'),B('الاستعجال («الآن!»)، والوعد الكبير (جائزة مجانية)، وطلب سر (كلمة مرور أو رمز). إن رأيت واحدة منها فتوقف.','Rushing («Now!»), a big promise (a free prize), and a request for a secret (a password or code). If you see one, stop.')),
+  SEC(B('قبل أن تضغط','Before you click'),B('اسأل: هل أعرف المرسل؟ هل كنت أتوقع هذه الرسالة؟ هل تطلب شيئاً غريباً؟ وإن شككت فأرها لشخص بالغ.','Ask: do I know the sender? Was I expecting this message? Is it asking for something strange? If unsure, show it to an adult.')),
+  SEC(B('الرموز السرية','Secret codes'),B('رمز التحقق الذي يصلك على الهاتف لا يُعطى لأحد، حتى لو قال إنه من شركة اللعبة.','The verification code sent to your phone is never given to anyone, even if they say they are from the game company.'))],
+ ex:B('وصلت ريم رسالة: «فزت بألف جوهرة، أرسلي الرمز الذي وصلك لتستلميها». لم ترسله، فبقي حسابها آمناً.','Reem got a message: «You won a thousand gems, send the code you just received to claim them.» She did not send it, so her account stayed safe.'),
+ key:[B('الاستعجال علامة خدعة','Rushing is a sign of a trick'),B('الجوائز الحقيقية لا تطلب أسراراً','Real prizes never ask for secrets'),B('رمز التحقق لا يُعطى لأحد','Never share a verification code')],
+ qs:[
+  {q:B('وصلتك رسالة: فزت بلعبة مجانية، اضغط هنا. الصواب:','A message says you won a free game, click here. The right move:'),o:[B('أضغط بسرعة قبل انتهاء الوقت','Click fast before time runs out'),B('أتجاهلها وأخبر شخصاً بالغاً','Ignore it and tell an adult'),B('أرسلها لأصدقائي','Forward it to friends')],a:1,w:B('الاستعجال علامة خدعة.','Rushing you is a sign of a trick.')},
+  {q:B('أي رسالة تبدو حقيقية؟','Which message looks genuine?'),o:[B('«سيُحذف حسابك خلال ساعة، أرسل رمزك»','«Your account is deleted in an hour, send your code»'),B('«معلمتك: واجب الغد في صفحة 20»','«Your teacher: tomorrow’s homework is on page 20»'),B('«ربحت هاتفاً! اضغط الآن»','«You won a phone! Click now»')],a:1,w:B('مرسل معروف وطلب عادي بلا استعجال.','A known sender and an ordinary request with no rush.')},
+  {q:B('وصلك رمز تحقق ثم رسالة تطلبه. تفعل:','You get a verification code, then a message asking for it. You:'),o:[B('أرسله بسرعة','Send it quickly'),B('أتجاهل الرسالة وأخبر شخصاً بالغاً','Ignore it and tell an adult'),B('أرسل نصفه','Send half of it')],a:1,w:B('الرمز سر لا يُعطى لأحد.','The code is a secret nobody should get.')}]}
+],
+e:[
+{t:B('كيف تكشف التصيّد','Spotting phishing'),min:8,
+ secs:[
+  SEC(B('ما التصيّد؟','What is phishing?'),B('رسالة (بريد أو نص أو اتصال) تنتحل شخصية جهة موثوقة لتدفعك إلى فعل يضر: فتح رابط، أو تنزيل ملف، أو إعطاء بيانات الدخول. وهو من أكثر أسباب اختراق المؤسسات.','A message (email, text or call) that impersonates a trusted party to push you into a harmful act: opening a link, downloading a file or giving login details. It is one of the most common causes of organisational breaches.')),
+  SEC(B('العلامات التحذيرية','Warning signs'),B('استعجال أو تهديد، ومرسل بنطاق قريب من الحقيقي (company-support.co بدل company.gov)، ورابط لا يطابق ما يظهر عند تمرير المؤشر عليه، وأخطاء لغوية، ومرفق لم تتوقعه.','Urgency or threats, a sender domain close to the real one (company-support.co instead of company.gov), a link that differs from what shows when you hover, language mistakes, and an attachment you did not expect.')),
+  SEC(B('التصيّد الموجّه','Spear phishing'),B('قد تخاطبك الرسالة باسمك ومنصبك وتذكر مشروعاً حقيقياً. وحين تأتي من «المدير» وتطلب تحويلاً عاجلاً فتحقق عبر قناة أخرى كالاتصال المباشر على رقمه المعروف.','A message may use your name and job title and mention a real project. When it comes from «the director» asking for an urgent transfer, verify through another channel, such as calling their known number.')),
+  SEC(B('ماذا تفعل؟','What to do'),B('لا تضغط ولا ترد. استخدم زر الإبلاغ أو أرسلها لفريق الأمن. وإن ضغطت بالخطأ فأبلّغ فوراً وغيّر كلمة المرور. الإبلاغ المبكر يقلل الضرر كثيراً ولا يُعاقَب عليه.','Do not click or reply. Use the report button or forward it to the security team. If you clicked by mistake, report immediately and change your password. Early reporting cuts the damage and is never punished.'))],
+ ex:B('وصل محاسباً بريد من «المدير المالي» يطلب تحويلاً عاجلاً إلى حساب جديد، ونطاق المرسل يختلف بحرف واحد. اتصل المحاسب بالمدير على رقمه المعروف فتبيّن أنها محاولة احتيال.','An accountant received an email from «the finance director» asking for an urgent transfer to a new account; the sender domain differed by one letter. Calling the director on their known number revealed it was fraud.'),
+ key:[B('افحص المرسل والرابط قبل الضغط','Check sender and link before clicking'),B('الطلب العاجل يستدعي التحقق بقناة أخرى','An urgent request needs checking through another channel'),B('أبلّغ حتى لو ضغطت بالخطأ','Report even if you clicked by mistake')],
+ qs:[
+  {q:B('رسالة من hr@company-support.co تطلب تأكيد كلمة مرورك خلال ساعة. ماذا تفعل؟','A message from hr@company-support.co asks you to confirm your password within an hour. You:'),o:[B('أؤكدها لأن المهلة قصيرة','Confirm it, the deadline is short'),B('أبلّغ فريق الأمن ولا أرد','Report it to security and do not reply'),B('أرد وأسأل عن السبب','Reply and ask why')],a:1,w:B('لا جهة محترمة تطلب كلمة المرور، والإبلاغ يحمي زملاءك.','No legitimate team asks for your password, and reporting protects colleagues.')},
+  {q:B('مررت المؤشر على رابط فوجدت عنوانه يختلف عن النص المكتوب. هذا يعني:','You hover over a link and its address differs from the visible text. This suggests:'),o:[B('خطأ تقنياً لا يهم','A harmless technical glitch'),B('احتمال تصيّد فلا أضغط','Possible phishing, so do not click'),B('أن الرابط سريع','That the link is fast')],a:1,w:B('اختلاف العنوان الحقيقي عن المعروض أسلوب شائع في التصيّد.','A real address that differs from the displayed one is a classic phishing trick.')},
+  {q:B('بريد من «المدير» يطلب تحويلاً عاجلاً لحساب جديد. أول خطوة:','An email from «the director» asks for an urgent transfer to a new account. First step:'),o:[B('أنفذ فالمدير مشغول','Do it, the director is busy'),B('أتحقق باتصال مباشر على رقمه المعروف','Verify by calling their known number'),B('أرد على البريد لأسأل','Reply to the email to ask')],a:1,w:B('الرد على القناة نفسها قد يصل إلى المحتال، فتحقق من قناة مستقلة.','Replying on the same channel may reach the fraudster; verify through an independent one.')}]},
+{t:B('حماية بيانات العمل','Protecting work data'),min:8,
+ secs:[
+  SEC(B('أنواع البيانات','Types of data'),B('بيانات عامة (متاحة للجميع)، وداخلية (للعاملين فقط)، وسرية (عملاء وعقود ورواتب وكلمات مرور). كلما زادت الحساسية زادت قيود تداولها.','Public data (open to all), internal data (staff only) and confidential data (customers, contracts, salaries, passwords). The more sensitive it is, the tighter the handling rules.')),
+  SEC(B('القنوات المعتمدة','Approved channels'),B('استخدم البريد الرسمي والتخزين المعتمد من جهتك. تجنّب البريد الشخصي وتطبيقات المحادثة والتخزين السحابي الشخصي، لأن الجهة لا تستطيع حماية البيانات هناك.','Use official email and storage approved by your organisation. Avoid personal email, chat apps and personal cloud storage, because the organisation cannot protect data there.')),
+  SEC(B('مكتب نظيف وشاشة مقفلة','Clean desk, locked screen'),B('اقفل جهازك حين تبتعد (Win+L)، ولا تترك أوراقاً حساسة على المكتب أو الطابعة، ولا تناقش عملاً سرياً في الأماكن العامة.','Lock your device when you step away (Win+L), leave no sensitive papers on the desk or printer, and do not discuss confidential work in public places.')),
+  SEC(B('حين تخرج البيانات بالخطأ','When data goes out by mistake'),B('إرسال بريد إلى شخص خاطئ حادثة أمنية. أبلّغ فوراً بدل الصمت، فالإبلاغ السريع قد يسمح باستدعاء الرسالة واحتواء الضرر.','Sending an email to the wrong person is a security incident. Report at once instead of staying silent; quick reporting may allow recalling the message and containing the damage.'))],
+ ex:B('أرسلت موظفة قائمة رواتب إلى زميل يحمل اسماً مشابهاً في جهة أخرى. أبلغت خلال دقائق، فاستُدعيت الرسالة وطُلب من المتلقي حذفها.','An employee sent a salary list to someone with a similar name at another organisation. She reported within minutes, the message was recalled and the recipient was asked to delete it.'),
+ key:[B('القنوات المعتمدة فقط','Approved channels only'),B('اقفل الشاشة عند الابتعاد','Lock your screen when away'),B('الإبلاغ السريع يقلل الضرر','Quick reporting reduces harm')],
+ qs:[
+  {q:B('تريد العمل من البيت. هل ترسل قائمة العملاء إلى بريدك الشخصي؟','You want to work from home. Do you email the customer list to your personal inbox?'),o:[B('نعم، مرة واحدة فقط','Yes, just once'),B('لا، أستخدم الوصول المعتمد عن بعد','No, I use the approved remote access'),B('نعم لكن بملف مضغوط','Yes, but zipped')],a:1,w:B('الضغط لا يحمي البيانات خارج بيئة العمل.','Zipping does not protect data outside the work environment.')},
+  {q:B('تركت شاشتك مفتوحة وفيها بيانات عملاء وذهبت للاستراحة. المشكلة:','You left customer data open on screen and went on a break. The problem:'),o:[B('لا مشكلة في استراحة قصيرة','None, it is a short break'),B('يستطيع أي مارّ رؤيتها أو العبث بها','Anyone passing can view or tamper with it'),B('المشكلة ليلاً فقط','Only a problem at night')],a:1,w:B('دقيقة واحدة تكفي لنسخ بيانات أو إرسال بريد باسمك.','One minute is enough to copy data or send mail in your name.')},
+  {q:B('أرسلت بريداً فيه بيانات عملاء إلى عنوان خاطئ. تفعل:','You emailed customer data to the wrong address. You:'),o:[B('أنتظر لأرى ما يحدث','Wait and see'),B('أبلّغ فريق الأمن فوراً','Report to the security team at once'),B('أكتب للمتلقي فقط','Write to the recipient only')],a:1,w:B('الإبلاغ الفوري يتيح للفريق احتواء الحادثة.','Immediate reporting lets the team contain the incident.')}]},
+{t:B('استخدام الذكاء الاصطناعي بأمان','Using AI safely'),min:8,
+ secs:[
+  SEC(B('كيف تعمل هذه الأدوات؟','How do these tools work?'),B('أدوات الذكاء الاصطناعي التوليدي تستقبل نصك وتولّد رداً. وقد تُخزَّن المحادثات أو تُراجَع أو تُستخدم لتحسين الخدمة، بحسب الأداة وشروطها.','Generative AI tools take your text and produce a reply. Conversations may be stored, reviewed or used to improve the service, depending on the tool and its terms.')),
+  SEC(B('ما لا تُدخله أبداً','What never to enter'),B('بيانات العملاء، والعقود، والشيفرة المصدرية السرية، وكلمات المرور، والبيانات الصحية أو المالية للأشخاص. ما تلصقه قد يغادر بيئة جهتك.','Customer data, contracts, secret source code, passwords, and people’s health or financial data. What you paste may leave your organisation’s environment.')),
+  SEC(B('تحقق من الإجابات','Verify the answers'),B('قد تختلق النماذج معلومات تبدو مقنعة. راجع الأرقام والمراجع والقوانين من مصدر موثوق قبل اعتمادها في عمل رسمي.','Models can invent convincing information. Check figures, references and laws against a trusted source before using them in official work.')),
+  SEC(B('الاستخدام الآمن','Safe use'),B('استخدم الأدوات التي تعتمدها جهتك، وأخفِ الأسماء والأرقام قبل الإدخال، وراجع سياسة الجهة. الذكاء الاصطناعي مساعد، والمسؤولية تبقى عليك.','Use the tools your organisation approves, remove names and numbers before entering, and follow the organisation’s policy. AI assists; responsibility stays with you.'))],
+ ex:B('لصق مهندس شيفرة فيها مفتاح الوصول إلى قاعدة البيانات في أداة عامة ليصلح خطأ. اضطرت الجهة إلى تغيير المفتاح وفحص السجلات.','An engineer pasted code containing a database access key into a public tool to fix a bug. The organisation had to rotate the key and review its logs.'),
+ key:[B('لا أسرار في أدوات عامة','No secrets in public tools'),B('أخفِ الأسماء والأرقام','Remove names and numbers'),B('راجع كل معلومة قبل اعتمادها','Verify before relying')],
+ qs:[
+  {q:B('تريد تلخيص عقد سري بأداة ذكاء اصطناعي عامة. الصواب:','You want to summarise a confidential contract with a public AI tool. The right move:'),o:[B('ألصقه كاملاً لتوفير الوقت','Paste it in full to save time'),B('أستخدم أداة معتمدة من جهتي أو أحذف الحساس أولاً','Use an approved tool or remove sensitive parts first'),B('أكتب نصفه فقط','Paste only half')],a:1,w:B('الأداة المعتمدة أو إزالة الحساس هما الطريقان الآمنان.','An approved tool or stripping sensitive parts are the safe routes.')},
+  {q:B('زميل يريد تلخيص تقرير فيه أسماء وأرقام هواتف موظفين بأداة عامة. الأفضل:','A colleague wants to summarise a report with staff names and phone numbers in a public tool. Best:'),o:[B('يلصقه كما هو','Paste it as is'),B('يخفي الأسماء والأرقام أو يستخدم أداة معتمدة','Remove names and numbers or use an approved tool'),B('يلصق نصفه','Paste half')],a:1,w:B('البيانات الشخصية لا تغادر بيئة الجهة.','Personal data should not leave the organisation’s environment.')},
+  {q:B('أعطتك الأداة نسبة وقانوناً ومرجعاً. قبل اعتمادها في تقرير رسمي:','The tool gave you a figure, a law and a reference. Before using them in an official report:'),o:[B('أعتمدها لأنها حديثة','Use them, the tool is current'),B('أتحقق منها من مصدر موثوق','Verify from a trusted source'),B('لا حاجة لذلك','No need')],a:1,w:B('قد تختلق النماذج مراجع تبدو حقيقية.','Models can fabricate references that look real.')}]}
+],
+p:[
+{t:B('الثلاثية السرية والسلامة والإتاحة','The CIA triad'),min:9,
+ secs:[
+  SEC(B('الأهداف الثلاثة','The three goals'),B('السرية: ألا يطّلع على المعلومة إلا المصرّح لهم. السلامة: ألا تتغير دون إذن. الإتاحة: أن تكون متاحة عند الحاجة. كل ضابط أمني يخدم واحداً منها أو أكثر.','Confidentiality: only authorised people see the information. Integrity: it does not change without authorisation. Availability: it is there when needed. Every security control serves one or more of them.')),
+  SEC(B('أمثلة على الضوابط','Examples of controls'),B('التشفير والصلاحيات تخدم السرية. التجزئة والتوقيع الرقمي يخدمان السلامة. النسخ الاحتياطي والتكرار يخدمان الإتاحة.','Encryption and permissions serve confidentiality. Hashing and digital signatures serve integrity. Backups and redundancy serve availability.')),
+  SEC(B('الثغرة والتهديد والمخاطر','Vulnerability, threat and risk'),B('الثغرة نقطة ضعف، والتهديد جهة أو حدث قد يستغلها، والمخاطر هي احتمال حدوث الضرر وحجمه. أي أن المخاطر = الاحتمال × الأثر.','A vulnerability is a weakness, a threat is an actor or event that may exploit it, and risk is the likelihood of harm and its size: risk = likelihood × impact.')),
+  SEC(B('مثال تحليلي','A worked example'),B('قاعدة بيانات عملاء بلا نسخ احتياطي: الإتاحة مهددة بفقدان القرص أو الفدية. وبلا تشفير: السرية مهددة عند سرقة الجهاز. وبلا تحقق من المدخلات: السلامة مهددة بالحقن.','A customer database with no backup: availability is at risk from disk loss or ransomware. With no encryption: confidentiality is at risk if a device is stolen. With no input validation: integrity is at risk from injection.'))],
+ ex:B('هجوم فدية يشفّر ملفات مستشفى فيتعطل نظام المواعيد. الهدف المكسور هنا هو الإتاحة، حتى لو لم تُسرق أي بيانات.','A ransomware attack encrypts a hospital’s files and the appointment system stops. The broken goal here is availability, even if no data was stolen.'),
+ key:[B('السرية والسلامة والإتاحة','Confidentiality, integrity, availability'),B('كل ضابط يخدم هدفاً أو أكثر','Every control serves one or more goals'),B('المخاطر = الاحتمال × الأثر','Risk = likelihood × impact')],
+ qs:[
+  {q:B('مهاجم يغيّر مبلغ تحويل أثناء انتقاله. أي هدف انكسر؟','An attacker changes a transfer amount in transit. Which goal broke?'),o:[B('السرية','Confidentiality'),B('السلامة','Integrity'),B('الإتاحة','Availability')],a:1,w:B('تعديل البيانات دون إذن كسرٌ للسلامة.','Altering data without authorisation breaks integrity.')},
+  {q:B('هجوم فدية يشفّر ملفاتك ويمنعك من فتحها. أبرز هدف متأثر:','Ransomware encrypts your files and blocks access. The main goal affected:'),o:[B('السرية','Confidentiality'),B('السلامة','Integrity'),B('الإتاحة','Availability')],a:2,w:B('الملفات موجودة لكن لا يمكن الوصول إليها.','The files exist but cannot be reached.')},
+  {q:B('ما العلاقة بين الثغرة والمخاطر؟','How do vulnerability and risk relate?'),o:[B('هما الشيء نفسه','They are the same thing'),B('المخاطر تجمع احتمال استغلال الثغرة وأثره','Risk combines the likelihood of exploitation and its impact'),B('الثغرة تعني أن الهجوم وقع','A vulnerability means an attack happened')],a:1,w:B('ثغرة في نظام غير مهم قليلة الأثر، فمخاطرها أقل.','A flaw in an unimportant system has little impact, so lower risk.')}]},
+{t:B('التجزئة والتشفير وتخزين كلمات المرور','Hashing, encryption and password storage'),min:9,
+ secs:[
+  SEC(B('التجزئة (Hashing)','Hashing'),B('دالة تحوّل أي مدخل إلى بصمة ثابتة الطول ولا يمكن عكسها. تُستخدم لتخزين كلمات المرور وفحص سلامة الملفات. وتغيّر حرف واحد في المدخل يغيّر البصمة كلياً.','A function that turns any input into a fixed-length fingerprint that cannot be reversed. Used to store passwords and check file integrity. Changing a single character changes the fingerprint completely.')),
+  SEC(B('التشفير (Encryption)','Encryption'),B('يخفي البيانات بمفتاح ويمكن عكسه به. التشفير المتماثل (AES) يستخدم مفتاحاً واحداً وهو سريع. وغير المتماثل (RSA) يستخدم زوجاً: مفتاحاً عاماً للتشفير وخاصاً لفكه.','Hides data with a key and can be reversed with it. Symmetric encryption (AES) uses one key and is fast. Asymmetric (RSA) uses a pair: a public key to encrypt and a private key to decrypt.')),
+  SEC(B('التخزين الصحيح لكلمات المرور','Storing passwords correctly'),B('لا تُخزَّن نصاً ولا بتشفير قابل للعكس، بل بتجزئة بطيئة مع ملح (Salt) فريد لكل مستخدم، مثل bcrypt أو Argon2، لإبطاء التخمين.','Never store them as plain text or with reversible encryption. Use a slow hash with a unique salt per user, such as bcrypt or Argon2, to slow guessing.')),
+  SEC(B('الترميز ليس تشفيراً','Encoding is not encryption'),B('Base64 مجرد ترميز يُعكس دون مفتاح. من يخزّن كلمات المرور بـ Base64 كمن لم يحمِها.','Base64 is only an encoding that reverses without a key. Storing passwords in Base64 is the same as not protecting them.'))],
+ ex:B('تسرّبت قاعدة بيانات كلمات مرورها مجزّأة بـ MD5 دون ملح، فكُسر معظمها خلال ساعات بجداول جاهزة. لو استُخدم bcrypt مع ملح لطال الأمر كثيراً.','A database leaked with MD5 hashes and no salt; most passwords were cracked within hours using precomputed tables. With bcrypt and salts it would have taken far longer.'),
+ key:[B('التجزئة اتجاه واحد','Hashing is one-way'),B('التشفير يُعكس بالمفتاح','Encryption reverses with a key'),B('bcrypt مع ملح لكلمات المرور','bcrypt with salt for passwords')],
+ qs:[
+  {q:B('أيهما يمكن فك نتيجته بالمفتاح؟','Which can be reversed using a key?'),o:[B('التجزئة SHA-256','SHA-256 hashing'),B('التشفير AES','AES encryption'),B('كلاهما','Both')],a:1,w:B('AES تشفير متماثل يُفك بالمفتاح، أما SHA-256 فلا يُعكس.','AES is symmetric and reversible with the key; SHA-256 is not.')},
+  {q:B('الأنسب لتخزين كلمات مرور المستخدمين:','Best for storing user passwords:'),o:[B('Base64','Base64'),B('AES بمفتاح داخل الشيفرة','AES with a key inside the code'),B('bcrypt مع ملح','bcrypt with a salt')],a:2,w:B('تجزئة بطيئة بملح تُبطئ التخمين وتمنع التطابق بين المستخدمين.','A slow salted hash slows guessing and prevents matching between users.')},
+  {q:B('ما الغرض من الملح (Salt)؟','What is a salt for?'),o:[B('تسريع التجزئة','To speed up hashing'),B('منع تطابق التجزئات المتشابهة وإبطال الجداول الجاهزة','To stop identical hashes matching and defeat precomputed tables'),B('تشفير الملف','To encrypt the file')],a:1,w:B('الملح الفريد يجعل لكل مستخدم تجزئة مختلفة حتى لو تطابقت كلمات المرور.','A unique salt gives each user a different hash even for identical passwords.')}]},
+{t:B('حقن SQL','SQL injection'),min:9,
+ secs:[
+  SEC(B('كيف يحدث؟','How it happens'),B('حين تُلصق مدخلات المستخدم داخل نص استعلام SQL مباشرة، قد تُفسَّر كجزء من الأمر لا كبيانات.','When user input is pasted straight into the text of an SQL query, it may be interpreted as part of the command rather than as data.')),
+  SEC(B('مثال الهجوم','Attack example'),B(`إدخال ' OR '1'='1 في حقل الدخول يجعل الشرط صحيحاً دائماً، فيُعاد كل المستخدمين أو يُتجاوز تسجيل الدخول.`,`Entering ' OR '1'='1 in a login field makes the condition always true, so every user is returned or the login is bypassed.`)),
+  SEC(B('الأثر','Impact'),B('قراءة بيانات لا يحق لك قراءتها، أو تعديلها أو حذفها، وأحياناً تنفيذ أوامر على الخادم. ولا يزال من أكثر الثغرات تكراراً في قوائم OWASP.','Reading data you should not see, altering or deleting it, and sometimes running commands on the server. It remains one of the most frequent weaknesses in OWASP lists.')),
+  SEC(B('الدفاع','Defence'),B('استعلامات معلَّمة (Parameterised queries) تفصل الأمر عن البيانات، والتحقق من المدخلات، وأقل صلاحيات لحساب قاعدة البيانات، وإخفاء رسائل الخطأ التفصيلية.','Parameterised queries separate command from data, plus input validation, least privilege for the database account, and hiding detailed error messages.'))],
+ ex:B(`كود Node: db.query('SELECT * FROM users WHERE id = ' + id). الإصلاح: db.query('SELECT * FROM users WHERE id = ?', [id]).`,`Node code: db.query('SELECT * FROM users WHERE id = ' + id). Fix: db.query('SELECT * FROM users WHERE id = ?', [id]).`),
+ key:[B('لا تدمج المدخلات في الاستعلام','Never concatenate input into a query'),B('استخدم استعلامات معلَّمة','Use parameterised queries'),B('أقل صلاحيات ممكنة','Grant least privilege')],
+ qs:[
+  {q:B(`الإدخال ' OR '1'='1 في حقل الدخول يستهدف:`,`The input ' OR '1'='1 in a login field targets:`),o:[B('حقن SQL','SQL injection'),B('هجوم حجب الخدمة','Denial of service'),B('التصيّد','Phishing')],a:0,w:B('الدفاع: استعلامات معلَّمة.','Defence: parameterised queries.')},
+  {q:B('أي حل هو الأقوى؟','Which fix is strongest?'),o:[B('حذف علامات الاقتباس فقط','Only strip quote marks'),B('استعلامات معلَّمة','Parameterised queries'),B('إخفاء حقل الإدخال','Hide the input field')],a:1,w:B('الفصل بين الأمر والبيانات يعالج أصل المشكلة.','Separating command from data fixes the root cause.')},
+  {q:B('لماذا لا يكفي إخفاء رسالة الخطأ؟','Why is hiding the error message not enough?'),o:[B('لأنها تمنع الثغرة','It prevents the flaw'),B('لأنها تقلل معلومات المهاجم لكن الثغرة تبقى','It limits attacker info but the flaw remains'),B('لأنها تسرّع الموقع','It speeds up the site')],a:1,w:B('إخفاء الخطأ تخفيف وليس علاجاً.','Hiding the error is mitigation, not a cure.')}]}
+]};
 const MSGS=[
- {x:B('معلمتك: واجب الرياضيات يُسلَّم الخميس على منصة المدرسة.','Your teacher: maths homework is due Thursday on the school platform.'),real:true,w:B('مرسل معروف ومطلب عادي بلا استعجال.','Known sender and an ordinary request.')},
+ {x:B('معلمتك: واجب الرياضيات يُسلَّم الخميس على منصة المدرسة.','Your teacher: maths homework is due Thursday on the school platform.'),real:true,w:B('مرسل معروف وطلب عادي بلا استعجال.','Known sender and an ordinary request.')},
  {x:B('اربح هاتفاً مجاناً!! اضغط الآن قبل انتهاء الوقت.','WIN a free phone!! Click now before time runs out.'),real:false,w:B('جائزة واستعجال: خدعة.','A prize plus rushing: a trick.')},
  {x:B('أنا من شركة اللعبة. أرسل كلمة مرورك لأصلح حسابك.','I am from the game company. Send me your password to fix your account.'),real:false,w:B('لا أحد يطلب كلمة مرورك.','Nobody should ask for your password.')},
  {x:B('أمي: سأمرّ عليك الساعة الثالثة.','Mum: I will pick you up at three.'),real:true,w:B('من شخص تعرفه وبطلب عادي.','From someone you know with an ordinary message.')},
  {x:B('سيُحذف حسابك بعد ساعة إلا إذا أرسلت رمز التحقق.','Your account will be deleted in one hour unless you send your code.'),real:false,w:B('تهديد واستعجال وطلب رمز سري.','A threat, rushing, and a secret code.')},
- {x:B('المكتبة: كتابك جاهز للاستلام.','Library: your book is ready for pickup.'),real:true,w:B('رسالة متوقعة من جهة تعرفها.','An expected message from a place you know.')}
+ {x:B('المكتبة: كتابك جاهز للاستلام.','Library: your book is ready for pickup.'),real:true,w:B('رسالة متوقعة من جهة تعرفها.','An expected message from a place you know.')},
+ {x:B('لاعب مجهول: أعطيك شخصية نادرة إذا أرسلت صورة مدرستك.','Unknown player: I will give you a rare character if you send a photo of your school.'),real:false,w:B('هدية مقابل معلومة خاصة.','A gift in exchange for private information.')},
+ {x:B('صديقك سامي: هل ننتهي من المشروع معاً بعد المدرسة؟','Your friend Sami: shall we finish the project together after school?'),real:true,w:B('صديق تعرفه وطلب عادي.','A friend you know and a normal request.')}
 ];
 const SCEN=[
  {x:B('وجدت ذاكرة USB في موقف السيارات مكتوب عليها «رواتب».','You find a USB stick in the car park labelled «Salaries».'),
@@ -248,120 +364,163 @@ const SCEN=[
  {x:B('أنت في مقهى وتريد فتح نظام الرواتب على شبكة مجانية.','You are in a café and need the payroll system on free Wi-Fi.'),
   o:[[B('أنتظر أو أستخدم اتصال جهة العمل الآمن','Wait or use the secure work connection'),0,B('صحيح. الشبكات العامة قد تُراقَب.','Correct. Public networks can be watched.')],[B('أفتحه فوراً، المهم إنجاز العمل','Open it now, work comes first'),2,B('بيانات حساسة على شبكة غير موثوقة.','Sensitive data on an untrusted network.')],[B('أسأل زميلاً ماذا يفعل','Ask a colleague'),1,B('أفضل من التجاهل لكنه لا يحمي الجلسة.','Better than ignoring it, but it does not protect the session.')]]},
  {x:B('زميل مستعجل يطلب كلمة مرورك ليُنهي مهمة بدلاً منك.','A rushed colleague asks for your password to finish a task for you.'),
-  o:[[B('أرفض وأطلب له صلاحية رسمية','Decline and request proper access for them'),0,B('صحيح. الحسابات شخصية.','Correct. Accounts are personal.')],[B('أعطيه إياها بالهاتف','Tell him by phone'),3,B('تُنسب إليك كل أفعاله.','Everything he does is attributed to you.')],[B('أرسلها له برسالة نصية','Send it by text message'),2,B('تبقى مسجلة في الرسائل.','It stays in the message history.')]]}
+  o:[[B('أرفض وأطلب له صلاحية رسمية','Decline and request proper access for them'),0,B('صحيح. الحسابات شخصية.','Correct. Accounts are personal.')],[B('أعطيه إياها بالهاتف','Tell him by phone'),3,B('تُنسب إليك كل أفعاله.','Everything he does is attributed to you.')],[B('أرسلها له برسالة نصية','Send it by text message'),2,B('تبقى مسجلة في الرسائل.','It stays in the message history.')]]},
+ {x:B('تريد تلخيص شكوى عميل فيها اسمه ورقم هاتفه بأداة ذكاء اصطناعي عامة.','You want to summarise a customer complaint containing a name and phone number with a public AI tool.'),
+  o:[[B('أحذف الاسم والرقم أو أستخدم الأداة المعتمدة','Remove the name and number or use the approved tool'),0,B('صحيح. لا تغادر البيانات الشخصية بيئة الجهة.','Correct. Personal data should not leave the organisation.')],[B('ألصقها كاملة','Paste it all'),3,B('بيانات عميل في أداة عامة.','Customer data in a public tool.')],[B('ألصق نصفها','Paste half'),2,B('الاسم أو الرقم قد يبقى فيها.','The name or number may still be in it.')]]}
 ];
 const B64={w:'c2VudGluZWw=',a:'sentinel'}, CAE={w:'iluhzdoo',a:'firewall'};
 const LOG='03:12:01 FAIL admin 10.0.4.17\n03:12:03 FAIL root  185.22.9.4\n03:12:04 FAIL root  185.22.9.4\n03:12:05 OK   sara  10.0.4.9\n03:12:07 FAIL admin 185.22.9.4\n03:12:08 FAIL root  185.22.9.4\n03:12:10 FAIL test  10.0.4.17\n03:12:11 FAIL root  185.22.9.4';
-const DIRS=[['L',B('يسار','Left'),-4,0],['R',B('يمين','Right'),4,0],['B',B('خلف','Behind'),0,4]];
+const CODE='1  app.get("/user", (req, res) => {\n2    const id = req.query.id;\n3    const sql = "SELECT * FROM users WHERE id = " + id;\n4    db.query(sql, (err, rows) => res.json(rows));\n5  });';
 const TOPICS=[
- ['phish',B('التصيّد والاحتيال','Phishing and scams'),['s','e','p']],
- ['pass',B('الحسابات وكلمات المرور','Accounts and passwords'),['s','e','p']],
- ['data',B('حماية البيانات','Data protection'),['e','p']],
- ['ai',B('الاستخدام الآمن للذكاء الاصطناعي','Safe AI use'),['s','e','p']],
- ['kids',B('سلامة الأطفال على الإنترنت','Children’s online safety'),['s','e']],
- ['py',B('أساسيات Python','Python basics'),['e','p']],
- ['js',B('فهم JavaScript','Understanding JavaScript'),['e','p']],
- ['net',B('أساسيات الشبكات','Networking basics'),['p']],
- ['ir',B('الاستجابة للحوادث','Incident response'),['p']]
+ ['phish',B('التصيّد والاحتيال','Phishing and scams'),['s','e','p']],['pass',B('الحسابات وكلمات المرور','Accounts and passwords'),['s','e','p']],
+ ['data',B('حماية البيانات','Data protection'),['e','p']],['ai',B('الاستخدام الآمن للذكاء الاصطناعي','Safe AI use'),['s','e','p']],
+ ['kids',B('سلامة الأطفال على الإنترنت','Children’s online safety'),['s','e']],['py',B('أساسيات Python','Python basics'),['e','p']],
+ ['js',B('فهم JavaScript','Understanding JavaScript'),['e','p']],['net',B('أساسيات الشبكات','Networking basics'),['p']],['ir',B('الاستجابة للحوادث','Incident response'),['p']]
 ];
-const DEMO={
- phish:[40,44,47,52,55,61,66,70],ai:[12,15,19,24,30,38,47,58],data:[30,31,33,33,36,38,39,41],
- py:[22,24,23,27,28,30,29,33],kids:[18,20,25,26,31,33,34,38]
-};
+const DEMO={phish:[40,44,47,52,55,61,66,70],ai:[12,15,19,24,30,38,47,58],data:[30,31,33,33,36,38,39,41],py:[22,24,23,27,28,30,29,33],kids:[18,20,25,26,31,33,34,38]};
 const SECT=[['sPriv',41],['sGov',34],['sEdu',15],['sInd',10]];
+const FACTS=[
+ B('أكثر من 90% من الهجمات الإلكترونية تبدأ برسالة خداع موجّهة إلى إنسان.','Most cyberattacks start with a deceptive message aimed at a person.'),
+ B('تغيير حرف واحد في ملف يغيّر بصمته (Hash) بالكامل.','Changing a single character in a file changes its hash completely.'),
+ B('أول فيروس حاسوب منتشر ظهر في سبعينيات القرن الماضي وكانت رسالته: «أنا الزاحف، أمسك بي إن استطعت».','One of the first computer worms in the 1970s displayed: «I\'m the creeper, catch me if you can».'),
+ B('كلمة مرور من 16 حرفاً بسيطاً قد تكون أقوى من 8 رموز معقدة.','A plain 16-character password can be stronger than 8 complex symbols.'),
+ B('المصادقة الثنائية تمنع الغالبية العظمى من هجمات سرقة الحسابات الآلية.','Two-factor authentication blocks the vast majority of automated account-takeover attacks.'),
+ B('شبكات الواي فاي العامة قد تُراقَب. استخدم اتصالاً مشفّراً عند العمل على بيانات مهمة.','Public Wi-Fi can be monitored. Use an encrypted connection for important work.'),
+ B('الملح (Salt) يجعل لكل كلمة مرور بصمة مختلفة حتى لو تطابقت الكلمات.','A salt gives every password a different hash even when the passwords match.'),
+ B('الإبلاغ المبكر عن خطأ أمني يقلل الضرر أكثر من أي أداة تقنية.','Early reporting of a security mistake reduces harm more than almost any tool.')
+];
+const LV=[[0,B('متدرب','Rookie')],[80,B('حارس','Guardian')],[200,B('درع','Shield')],[350,B('حصن','Fortress')]];
+const BADGE_SVG='<svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 26 6v8c0 7-4.6 11.6-11 14C8.6 25.600 4 21 4 14V6z"/></svg>';
+const BADGES=[
+ ['first',B('الخطوة الأولى','First step'),B('أنهِ درساً واحداً','Finish one lesson'),()=>Object.values(S.lessons).some(o=>Object.keys(o).length>0)],
+ ['perfect',B('إجابات كاملة','Perfect score'),B('احصل على 3/3 في اختبار','Score 3/3 on a quiz'),()=>!!S.flags.perfect],
+ ['scholar',B('طالب علم','Scholar'),B('أنهِ دروس مسار كاملاً','Finish a whole track’s lessons'),()=>Object.values(S.lessons).some(o=>Object.keys(o).length===3)],
+ ['mission',B('منجز المهمة','Mission done'),B('أنجز مهمة ختامية','Complete a final mission'),()=>Object.keys(S.passed).length>0],
+ ['explorer',B('مستكشف','Explorer'),B('جرّب أداة في المختبر','Try a lab tool'),()=>!!S.flags.lab],
+ ['certified',B('حاصل على شهادة','Certified'),B('احصل على شهادة','Get a certificate'),()=>!!S.cert]
+];
 
-/* ---------- audio (generated, no files) ---------- */
-const A={ctx:null,master:null,on:false,amb:null,timer:null,kids:false,
- init(){if(this.ctx){try{this.ctx.resume()}catch(e){}return true}
-  try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();this.master=this.ctx.createGain();this.master.gain.value=0;this.master.connect(this.ctx.destination);return true}catch(e){this.ctx=null;return false}},
- enable(v){this.on=v;S.sound=v;if(!this.ctx)return;const t=this.ctx.currentTime;this.master.gain.cancelScheduledValues(t);this.master.gain.setTargetAtTime(v?.6:0,t,.05);v?this.startAmb():this.stopAmb()},
- mode(k){if(this.kids!==k){this.kids=k;if(this.on){this.stopAmb();this.startAmb()}}},
- startAmb(){if(!this.ctx||this.amb)return;const c=this.ctx,k=this.kids;
-  const g=c.createGain();g.gain.value=k?.05:.07;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=k?900:380;g.connect(lp);lp.connect(this.master);
-  const o1=c.createOscillator();o1.type=k?'sine':'sawtooth';o1.frequency.value=k?110:55;
-  const o2=c.createOscillator();o2.type='sine';o2.frequency.value=k?165:82.4;o1.connect(g);o2.connect(g);
-  const lfo=c.createOscillator();lfo.frequency.value=.12;const lg=c.createGain();lg.gain.value=.025;lfo.connect(lg);lg.connect(g.gain);
-  o1.start();o2.start();lfo.start();this.amb=[o1,o2,lfo];
-  const loop=()=>{if(!this.on)return;this.blip();this.timer=setTimeout(loop,1800+Math.random()*3200)};loop()},
- stopAmb(){clearTimeout(this.timer);if(this.amb){this.amb.forEach(n=>{try{n.stop()}catch(e){}});this.amb=null}},
- blip(){const sc=this.kids?[523,587,659,784,880]:[220,261,311,392,466];const f=sc[Math.floor(Math.random()*sc.length)];
-  this.ping(f,(Math.random()*8-4),-(1+Math.random()*3),.35,.05,false,this.kids?'sine':'square')},
- ping(f,x,z,dur=.3,vol=.2,muffle=false,type='sine'){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime;
-  const o=c.createOscillator();o.type=type;o.frequency.value=f;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  const p=c.createPanner();p.panningModel='HRTF';p.distanceModel='inverse';p.refDistance=1;
-  if(p.positionX){p.positionX.value=x;p.positionY.value=0;p.positionZ.value=z}else if(p.setPosition){p.setPosition(x,0,z)}
-  o.connect(g);let last=g;if(muffle){const l=c.createBiquadFilter();l.type='lowpass';l.frequency.value=700;g.connect(l);last=l}
-  last.connect(p);p.connect(this.master);o.start(t);o.stop(t+dur+.05)},
- tone(f,dur=.15,vol=.15,pan=0,type='sine',delay=0){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+delay;
-  const o=c.createOscillator();o.type=type;o.frequency.value=f;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g);let last=g;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);last=p}
-  last.connect(this.master);o.start(t);o.stop(t+dur+.05)},
- click(){this.tone(this.kids?880:520,.05,.07)},
- good(){this.tone(this.kids?660:440,.12,.14);this.tone(this.kids?990:660,.18,.14,0,'sine',.1)},
- bad(){this.tone(150,.28,.16,0,'sawtooth')},
- win(){[523,659,784,1046].forEach((f,i)=>this.tone(f,.2,.14,0,'sine',i*.12))}
-};
-
-/* ---------- views ---------- */
+/* ---------- state helpers ---------- */
 const tr=()=>TRACKS[S.track];
 const doneCount=()=>Object.keys(S.lessons[S.track]).length;
 const pill=(k,t)=>`<span class="pill ${k}">${t}</span>`;
-const dir=()=>S.lang==='ar'?'rtl':'ltr';
+function award(k,n){if(S.aw[k])return 0;S.aw[k]=1;S.xp+=n;return n}
+function lvl(){let i=0;LV.forEach((l,j)=>{if(S.xp>=l[0])i=j});const nx=LV[i+1];return {i,name:T(LV[i][1]),next:nx?nx[0]:null,from:LV[i][0]}}
+function svReady(){const s=S.sv;if(!s.rating||!s.topics.length)return false;if(S.track!=='s'&&(!s.sector||!s.hard))return false;return true}
+function rnd(n){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<n;i++)r+=a[Math.floor(Math.random()*a.length)];return r}
 
-function topbar(){return `<header class="top"><div class="wrap">
+/* ---------- lab tools ---------- */
+function pwEval(p){
+ if(!p)return null;
+ const common=['123456','password','qwerty','12345678','admin','111111','iloveyou','welcome','123456789','abc123','000000','letmein'];
+ let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/[0-9]/.test(p))pool+=10;if(/[^A-Za-z0-9]/.test(p))pool+=33;
+ let bits=p.length*Math.log2(pool||1),notes=[];
+ if(common.includes(p.toLowerCase())){bits=Math.min(bits,5);notes.push(B('كلمة شائعة جداً تُجرَّب أولاً','A very common password, tried first'))}
+ if(/^(.)\1+$/.test(p)){bits=Math.min(bits,8);notes.push(B('حرف واحد مكرر','One repeated character'))}
+ if(/(0123|1234|2345|3456|abcd|qwer)/i.test(p)){bits-=10;notes.push(B('تحتوي تسلسلاً متوقعاً','Contains a predictable sequence'))}
+ if(p.length<12)notes.push(B('أقل من 12 حرفاً: زد الطول','Under 12 characters: make it longer'));
+ if(!/[A-Z]/.test(p)&&!/[^A-Za-z0-9]/.test(p)&&p.length<16)notes.push(B('أضف كلمات أخرى أو رموزاً','Add more words or symbols'));
+ bits=Math.max(bits,1);
+ const secs=Math.pow(2,bits)/1e10/2;
+ return {bits,secs,notes,lvl:bits<28?'bad':bits<45?'warn':bits<60?'ok':'good'};
+}
+function fmtTime(s){const L=S.lang==='ar';
+ if(s<1)return L?'أقل من ثانية':'under a second';
+ if(s<60)return Math.round(s)+(L?' ثانية':' seconds');
+ if(s<3600)return Math.round(s/60)+(L?' دقيقة':' minutes');
+ if(s<86400)return Math.round(s/3600)+(L?' ساعة':' hours');
+ if(s<31536000)return Math.round(s/86400)+(L?' يوماً':' days');
+ const y=s/31536000;if(y<1e6)return Math.round(y).toLocaleString(L?'ar-u-nu-latn':'en')+(L?' عاماً':' years');
+ return L?'ملايين الأعوام':'millions of years'}
+function pwHtml(){const r=pwEval(S.pw);if(!r)return `<p class="sub">${T(B('اكتب شيئاً لترى التقدير.','Type something to see the estimate.'))}</p>`;
+ const names={bad:B('ضعيفة جداً','Very weak'),warn:B('متوسطة','Fair'),ok:B('جيدة','Good'),good:B('قوية','Strong')};
+ const cls={bad:'risk',warn:'warn',ok:'',good:''}[r.lvl];
+ return `<div class="row"><b>${T(names[r.lvl])}</b><span class="mono">${Math.round(r.bits)} bits</span></div>
+ <div class="meter ${cls}"><i style="width:${Math.min(100,r.bits/80*100)}%"></i></div>
+ <p>${T(B('زمن التخمين التقريبي:','Approximate guessing time:'))} <b>${fmtTime(r.secs)}</b></p>
+ ${r.notes.length?`<ul class="plain">${r.notes.map(n=>`<li>${T(n)}</li>`).join('')}</ul>`:''}
+ <p class="sub">${T(B('تقدير بافتراض 10 مليارات محاولة في الثانية.','Estimate assuming 10 billion guesses per second.'))}</p>`}
+function urlEval(raw){
+ raw=(raw||'').trim();if(!raw)return null;let url;
+ try{url=new URL(/^[a-z]+:\/\//i.test(raw)?raw:'https://'+raw)}catch(e){return {err:true}}
+ const f=[],h=url.hostname.toLowerCase(),parts=h.split('.');
+ if(url.protocol!=='https:')f.push([2,B('لا يستخدم HTTPS','Does not use HTTPS')]);
+ if(raw.includes('@'))f.push([3,B('يحتوي @ وقد يخفي الوجهة الحقيقية','Contains @ which can hide the real destination')]);
+ if(/^\d{1,3}(\.\d{1,3}){3}$/.test(h))f.push([3,B('يستخدم عنوان IP بدل اسم نطاق','Uses an IP address instead of a domain name')]);
+ if(h.includes('xn--'))f.push([3,B('نطاق بحروف مموّهة (Punycode)','Disguised-letter domain (punycode)')]);
+ if(parts.length>4)f.push([2,B('عدد كبير من النطاقات الفرعية','Many subdomains')]);
+ if((h.match(/-/g)||[]).length>=2)f.push([1,B('شرطات كثيرة في النطاق','Many hyphens in the domain')]);
+ if(/(login|verify|secure|update|account|wallet|bank|support)/.test(h))f.push([2,B('كلمات توحي بالأمان داخل النطاق','Trust-sounding words inside the domain')]);
+ if(/(bit\.ly|tinyurl|t\.co|cutt\.ly|rb\.gy)/.test(h))f.push([2,B('رابط مختصر يخفي الوجهة','Shortened link hides the destination')]);
+ if(/\.(zip|top|xyz|click|work|country)$/.test(h))f.push([1,B('امتداد نطاق كثير الاستخدام في الاحتيال','Domain ending often used in scams')]);
+ if(raw.length>90)f.push([1,B('رابط طويل جداً','Very long link')]);
+ const sc=f.reduce((s,x)=>s+x[0],0);return {f,sc,h,lvl:sc>=5?'bad':sc>=2?'warn':'good'}}
+function urlHtml(){const r=urlEval(S.url);if(!r)return '';if(r.err)return `<p class="note">${T(B('لا يبدو هذا رابطاً صحيحاً.','This does not look like a valid link.'))}</p>`;
+ const names={bad:B('مشبوه جداً','Highly suspicious'),warn:B('يحتاج حذراً','Be careful'),good:B('لا علامات واضحة','No obvious signs')};
+ return `<div class="row"><b>${T(names[r.lvl])}</b>${pill(r.lvl==='good'?'good':'bad',T(B('النطاق','Domain'))+': <span class="mono">'+esc(r.h)+'</span>')}</div>
+ ${r.f.length?`<ul class="plain">${r.f.map(x=>`<li>${T(x[1])}</li>`).join('')}</ul>`:''}
+ <p class="sub">${T(B('غياب العلامات لا يعني الأمان التام. تحقق من المرسل دائماً.','No signs does not mean fully safe. Always check the sender.'))}</p>`}
+
+/* ---------- views ---------- */
+const CHECK='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.500 6.500 12 13 4.500" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function topbar(){const lv=lvl();return `<header class="top"><div class="wrap">
  <button class="logo" data-go="welcome" aria-label="${esc(T(B('حصن - الرئيسية','Hisn - home')))}"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 26 6v8c0 7-4.600 11.600-11 14C8.600 25.600 4 21 4 14V6z" fill="var(--accent)"/><path d="m10 15 3.500 3.500L20.500 11" fill="none" stroke="var(--accent-ink)" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${S.lang==='ar'?'حصن':'Hisn'}</span><small>HISN</small></button>
  <div class="bar">
+  <span class="chip on" title="${esc(u('level'))}">${lv.name} · <span class="mono">${S.xp}</span> ${u('xp')}</span>
+  <button class="chip" data-go="lab">${u('lab')}</button>
   <button class="chip" data-go="insights">${u('insights')}</button>
   <button class="chip" data-go="privacy">${u('privacy')}</button>
-  <button class="chip" data-act="sound" aria-pressed="${S.sound}">${u('sound')}: ${S.sound?T(B('يعمل','on')):T(B('متوقف','off'))}</button>
   <button class="chip" data-act="lang" aria-label="Language">${S.lang==='ar'?'English':'العربية'}</button>
  </div></div></header>`}
 
+function profile(){const lv=lvl(),pct=lv.next?Math.round((S.xp-lv.from)/(lv.next-lv.from)*100):100;
+ return `<section class="card"><div class="row"><h2>${u('level')}: ${lv.name}</h2><span class="mono">${S.xp}${lv.next?' / '+lv.next:''} ${u('xp')}</span></div>
+ <div class="meter"><i style="width:${pct}%"></i></div>
+ <h3>${u('badgesT')}</h3><div class="badges">${BADGES.map(b=>{const on=b[3]();return `<div class="badge ${on?'on':'off'}">${BADGE_SVG}<b>${T(b[1])}</b><span>${T(b[2])}</span></div>`}).join('')}</div></section>`}
+
 const V={
 welcome(){return `
- <section class="card hero">
-  <span class="tag">// HISN.PILOT</span>
-  <div class="brandmark">${S.lang==='ar'?'حصن':'Hisn'}</div>
-  <h1>${u('tagline')}</h1>
-  <p class="note">${u('beta')}</p>
-  <p class="sub">${u('hpHint')}</p>
-  <div class="row" style="justify-content:flex-start;gap:12px">
-   <button class="btn" data-act="enter-sound">${u('enterSound')}</button>
-   <button class="btn ghost" data-act="enter-quiet">${u('enterQuiet')}</button>
-  </div>
- </section>`},
+ <section class="card hero"><span class="tag">// HISN.PILOT</span><div class="brandmark">${S.lang==='ar'?'حصن':'Hisn'}</div>
+  <h1>${u('tagline')}</h1><p class="note">${u('beta')}</p>
+  <div class="feat"><div><b>${u('f1t')}</b>${u('f1d')}</div><div><b>${u('f2t')}</b>${u('f2d')}</div><div><b>${u('f3t')}</b>${u('f3d')}</div></div>
+  <div><button class="btn" data-go="tracks">${u('enter')}</button></div></section>`},
 
-hp(){return `
- <section class="card"><span class="tag">// AUDIO.CHECK</span><h1>${u('hpTitle')}</h1>
-  <p>${u('hpDesc')}</p>
-  ${S.hp==='noaudio'?`<p class="note">${u('hpNoAudio')}</p>`:''}
-  <div class="row" style="justify-content:flex-start;gap:10px">
-   <button class="btn" data-act="hp-play">${u('hpPlay')}</button>
-   <button class="btn ghost" data-act="hp-ok">${u('hpHeard')}</button>
-   <button class="chip" data-act="hp-skip">${u('hpSkip')}</button>
-  </div></section>`},
-
-tracks(){return `
+tracks(){const f=FACTS[S.fact%FACTS.length];return `
  <div><h1>${u('pick')}</h1><p class="sub">${u('pickSub')}</p></div>
  <div class="grid">${Object.entries(TRACKS).map(([k,x])=>`
   <button class="track" data-track="${k}"><span class="tag">${x.tag}</span><h2>${T(x.name)}</h2>
    <span class="sub">${T(x.who)}</span><p>${T(x.desc)}</p>
-   <span class="meta">3 ${u('lessons')} · ${x.min} ${u('min')} · ${u('mission')}: ${T(x.mname)}</span></button>`).join('')}</div>`},
+   <span class="meta">3 ${u('lessons')} · ${x.min} ${u('min')} · ${u('mission')}: ${T(x.mname)}</span></button>`).join('')}</div>
+ <section class="fact"><b>${u('factT')}</b><p>${T(f)}</p><div><button class="chip" data-act="fact">${u('anotherFact')}</button></div></section>
+ ${profile()}`},
 
 track(){const x=tr(),n=doneCount(),ls=LESSONS[S.track];return `
  <div class="row"><div><span class="tag">${x.tag}</span><h1>${T(x.name)}</h1></div><button class="chip" data-go="tracks">${u('back')}</button></div>
- <section class="card"><div class="row"><h2>${u('progress')}</h2><span class="mono">${n}/3</span></div>
-  <div class="meter"><i style="width:${n/3*100}%"></i></div></section>
- <ul class="plain">${ls.map((l,i)=>`<li><button class="lesson" data-lesson="${i}"><span>${i+1}. ${T(l.t)}</span>${S.lessons[S.track][i]?pill('good',u('done')):pill('idle','~10 '+u('min'))}</button></li>`).join('')}</ul>
- <section class="card"><div class="row"><h2>${u('mission')}: ${T(x.mname)}</h2>${n===3?pill('good',u('start')):pill('idle',u('locked'))}</div>
-  <div><button class="btn" data-act="mission" ${n<3?'disabled':''}>${u('start')}</button></div></section>`},
+ <section class="card"><div class="row"><h2>${u('progress')}</h2><span class="mono">${n}/3</span></div><div class="meter"><i style="width:${n/3*100}%"></i></div></section>
+ <div class="path">${ls.map((l,i)=>`<div class="node ${S.lessons[S.track][i]!==undefined?'done':''}"><div class="rail"><b>${S.lessons[S.track][i]!==undefined?'✓':i+1}</b><s></s></div>
+   <div class="body"><button class="lesson" data-lesson="${i}"><span>${T(l.t)}<br><span class="sub">~${l.min} ${u('min')}</span></span>${S.lessons[S.track][i]!==undefined?pill('good',S.lessons[S.track][i]+'/3'):pill('idle',u('start'))}</button></div></div>`).join('')}
+  <div class="node ${S.passed[S.track]?'done':''}"><div class="rail"><b>★</b></div><div class="body"><button class="lesson" data-act="mission" ${n<3?'disabled':''}><span>${u('mission')}: ${T(x.mname)}<br><span class="sub">${n<3?u('locked'):''}</span></span>${S.passed[S.track]?pill('good',u('done')):pill('idle',u('start'))}</button></div></div></div>`},
 
-lesson(){const l=LESSONS[S.track][S.cur],k=S.track+S.cur,a=S.ans[k];return `
- <div class="row"><h1>${T(l.t)}</h1><button class="chip" data-go="track">${u('back')}</button></div>
- <section class="card"><p>${T(l.b)}</p><h3>${T(l.q)}</h3>
-  <div style="display:flex;flex-direction:column;gap:8px">${l.o.map((o,j)=>`<button class="opt ${a!==undefined?(j===l.a?'ok':a===j?'no':''):''}" data-ans="${j}" ${a!==undefined&&a===l.a?'disabled':''}><span ${/[a-z]/i.test(T(o))&&S.lang==='ar'?'class="mono"':''}>${T(o)}</span></button>`).join('')}</div>
-  ${a!==undefined?`<p role="status">${a===l.a?pill('good',u('right')):pill('bad',u('wrong'))} ${T(l.w)}</p>`:''}
-  ${S.lessons[S.track][S.cur]?`<div><button class="btn" data-go="track">${u('next')}</button></div>`:''}</section>`},
+lesson(){const l=LESSONS[S.track][S.cur],p=S.ls;
+ if(p.phase==='read')return `
+  <div class="row"><div><span class="tag">${tr().tag} · ${S.cur+1}/3</span><h1>${T(l.t)}</h1></div><button class="chip" data-go="track">${u('back')}</button></div>
+  <p class="sub">${u('readTime')}: ${l.min} ${u('min')}</p>
+  <section class="card">${l.secs.map(s=>`<div class="sec"><h2>${T(s[0])}</h2><p>${T(s[1])}</p></div>`).join('')}
+   <div class="exbox"><span class="lab">${u('example')}</span><p>${T(l.ex)}</p></div>
+   <div><h3>${u('keyT')}</h3><ul class="plain keys" style="margin-top:8px">${l.key.map(k=>`<li>${CHECK}<span>${T(k)}</span></li>`).join('')}</ul></div>
+   <div><button class="btn" data-act="read-done">${u('finishedRead')}</button></div></section>`;
+ if(p.phase==='quiz'){const q=l.qs[p.qi],a=p.picked;return `
+  <div class="row"><h1>${u('quizT')}</h1><span class="mono">${p.qi+1}/${l.qs.length}</span></div>
+  <section class="card"><div class="qhead">${l.qs.map((_,i)=>`<i class="${i<=p.qi?'on':''}"></i>`).join('')}</div>
+   <h3>${T(q.q)}</h3>
+   <div style="display:flex;flex-direction:column;gap:8px">${q.o.map((o,j)=>`<button class="opt ${a!==null?(j===q.a?'ok':a===j?'no':''):''}" data-qa="${j}" ${a!==null?'disabled':''}>${T(o)}</button>`).join('')}</div>
+   ${a!==null?`<p role="status">${a===q.a?pill('good',u('right')):pill('bad',u('wrong'))} ${T(q.w)}</p><div><button class="btn" data-act="q-next">${u('next')}</button></div>`:''}</section>`}
+ const ok=p.correct>=2;return `
+  <div class="row"><h1>${ok?u('passedL'):T(l.t)}</h1><button class="chip" data-go="track">${u('back')}</button></div>
+  <section class="card"><div class="row"><h2>${u('score')}: <span class="mono">${p.correct}/${l.qs.length}</span></h2>${ok?pill('good',u('passedL')):pill('bad',u('wrong'))}</div>
+   <div class="meter ${ok?'':'risk'}"><i style="width:${p.correct/l.qs.length*100}%"></i></div>
+   <p>${ok?'':u('failedL')}</p>
+   <div class="row" style="justify-content:flex-start;gap:10px">${ok?`<button class="btn" data-go="track">${u('toPath')}</button>`:`<button class="btn" data-act="reread">${u('reread')}</button>`}</div></section>`},
 
 game(){return G[S.track]()},
 
@@ -378,35 +537,51 @@ survey(){const sv=S.sv,sc=S.track==='s',list=TOPICS.filter(t=>t[2].includes(S.tr
   <label class="f" for="comment">${u('q6')}<textarea class="in" id="comment" rows="3" maxlength="400">${esc(sv.comment)}</textarea></label>
   ${S.track==='p'?`<label class="f" for="email">${u('emailL')}<input class="in m" id="email" type="email" autocomplete="off" value="${esc(sv.email)}"></label>
   <label class="choice"><input type="checkbox" id="consent" ${sv.consent?'checked':''}><span>${u('consentL')}</span></label>`:''}
-  <p class="sub">${u('svNote')}</p>
-  ${svReady()?'':`<p class="sub" role="status">${u('svMissing')}</p>`}
-  <div><button class="btn" data-act="sv-send" ${svReady()?'':'disabled'}>${u('svSend')}</button></div>
- </section>`},
+  <p class="sub">${u('svNote')}</p>${svReady()?'':`<p class="sub" role="status">${u('svMissing')}</p>`}
+  <div><button class="btn" data-act="sv-send" ${svReady()?'':'disabled'}>${u('svSend')}</button></div></section>`},
 
-cert(){const x=tr(),p=S.track==='p';return `
- <div><h1>${u('final')}</h1></div>
- <section class="card"><label class="f" for="nm">${u('certName')}<input class="in" id="nm" maxlength="40" autocomplete="off" value="${esc(S.name)}"></label><p class="sub">${u('certNameH')}</p></section>
- <section class="cert"><span class="stamp">${u('pilot')}</span><span class="tag">// HISN.CERT</span>
-  <h2>${u('certT')}</h2><div class="nm" id="nmOut">${esc(S.name)||'&nbsp;'}</div>
-  <p>${u('certBody')}<br><b>${T(x.name)}</b></p>
-  <p class="sub">${u('certCode')}</p><div class="code" id="code">${S.cert}</div>
-  <div><button class="btn ghost" data-act="copy">${u('copy')}</button></div>
-  <p class="sub">${u('certVerify')}</p></section>
- ${p?`<section class="card"><p>${u('proCta')}</p></section>`:''}
- <div><button class="btn ghost" data-go="tracks">${u('pick')}</button></div>`},
+cert(){const x=tr(),ci=S.certInfo,L=S.lang==='ar';
+ const date=ci.date.toLocaleDateString(L?'ar-u-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+ const grade=ci.pct>=90?B('ممتاز','Excellent'):ci.pct>=75?B('جيد جداً','Very good'):B('جيد','Good');
+ return `
+ <div class="row"><h1>${u('final')}</h1><button class="chip" data-go="tracks">${u('pick')}</button></div>
+ <section class="card"><label class="f" for="nm">${u('certNameL')}<input class="in" id="nm" maxlength="40" autocomplete="off" value="${esc(S.name)}"></label><p class="sub">${u('certNameH')}</p></section>
+ <div class="certwrap"><div class="paper" dir="${dir()}">
+  <svg width="46" height="46" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 26 6v8c0 7-4.6 11.6-11 14C8.6 25.600 4 21 4 14V6z" fill="#14274A"/><path d="m10 15 3.500 3.500L20.500 11" fill="none" stroke="#FBF8EF" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="iss">${u('issuer')}</div>
+  <svg width="180" height="12" viewBox="0 0 180 12" aria-hidden="true"><path d="M0 6h78M102 6h78" stroke="#A67C1F" stroke-width="1.200"/><path d="M90 1 95 6 90 11 85 6z" fill="#A67C1F"/></svg>
+  <h2>${u('certT')}</h2><div class="lead">${u('certLead')}</div>
+  <div class="nm" id="nmOut">${esc(S.name)||'&nbsp;'}</div>
+  <p class="body">${L?`قد أتمّ بنجاح مسار «${T(x.name)}» ضمن البرنامج التجريبي للمنصة، وأنجز دروسه واختباراته ومهمته الختامية، بمدة تدريبية تقديرية قدرها ${x.min} دقيقة، ونتيجة الاختبارات: ${T(grade)} (${ci.pct}%).`
+   :`has successfully completed the «${T(x.name)}» track of the platform’s pilot programme, finishing its lessons, quizzes and final mission, with an estimated training time of ${x.min} minutes and a quiz result of ${T(grade)} (${ci.pct}%).`}</p>
+  <div class="foot">
+   <div><span class="fine">${u('certDate')}</span><b>${date}</b></div>
+   <div class="c"><svg width="78" height="78" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="none" stroke="#A67C1F" stroke-width="2"/><circle cx="40" cy="40" r="31" fill="#A67C1F" opacity=".12" stroke="#A67C1F" stroke-width="1"/><g stroke="#A67C1F" stroke-width="1.500">${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;return `<path d="M${40+33*Math.cos(a)} ${40+33*Math.sin(a)}L${40+36*Math.cos(a)} ${40+36*Math.sin(a)}"/>`}).join('')}</g><path d="M40 20 53 25v9c0 9-5.500 15-13 18-7.500-3-13-9-13-18v-9z" fill="#14274A"/><path d="m34 36 4.500 4.500L47 31" fill="none" stroke="#FBF8EF" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div><span class="fine">${u('certNo')}</span><b class="cd" id="code">${S.cert}</b><span class="sig fine">${u('certSig')}</span></div>
+  </div>
+  <p class="fine">${u('certFine')}</p></div></div>
+ <div><button class="btn ghost" data-act="copy">${u('copy')}</button></div>
+ ${S.track==='p'?`<section class="card"><p>${u('proCta')}</p></section>`:''}`},
+
+lab(){return `
+ <div><span class="tag">// TOOLS.LAB</span><h1>${u('labT')}</h1><p class="sub">${u('labSub')}</p></div>
+ <section class="card"><h2>${u('pwT')}</h2><p class="note">${u('pwWarn')}</p>
+  <input class="in m" id="pw" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(u('pwPh'))}" value="${esc(S.pw)}" aria-label="${esc(u('pwT'))}">
+  <div id="pwOut" style="display:flex;flex-direction:column;gap:10px">${pwHtml()}</div></section>
+ <section class="card"><h2>${u('urlT')}</h2><p class="sub">${u('urlWarn')}</p>
+  <div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><input class="in m" id="url" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(u('urlPh'))}" value="${esc(S.url)}" aria-label="${esc(u('urlT'))}"><button class="btn" data-act="url-go">${u('inspect')}</button></div>
+  <div class="row" style="justify-content:flex-start;gap:8px"><span class="sub">${u('tryEx')}</span>
+   ${['http://secure-login-update.example-bank.top/verify','https://www.example.com/page','https://bit.ly/3xAbC'].map((e,i)=>`<button class="chip mono" data-ex="${i}">${esc(e.replace(/^https?:\/\//,'').slice(0,22))}…</button>`).join('')}</div>
+  <div id="urlOut" style="display:flex;flex-direction:column;gap:10px">${urlHtml()}</div></section>`},
 
 insights(){
  const proj=a=>{const n=a.length,mx=(n-1)/2,my=a.reduce((s,v)=>s+v,0)/n;let nu=0,de=0;a.forEach((v,i)=>{nu+=(i-mx)*(v-my);de+=(i-mx)**2});const m=nu/de,b=my-m*mx;return [1,2,3,4].map(k=>Math.max(0,b+m*(n-1+k)))};
  const names=Object.fromEntries(TOPICS.map(t=>[t[0],t[1]]));
- const rows=Object.entries(DEMO).map(([k,a])=>{const p=proj(a),all=[...a,...p],mn=Math.min(...all),mxv=Math.max(...all),X=i=>6+i/11*188,Y=v=>46-(v-mn)/(mxv-mn||1)*38;
-  const ch=Math.round((p[3]/a[7]-1)*100);
-  return `<div class="spark"><span>${T(names[k])}</span>
-   <svg viewBox="0 0 200 52" role="img" aria-label="${esc(T(names[k]))}" style="width:100%;max-width:260px;height:auto"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/><polyline fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 3" points="${[a[7],...p].map((v,i)=>X(7+i)+','+Y(v)).join(' ')}"/><circle cx="${X(7)}" cy="${Y(a[7])}" r="3" fill="var(--accent)"/><circle cx="${X(11)}" cy="${Y(p[3])}" r="3" fill="var(--warn)"/></svg>
-   <b class="mono">${ch>=0?'+':''}${ch}%</b></div>`}).join('');
+ const rows=Object.entries(DEMO).map(([k,a])=>{const p=proj(a),all=[...a,...p],mn=Math.min(...all),mxv=Math.max(...all),X=i=>6+i/11*188,Y=v=>46-(v-mn)/(mxv-mn||1)*38,ch=Math.round((p[3]/a[7]-1)*100);
+  return `<div class="spark"><span>${T(names[k])}</span><svg viewBox="0 0 200 52" role="img" aria-label="${esc(T(names[k]))}" style="width:100%;max-width:260px;height:auto"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/><polyline fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 3" points="${[a[7],...p].map((v,i)=>X(7+i)+','+Y(v)).join(' ')}"/><circle cx="${X(7)}" cy="${Y(a[7])}" r="3" fill="var(--accent)"/><circle cx="${X(11)}" cy="${Y(p[3])}" r="3" fill="var(--warn)"/></svg><b class="mono">${ch>=0?'+':''}${ch}%</b></div>`}).join('');
  const mine={};S.responses.forEach(r=>r.topics.forEach(t=>mine[t]=(mine[t]||0)+1));
  return `
- <div><span class="tag">// NEEDS.INSIGHTS</span><h1>${u('inTitle')}</h1><p class="sub">${u('inSub')}</p></div>
- <p class="note">${u('demo')}</p>
+ <div><span class="tag">// NEEDS.INSIGHTS</span><h1>${u('inTitle')}</h1><p class="sub">${u('inSub')}</p></div><p class="note">${u('demo')}</p>
  <section class="card"><h2>${u('demandT')}</h2><div style="display:flex;flex-direction:column;gap:12px">${rows}</div>
   <p class="sub"><span class="dot"></span> ${T(B('الأسابيع الفعلية','Actual weeks'))} &nbsp; <span class="dot" style="background:var(--warn)"></span> ${T(B('التوقع','Forecast'))}</p></section>
  <section class="card"><h2>${u('sectorT')}</h2>${SECT.map(([k,v])=>`<div class="row" style="flex-wrap:nowrap"><span style="min-width:9em">${u(k)}</span><div class="meter" style="flex:1"><i style="width:${v}%"></i></div><b class="mono">${v}%</b></div>`).join('')}</section>
@@ -418,6 +593,7 @@ privacy(){const P=[
   [B('ما نجمعه','What we collect'),B('المسار المختار، الدروس المكتملة، وإجابات الاستبيان. كلها مجهولة وتُجمّع للإحصاء.','The chosen track, completed lessons and survey answers. All anonymous and pooled for statistics.')],
   [B('ما لا نجمعه','What we do not collect'),B('لا اسم ولا بريد إلا بموافقة صريحة في مسار المتخصصين. لا إعلانات ولا أدوات تتبّع من أطراف أخرى.','No name and no email, except with explicit consent in the specialist track. No ads and no third-party trackers.')],
   [B('الاسم على الشهادة','Name on the certificate'),B('يُكتب ويُعرض في متصفحك فقط، ولا يصل إلينا.','Typed and shown in your browser only. It never reaches us.')],
+  [B('أدوات المختبر','Lab tools'),B('فاحص كلمات المرور وفاحص الروابط يعملان داخل متصفحك، ولا يُرسل ما تكتبه إلى أي جهة.','The password and link checkers run inside your browser; what you type is never sent anywhere.')],
   [B('القاصرون','Minors'),B('مسار الطلاب لا يجمع أي بيانات شخصية، وتُعرض نتائجه مجمّعة فقط.','The student track collects no personal data, and its results appear only in aggregate.')],
   [B('حقوقك','Your rights'),B('تستطيع طلب حذف بريدك أو سحب موافقتك في أي وقت.','You can ask to delete your email or withdraw consent at any time.')],
   [B('حدود العرض','Reporting limits'),B('لا تُنشر مجموعة أقل من 20 مستجيباً، والتوقعات تقديرية.','No group under 20 respondents is published, and forecasts are estimates.')]];
@@ -426,83 +602,83 @@ privacy(){const P=[
 };
 
 /* ---------- missions ---------- */
+const HINTS=[B('Base64 يتكوّن من حروف وأرقام وقد ينتهي بعلامة =. استخدم أي أداة فك ترميز أو دالة atob في المتصفح.','Base64 is letters and digits and may end with =. Use any decoder or the browser’s atob function.'),
+ B('أزح كل حرف 3 مواضع للخلف في الأبجدية: i تصبح f.','Move each letter back 3 places in the alphabet: i becomes f.'),
+ B('عُدّ أسطر FAIL لكل عنوان. السطور تختلط بين عنوانين.','Count the FAIL lines per address. The lines mix two addresses.'),
+ B('ابحث عن السطر الذي يدمج المدخلات مباشرة في نص الاستعلام.','Look for the line that joins input directly into the query text.')];
 const G={
- s(){const g=S.G,m=MSGS[g.i];if(g.end)return endCard(g.score>=4,`${g.score}/${MSGS.length}`);
-  return `<div class="row"><h1>${T(TRACKS.s.mname)}</h1><span class="mono">${g.i+1}/${MSGS.length}</span></div>
-  <section class="card"><div class="row"><b>${u('shield')}</b><span class="mono">${g.score}/${MSGS.length}</span></div><div class="meter"><i style="width:${g.score/MSGS.length*100}%"></i></div>
+ s(){const g=S.G,m=MSGS[g.i],N=MSGS.length;if(g.end)return endCard(g.score>=TRACKS.s.pass,`${g.score}/${N}`);
+  return `<div class="row"><h1>${T(TRACKS.s.mname)}</h1><span class="mono">${g.i+1}/${N}</span></div>
+  <section class="card"><div class="row"><b>${u('shield')}</b><span class="mono">${g.score}/${N}</span></div><div class="meter"><i style="width:${g.score/N*100}%"></i></div>
   <div class="quote">${T(m.x)}</div>
   ${g.fb?`<p role="status">${g.fb.ok?pill('good',u('right')):pill('bad',u('wrong'))} ${T(m.w)}</p><div><button class="btn" data-act="g-next">${u('next')}</button></div>`
         :`<div class="row" style="justify-content:flex-start;gap:10px"><button class="btn" data-act="g-real">${u('real')}</button><button class="btn ghost" data-act="g-fake">${u('fake')}</button></div>`}</section>`},
- e(){const g=S.G,sc=SCEN[g.i],max=SCEN.length*3;if(g.end)return endCard(g.risk<=4,`${u('risk')}: ${g.risk}/${max}`);
+ e(){const g=S.G,sc=SCEN[g.i],max=SCEN.length*3;if(g.end)return endCard(g.risk<=5,`${u('risk')}: ${g.risk}/${max}`);
   return `<div class="row"><h1>${T(TRACKS.e.mname)}</h1><span class="mono">${g.i+1}/${SCEN.length}</span></div>
   <section class="card"><div class="row"><b>${u('risk')}</b><span class="mono">${g.risk}/${max}</span></div><div class="meter risk"><i style="width:${g.risk/max*100}%"></i></div>
   <div class="quote">${T(sc.x)}</div>
   ${g.fb?`<p role="status">${g.fb[1]===0?pill('good',u('right')):pill('bad',u('wrong'))} ${T(g.fb[2])}</p><div><button class="btn" data-act="g-next">${u('next')}</button></div>`
         :`<div style="display:flex;flex-direction:column;gap:8px">${sc.o.map((o,j)=>`<button class="opt" data-pick="${j}">${T(o[0])}</button>`).join('')}</div>`}</section>`},
  p(){const g=S.G;if(g.end)return endCard(true,'HISN{'+g.frags.join('_')+'}',true);
-  const stages=[
-   {t:B('المرحلة 1: فك الترميز','Stage 1: Decode'),d:B('اكتشفت الرسالة التالية على بوابة الغرفة. فك ترميز Base64 وأدخل الكلمة.','You found this message on the room’s gate. Decode the Base64 and enter the word.'),show:B64.w},
+  const st=[
+   {t:B('المرحلة 1: فك الترميز','Stage 1: Decode'),d:B('وجدت الرسالة التالية على بوابة الغرفة. فك ترميز Base64 وأدخل الكلمة.','You found this message on the room’s gate. Decode the Base64 and enter the word.'),show:B64.w},
    {t:B('المرحلة 2: الشيفرة','Stage 2: The cipher'),d:B('شيفرة قيصر بإزاحة 3 إلى الأمام. أعد كل حرف 3 خطوات للخلف.','A Caesar cipher shifted 3 forward. Move each letter back 3 steps.'),show:CAE.w},
    {t:B('المرحلة 3: السجلات','Stage 3: The logs'),d:B('أي عنوان IP له أكبر عدد من محاولات الدخول الفاشلة؟','Which IP address has the most failed login attempts?'),show:LOG},
-   {t:B('المرحلة 4: تتبّع الإشارة','Stage 4: Trace the signal'),d:B('سيصدر صوت 3 مرات من اتجاهات مختلفة. حدّد اتجاه كل مرة. السماعات تساعدك.','A sound plays 3 times from different directions. Pick each direction. Headphones help.'),show:null}];
-  const s=stages[g.stage];
+   {t:B('المرحلة 4: مراجعة الشيفرة','Stage 4: Code review'),d:B('أي سطر يجعل هذه الشيفرة عرضة لحقن SQL؟ أدخل رقم السطر.','Which line makes this code vulnerable to SQL injection? Enter the line number.'),show:CODE}][g.stage];
   return `<div class="row"><h1>${T(TRACKS.p.mname)}</h1><span class="mono">${g.stage+1}/4</span></div>
-  <section class="card"><div class="meter"><i style="width:${g.stage/4*100}%"></i></div><h2>${T(s.t)}</h2><p>${T(s.d)}</p>
-   ${s.show?`<div class="term">${esc(s.show)}</div>`:''}
-   ${g.stage<3?`<label class="f" for="pz">${T(B('إجابتك','Your answer'))}<input class="in m" id="pz" autocomplete="off" spellcheck="false"></label>
-    <p role="status" class="sub" id="pzmsg">${g.err?pill('bad',u('wrong')):''}</p><div><button class="btn" data-act="pz-check">${u('check')}</button></div>`
-   :audioStage(g)}
+  <section class="card"><div class="meter"><i style="width:${g.stage/4*100}%"></i></div><h2>${T(st.t)}</h2><p>${T(st.d)}</p>
+   <div class="term">${esc(st.show)}</div>
+   <label class="f" for="pz">${T(B('إجابتك','Your answer'))}<input class="in m" id="pz" autocomplete="off" spellcheck="false"></label>
+   <p role="status" class="sub" id="pzmsg">${g.err?pill('bad',u('wrong')):''} ${g.hints[g.stage]?T(HINTS[g.stage]):''}</p>
+   <div class="row" style="justify-content:flex-start;gap:10px"><button class="btn" data-act="pz-check">${u('check')}</button><button class="chip" data-act="pz-hint" ${g.hints[g.stage]?'disabled':''}>${u('hint')}</button></div>
    ${g.frags.length?`<div class="term">${esc('> '+g.frags.join('\n> '))}</div>`:''}</section>`}
 };
-function audioStage(g){
- if(!S.sound||!A.ctx)return `<p class="note">${T(B('الصوت متوقف. فعّله من الأعلى، أو تجاوز هذه المرحلة.','Sound is off. Turn it on above, or skip this stage.'))}</p><div><button class="btn ghost" data-act="au-skip">${T(B('تجاوز بدون سماعات','Skip without headphones'))}</button></div>`;
- return `<p class="mono">${g.round}/3</p><div class="row" style="justify-content:flex-start;gap:10px"><button class="btn ghost" data-act="au-play">${T(B('شغّل الإشارة','Play the signal'))}</button>
-  ${DIRS.map(d=>`<button class="btn" data-dir="${d[0]}">${T(d[1])}</button>`).join('')}</div><p role="status" class="sub" id="aumsg">${g.err?pill('bad',u('wrong')):''}</p>`}
 function endCard(ok,res,flag){return `<section class="card"><h1>${ok?u('wellDone'):u('tryAgain')}</h1>
-  <p class="${flag?'code':'mono'}">${esc(res)}</p>
+  <p class="${flag?'term':'mono'}">${esc(res)}</p>
   <div class="row" style="justify-content:flex-start;gap:10px">${ok?`<button class="btn" data-act="to-survey">${u('toSurvey')}</button>`:`<button class="btn" data-act="mission">${u('retry')}</button>`}<button class="chip" data-go="track">${u('back')}</button></div></section>`}
-
-function svReady(){const s=S.sv;if(!s.rating||!s.topics.length)return false;if(S.track!=='s'&&(!s.sector||!s.hard))return false;return true}
-function rnd(n){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<n;i++)r+=a[Math.floor(Math.random()*a.length)];return r}
+function resetG(){const t=S.track;S.G=t==='s'?{i:0,score:0,fb:null,end:false}:t==='e'?{i:0,risk:0,fb:null,end:false}:{stage:0,frags:[],err:false,end:false,hints:{}}}
+function finishMission(){award('mc'+S.track,50)}
 
 /* ---------- render + events ---------- */
 function render(){
  const school=S.track==='s'&&['track','lesson','game','survey','cert'].includes(S.view);
  document.documentElement.classList.toggle('th-school',school);
  document.documentElement.lang=S.lang;document.documentElement.dir=dir();
- A.mode(school);
  $('#app').innerHTML=`<div class="fx" dir="${dir()}">${topbar()}<main class="wrap">${V[S.view]()}</main>
   <footer class="wrap sub" style="padding-block:0 24px;font-size:.8125rem">${u('footer')}</footer></div>`;
 }
 function go(v){S.view=v;render();window.scrollTo(0,0)}
-function resetG(){const t=S.track;S.G=t==='s'?{i:0,score:0,fb:null,end:false}:t==='e'?{i:0,risk:0,fb:null,end:false}:{stage:0,frags:[],err:false,end:false,round:1,seq:[],ex:null}}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.go){A.click();return go(d.go)}
- if(d.track){S.track=d.track;A.click();return go('track')}
- if(d.lesson!==undefined){S.cur=+d.lesson;A.click();return go('lesson')}
- if(d.ans!==undefined){const l=LESSONS[S.track][S.cur],j=+d.ans,k=S.track+S.cur;S.ans[k]=j;if(j===l.a){S.lessons[S.track][S.cur]=true;A.good()}else{A.bad()}return render()}
- if(d.pick!==undefined){const o=SCEN[S.G.i].o[+d.pick];S.G.risk+=o[1];S.G.fb=o;o[1]===0?A.good():A.bad();return render()}
- if(d.dir){return auPick(d.dir)}
+ if(d.go){if(d.go==='lab')S.flags.lab=true;return go(d.go)}
+ if(d.track){S.track=d.track;return go('track')}
+ if(d.lesson!==undefined){S.cur=+d.lesson;S.ls={phase:'read',qi:0,picked:null,correct:0};return go('lesson')}
+ if(d.qa!==undefined){const l=LESSONS[S.track][S.cur],p=S.ls,q=l.qs[p.qi],j=+d.qa;if(p.picked!==null)return;p.picked=j;if(j===q.a){p.correct++;award(`q${S.track}${S.cur}${p.qi}`,10)}return render()}
+ if(d.pick!==undefined){const o=SCEN[S.G.i].o[+d.pick];S.G.risk+=o[1];S.G.fb=o;if(o[1]===0)award(`m${S.track}${S.G.i}`,10);return render()}
+ if(d.ex!==undefined){S.url=['http://secure-login-update.example-bank.top/verify','https://www.example.com/page','https://bit.ly/3xAbC'][+d.ex];S.flags.lab=true;return render()}
  switch(d.act){
   case 'lang':S.lang=S.lang==='ar'?'en':'ar';try{localStorage.setItem('hisn-lang',S.lang)}catch(x){}return render();
-  case 'sound':if(!S.sound){if(A.init())A.enable(true);}else A.enable(false);return render();
-  case 'enter-sound':if(A.init()){A.enable(true);S.hp=null;return go('hp')}S.hp='noaudio';return go('hp');
-  case 'enter-quiet':return go('tracks');
-  case 'hp-play':if(!A.init()){S.hp='noaudio';return render()}A.enable(true);A.tone(440,.5,.25,-1);A.tone(660,.5,.25,1,'sine',.8);return render();
-  case 'hp-ok':case 'hp-skip':return go('tracks');
-  case 'mission':resetG();A.click();return go('game');
-  case 'g-real':case 'g-fake':{const g=S.G,ok=(d.act==='g-real')===MSGS[g.i].real;if(ok)g.score++;g.fb={ok};ok?A.good():A.bad();return render()}
-  case 'g-next':{const g=S.G,n=S.track==='s'?MSGS.length:SCEN.length;g.fb=null;g.i++;if(g.i>=n){g.end=true;g.i=n-1;(S.track==='s'?g.score>=4:g.risk<=4)?A.win():A.bad()}return render()}
+  case 'fact':S.fact++;return render();
+  case 'read-done':award(`r${S.track}${S.cur}`,10);S.ls.phase='quiz';window.scrollTo(0,0);return render();
+  case 'q-next':{const l=LESSONS[S.track][S.cur],p=S.ls;p.qi++;p.picked=null;
+    if(p.qi>=l.qs.length){p.phase='result';if(p.correct>=2){if(S.lessons[S.track][S.cur]===undefined)S.lessons[S.track][S.cur]=p.correct;award(`p${S.track}${S.cur}`,20);if(p.correct===l.qs.length)S.flags.perfect=true}}
+    window.scrollTo(0,0);return render()}
+  case 'reread':S.ls={phase:'read',qi:0,picked:null,correct:0};window.scrollTo(0,0);return render();
+  case 'mission':resetG();return go('game');
+  case 'g-real':case 'g-fake':{const g=S.G,ok=(d.act==='g-real')===MSGS[g.i].real;if(ok){g.score++;award(`m${S.track}${g.i}`,10)}g.fb={ok};return render()}
+  case 'g-next':{const g=S.G,n=S.track==='s'?MSGS.length:SCEN.length;g.fb=null;g.i++;
+    if(g.i>=n){g.end=true;g.i=n-1;if(S.track==='s'?g.score>=TRACKS.s.pass:g.risk<=5)finishMission()}return render()}
   case 'pz-check':return pzCheck();
-  case 'au-play':return auPlay();
-  case 'au-skip':{const g=S.G;g.frags.push('NOAUDIO');g.end=true;A.click();return render()}
+  case 'pz-hint':{const g=S.G;if(!g.hints[g.stage]){g.hints[g.stage]=true;S.xp=Math.max(0,S.xp-5)}return render()}
+  case 'url-go':{S.url=$('#url').value;S.flags.lab=true;$('#urlOut').innerHTML=urlHtml();return}
   case 'to-survey':S.passed[S.track]=true;return go('survey');
-  case 'sv-send':{const s=S.sv;S.responses.push({track:S.track,topics:[...s.topics],sector:s.sector});
+  case 'sv-send':{const s=S.sv;S.responses.push({track:S.track,topics:[...s.topics],sector:s.sector});award('sv',20);
     const d2=new Date(),ymd=d2.getFullYear()+String(d2.getMonth()+1).padStart(2,'0')+String(d2.getDate()).padStart(2,'0');
-    S.cert=`HSN-${S.track.toUpperCase()}-${ymd}-${rnd(5)}`;A.win();return go('cert')}
-  case 'copy':{const c=S.cert;const ok=()=>{b.textContent=u('copied')};try{navigator.clipboard.writeText(c).then(ok,()=>{})}catch(x){}return}
+    S.cert=`HSN-${S.track.toUpperCase()}-${ymd}-${rnd(5)}`;
+    const sc=Object.values(S.lessons[S.track]);const pct=Math.round(sc.reduce((a,v)=>a+v,0)/(3*3)*100);
+    S.certInfo={date:d2,pct:Math.min(100,pct)};return go('cert')}
+  case 'copy':{const c=S.cert;try{navigator.clipboard.writeText(c).then(()=>{b.textContent=u('copied')},()=>{})}catch(x){}return}
  }
 });
 document.addEventListener('change',e=>{const t=e.target,s=S.sv;
@@ -515,17 +691,13 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='nm'){S.name=t.value;$('#nmOut').textContent=t.value||' '}
  if(t.id==='comment')S.sv.comment=t.value;
  if(t.id==='email')S.sv.email=t.value;
+ if(t.id==='pw'){S.pw=t.value;S.flags.lab=true;$('#pwOut').innerHTML=pwHtml()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pz'){e.preventDefault();pzCheck()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='pz'){e.preventDefault();pzCheck()}if(e.target.id==='url'){e.preventDefault();document.querySelector('[data-act="url-go"]').click()}}});
 
 function pzCheck(){const g=S.G,v=($('#pz').value||'').trim().toLowerCase();
- const ans=[B64.a,CAE.a,'185.22.9.4'][g.stage];
- if(v===ans){g.frags.push(['sentinel','firewall','ip185'][g.stage]);g.stage++;g.err=false;if(g.stage===3){g.round=1;g.seq=[];g.ex=null}A.good()}else{g.err=true;A.bad()}
- render()}
-function auPlay(){const g=S.G;if(!g.ex){g.ex=DIRS[Math.floor(Math.random()*3)]}
- const d=g.ex;A.ping(d[0]==='B'?330:660,d[2],d[3],.5,.5,d[0]==='B')}
-function auPick(k){const g=S.G;if(!g.ex){g.err=false;auPlay();return}
- if(g.ex[0]===k){g.seq.push(k);g.ex=null;g.err=false;A.good();if(g.round>=3){g.frags.push(g.seq.join(''));g.end=true;A.win()}else g.round++}else{g.err=true;A.bad()}
+ const ans=[B64.a,CAE.a,'185.22.9.4','3'][g.stage];
+ if(v===ans){award(`m${S.track}${g.stage}`,10);g.frags.push(['sentinel','firewall','ip185','line3'][g.stage]);g.stage++;g.err=false;if(g.stage>=4){g.end=true;finishMission()}}else{g.err=true}
  render()}
 render();
 </script>
