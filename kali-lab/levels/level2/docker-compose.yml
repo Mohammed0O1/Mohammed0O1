@@ -109,6 +109,7 @@ services:
       - suricata-logs:/var/log/suricata:ro
       - controller-data:/data
       - ../../servers/controller/tokens.json:/data/tokens.json:ro
+      - ../../dashboard:/app/dashboard:ro   # اللوحة الحيّة على /live (نفس الأصل)
     networks: { mgmt-net: {} }       # ليس على lab-net — الطلاب لا يصلونه إلا عبر منفذ الـ API المنشور
     depends_on: [firewall]
 

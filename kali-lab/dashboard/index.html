@@ -550,6 +550,7 @@ function renderRoles(){
   document.querySelectorAll("#roles button").forEach(b=>b.onclick=()=>{S.role=b.dataset.role;render()});
 }
 function render(){
+  if(LIVE)return liveRender();
   const st=fold(EV,S.clock,S.level,S.plan);
   const len=plan(S.level,S.plan).len;
   $("clock").textContent=fmt(S.clock)+" / "+fmt(len);
@@ -571,7 +572,152 @@ $("btnReset").onclick=()=>{stop();S.clock=0;S.injects=[];S.interventions=[];S.re
 $("lvl").onchange=e=>{stop();S.level=+e.target.value;S.plan="A";S.clock=0;S.injects=[];S.interventions=[];S.requests=[];rebuild();render()};
 $("speed").onchange=e=>{S.speed=+e.target.value;render()};
 $("scrub").oninput=e=>{S.clock=+e.target.value;render()};
+/* ===================== الوضع الحيّ (يُخدَم من المتحكّم على نفس الأصل) ===================== */
+let LIVE=false,LTOK=localStorage.getItem("labtok")||"",LSTATE=null,LMETA=null,LME=null,lpoll=null;
+const SID2ATT={1000001:"T1046 استكشاف خدمات",1000002:"T1190 استغلال ويب (SQLi)",1000003:"T1595 مسح نشط",1000004:"T1190 استغلال ويب (sqlmap)",1000005:"T1059 حقن أوامر",1000006:"T1021 خدمات بعيدة (DB)",1000007:"T1021.002 SMB"};
+const RMAP={instructor:"white",red_leader:"redl",red_member:"redm",blue_leader:"bluel",blue_member:"bluem"};
+const AR={fw_block:"حجب مسار",block_source:"حجب مصدر المهاجم",move_target:"نقل IP",set_mac:"تغيير MAC",spoof:"تزييف هوية kali",run_script:"تشغيل سكربت"};
+async function lapi(method,path,body){const h={"Content-Type":"application/json"};if(LTOK)h["X-Lab-Token"]=LTOK;
+  const r=await fetch(path,{method,headers:h,body:body?JSON.stringify(body):undefined});let d={};try{d=await r.json()}catch(e){}return{ok:r.ok,status:r.status,data:d}}
+function lmsg(t,ok){let el=$("liveMsg");if(!el){el=document.createElement("div");el.id="liveMsg";el.style.cssText="margin-top:8px;font-size:13px";$("rolepanel").appendChild(el)}el.innerHTML=`<div class="msg ${ok?"ok":"err"}" style="padding:6px 9px;border-radius:8px;background:${ok?"var(--ok-bg)":"var(--red-bg)"};color:${ok?"var(--ok)":"var(--red)"}">${esc(t)}</div>`;setTimeout(()=>el.innerHTML="",5000)}
+function lrnd(n){return Math.floor(Math.random()*n)}
+function lnewMac(){return "02:"+Array.from({length:5},()=>lrnd(256).toString(16).padStart(2,"0")).join(":")}
+function lnewIp(net){const b=(net||"10.20.10.0/24").split("/")[0].split(".");b[3]=String(50+lrnd(180));return b.join(".")}
+function lipFor(node){const c=(LSTATE&&LSTATE.inventory||{})[node];return lnewIp(c?c.net:"10.20.10.0/24")}
+
+function insertLiveBar(exec){
+  if($("liveBar"))return;
+  const bar=document.createElement("section");bar.id="liveBar";bar.className="controls";
+  bar.innerHTML=`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%">
+    <span class="badge" id="liveBadge" style="background:var(--ok-bg);color:var(--ok)">متحكّم متصل</span>
+    <input id="liveTok" type="password" placeholder="X-Lab-Token" style="min-width:220px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px">
+    <button class="act primary" id="liveConnect">اتصال حيّ</button>
+    <button class="act ghost hide" id="liveDisc">عودة للمحاكاة</button>
+    <span class="sub" id="liveWho"></span></div>`;
+  document.querySelector("header").after(bar);
+  $("liveTok").value=LTOK;
+  $("liveConnect").onclick=connectLive;
+  $("liveDisc").onclick=disconnectLive;
+  $("liveTok").addEventListener("keydown",e=>{if(e.key==="Enter")connectLive()});
+}
+async function detectController(){
+  if(!/^https?:$/.test(location.protocol))return; // لا فحص على file:// (الـ artifact يعمل على https)
+  try{const r=await fetch("/api/health",{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(d&&d.ok){insertLiveBar(d.execute);if(LTOK)connectLive()}}catch(e){/* لا متحكّم: يبقى وضع المحاكاة */}
+}
+async function connectLive(){
+  LTOK=($("liveTok")?$("liveTok").value.trim():LTOK)||LTOK;if(!LTOK)return;
+  const w=await lapi("GET","/api/whoami");if(!w.ok){lmsg(w.data.error||"رمز غير صالح",false);return}
+  LME=w.data;localStorage.setItem("labtok",LTOK);LIVE=true;
+  S.role=RMAP[LME.role]||"white";
+  document.querySelector(".controls[aria-label]").classList.add("hide"); // شريط زمن المحاكاة
+  $("liveDisc").classList.remove("hide");$("liveConnect").classList.add("hide");$("liveTok").classList.add("hide");
+  $("liveWho").textContent="متصل كـ "+LME.name+" · "+LME.role;
+  clearInterval(lpoll);await pollLive();lpoll=setInterval(pollLive,4000);
+}
+function disconnectLive(){LIVE=false;clearInterval(lpoll);localStorage.removeItem("labtok");location.reload()}
+async function pollLive(){
+  const [s,m]=await Promise.all([lapi("GET","/api/state"),lapi("GET","/api/actions")]);
+  if(s.ok)LSTATE=s.data;if(m.ok)LMETA=m.data;liveRender();
+}
+
+function liveRender(){
+  const st=LSTATE;if(!st){return}
+  renderRoles();document.querySelectorAll("#roles button").forEach(b=>{b.disabled=true;b.style.opacity=b.dataset.role===S.role?"1":".4"});
+  $("clock").textContent="● حيّ";
+  // بلاطات حيّة
+  const changes=st.changelog.filter(e=>e.type&&e.type!=="reset").length,pend=st.requests.filter(q=>q.status==="pending").length;
+  const tiles=[
+    ["red","تنبيهات Suricata",st.alerts.length,"من eve.json الحيّ"],
+    ["violet","تغييرات الشبكة",changes,"IP/MAC/جدار مُنفّذة"],
+    ["amber","طلبات معلّقة",pend,"بانتظار اعتماد القائد"],
+    ["blue","رفع الصلاحية",(st.escalated.red?"أحمر ":"")+(st.escalated.blue?"أزرق":"")||"—","الفرق التي رفعت صلاحيتها"],
+    [st.execute?"red":"amber","وضع المتحكّم",st.execute?"تنفيذ":"تجريبي",st.execute?"ينفّذ على الحاويات":"dry-run"],
+  ];
+  $("tiles").innerHTML=tiles.map(t=>`<div class="tile ${t[0]}"><div class="k">${t[1]}</div><div class="v">${t[2]}</div><div class="n">${t[3]}</div></div>`).join("");
+  liveMap(st);liveFeed(st);renderLiveInv(st);renderLiveChlog(st);liveCov(st);liveFlags(st);liveRolePanel(st);
+  // إخفاء الرسم الزمني (لا يوجد خط زمني حيّ)
+  const chartCard=$("chart").closest(".card");if(chartCard)chartCard.classList.add("hide");
+}
+function liveMap(st){
+  const P=plan(S.level,S.plan),nd=P.nodes,inv=st.inventory||{};
+  const ipByNode={};Object.entries(inv).forEach(([k,c])=>ipByNode[c.ip]=k);
+  const targeted=new Set(),srcs=new Set(),moved=new Set();
+  st.alerts.forEach(a=>{if(ipByNode[a.dst])targeted.add(ipByNode[a.dst]);if(ipByNode[a.src])srcs.add(ipByNode[a.src])});
+  st.changelog.forEach(e=>{if(e.apply&&e.apply.node&&e.apply.ip)moved.add(e.apply.node);if(e.type==="fw_block"||e.type==="block_source")moved.add("_fw")});
+  let h=P.zones.map(z=>`<rect class="zone" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10"/><text class="zlabel" x="${z.x+8}" y="${z.y+16}">${z.l}</text>`).join("");
+  h+=P.edges.map(([a,b])=>`<line class="edge" x1="${nd[a].x}" y1="${nd[a].y}" x2="${nd[b].x}" y2="${nd[b].y}"/>`).join("");
+  h+=Object.entries(nd).map(([k,n])=>{
+    if(n.hub)return `<circle cx="${n.x}" cy="${n.y}" r="16" fill="var(--soft)" stroke="var(--muted)" stroke-width="1.5"/><text x="${n.x}" y="${n.y+30}" class="zlabel" text-anchor="middle">${n.n}</text>`;
+    let cls="";if(moved.has(k))cls="moved";else if(targeted.has(k))cls="scan";else if(srcs.has(k))cls="owned";
+    const ip=inv[k]?inv[k].ip:n.ip;
+    return `<g class="node ${cls}"><rect x="${n.x-42}" y="${n.y-20}" width="84" height="40" rx="8"/><text x="${n.x}" y="${n.y-3}">${n.n}</text><text class="ip" x="${n.x}" y="${n.y+12}">${ip}</text>${targeted.has(k)?`<circle class="eye" cx="${n.x+42}" cy="${n.y-20}" r="6"/>`:""}</g>`}).join("");
+  $("map").innerHTML=h;$("mapNote").textContent="IP حيّ من المتحكّم";
+  $("mapLegend").innerHTML=[["var(--amber-bg);border:2px solid var(--amber)","هدف في تنبيه"],["var(--red-bg);border:2px solid var(--red)","مصدر نشاط"],["var(--violet-bg);border:2px solid var(--violet)","نُقل/حُجب"],["var(--blue);border-radius:99px","رُصد"]].map(x=>`<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join("");
+}
+function liveFeed(st){
+  $("feedTitle").firstChild.textContent="تنبيهات Suricata ";
+  $("evCount").textContent=st.alerts.length+" تنبيه · حيّ";
+  $("feed").innerHTML=st.alerts.length?st.alerts.map(a=>`<div class="ev blue"><div class="t">${esc((a.t||"").slice(11,19))}</div><div><span class="m">${esc(a.sig)}</span><div class="tag">${esc(a.src)}${a.dst?" ← "+esc(a.dst):""}${SID2ATT[a.sid]?" · "+SID2ATT[a.sid].split(" ")[0]:""}</div></div></div>`).join(""):'<div class="empty">لا تنبيهات بعد. (تظهر عند بدء الهجوم وعمل Suricata.)</div>';
+}
+function renderLiveInv(st){
+  $("inv").innerHTML=`<tr><th>الجهاز</th><th>IP</th><th>MAC</th><th>الشبكة</th></tr>`+
+    Object.values(st.inventory).map(c=>`<tr><td>${esc(c.name)}</td><td class="mono">${esc(c.ip)}</td><td class="mono">${esc(c.mac)}</td><td class="mono">${esc(c.net)}</td></tr>`).join("");
+}
+function renderLiveChlog(st){
+  const lbl={red:"أحمر",blue:"أزرق",white:"أبيض"};
+  $("chlog").innerHTML=st.changelog.length?st.changelog.slice(0,40).map(e=>`<div class="ev op"><div class="t">${new Date(e.t*1000).toLocaleTimeString("ar")}</div><div><span class="m">${esc(e.label)}</span><div class="tag">${esc(e.actor)} · ${lbl[e.team]||""}${e.ok===false?" · فشل":""}</div></div></div>`).join(""):'<div class="empty">لا تغييرات بعد.</div>';
+}
+function liveCov(st){
+  const seen={};st.alerts.forEach(a=>{if(SID2ATT[a.sid])seen[SID2ATT[a.sid]]=(seen[SID2ATT[a.sid]]||0)+1});
+  const rows=Object.entries(seen);
+  $("cov").innerHTML=`<tr><th>التقنية (من التنبيهات)</th><th>مرات</th></tr>`+(rows.length?rows.map(([t,n])=>`<tr><td>${esc(t)}</td><td><span class="pill seen">${n}</span></td></tr>`).join(""):`<tr><td colspan="2" class="empty">لا تقنيات مرصودة بعد</td></tr>`);
+}
+function liveFlags(st){
+  $("flags").innerHTML=`<tr><td class="empty">الأعلام تُقرأ من CTFd عند ربطه. المتحكّم يتتبّع التغييرات والتنبيهات، لا الأعلام.</td></tr>`;
+}
+function liveRolePanel(st){
+  const r=role(),meta=LMETA||{actions:[],fw_keys:{},movable:[]},acts=meta.actions||[];
+  const p=$("rolepanel");p.className="rolepanel "+r.cls;
+  const leader=/redl|bluel|white/.test(S.role),member=/redm|bluem/.test(S.role);
+  let g="";
+  const box=inner=>`<div class="grp">${inner}</div>`;
+  if((S.role==="redl"||S.role==="bluel")&&!meta.escalated)g+=box(`<strong>الصلاحية</strong><div class="row"><button class="act" data-la="escalate">رفع الصلاحية</button></div>`);
+  if(acts.includes("fw_block"))g+=box(`<strong>الجدار الناري</strong><div class="row"><select id="lfw">${Object.entries(meta.fw_keys).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join("")||"<option disabled>لا مفاتيح</option>"}</select><button class="act primary" data-la="fw_block">حجب المسار</button></div>`);
+  if(acts.includes("block_source"))g+=box(`<strong>احتواء</strong><div class="row"><button class="act red" data-la="block_source">حجب مصدر المهاجم</button></div>`);
+  if(acts.includes("move_target")||acts.includes("set_mac"))g+=box(`<strong>الدفاع المتحرّك</strong><div class="row"><select id="lnode">${(meta.movable||[]).map(n=>`<option>${n}</option>`).join("")}</select>${acts.includes("move_target")?'<button class="act" data-la="move_target">نقل IP</button>':""}${acts.includes("set_mac")?'<button class="act" data-la="set_mac">تغيير MAC</button>':""}</div>`);
+  if(acts.includes("spoof"))g+=box(`<strong>التخفّي</strong><div class="row"><button class="act red" data-la="spoof">تزييف هوية kali</button></div>`);
+  if(acts.includes("run_script"))g+=box(`<strong>سكربت هجوم</strong><div class="row"><input id="lscript" placeholder="scan.py" style="width:140px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px"><button class="act" data-la="run_script">تشغيل</button></div>`);
+  if(member){
+    if(r.team==="blue")g+=box(`<strong>رفع طلب للقائد</strong><div class="row"><select id="lreq">${Object.entries(meta.fw_keys||{}).map(([k,v])=>`<option value="fw:${k}">طلب حجب: ${esc(v.label)}</option>`).join("")+(meta.movable||[]).map(n=>`<option value="mv:${n}">طلب نقل: ${n}</option>`).join("")}</select><button class="act" data-la="request">إرسال</button></div>`);
+    else g+=box(`<strong>رفع طلب للقائد</strong><div class="row"><select id="lreq"><option value="spoof">طلب تزييف الهوية</option></select><button class="act" data-la="request">إرسال</button></div>`);
+  }
+  // الموافقات
+  if(leader){const pend=st.requests.filter(q=>q.status==="pending").filter(q=>S.role==="white"||q.team===r.team);
+    g+=box(`<strong>الموافقات (${pend.length})</strong>${pend.length?pend.map(q=>`<div class="row" style="margin-top:4px"><span class="chip">${esc(q.actor)}: ${esc(q.label)}</span><button class="act ghost" data-lok="${q.id}">اعتماد</button><button class="act ghost" data-lno="${q.id}">رفض</button></div>`).join(""):'<span class="chip">لا طلبات</span>'}`);}
+  p.innerHTML=`<h2>لوحة حيّة: ${r.name} <span class="chip">${r.team==="red"?"هجوم":r.team==="blue"?"دفاع":"تحكيم"}</span>${meta.escalated?'<span class="chip on">صلاحية مرفوعة</span>':""}</h2>
+    <div class="desc">الإجراءات تُنفَّذ فعلياً عبر المتحكّم (${st.execute?"تنفيذ":"تجريبي"}) وتُسجَّل باسمك.</div><div class="actions">${g}</div>`;
+  p.querySelectorAll("[data-la]").forEach(b=>b.onclick=()=>liveAction(b.dataset.la));
+  p.querySelectorAll("[data-lok]").forEach(b=>b.onclick=async()=>{const r2=await lapi("POST",`/api/request/${b.dataset.lok}/approve`);lmsg(r2.ok?"اعتُمد ونُفّذ":r2.data.error,r2.ok);pollLive()});
+  p.querySelectorAll("[data-lno]").forEach(b=>b.onclick=async()=>{await lapi("POST",`/api/request/${b.dataset.lno}/deny`);pollLive()});
+}
+async function liveAction(a){
+  let r;
+  if(a==="escalate")r=await lapi("POST","/api/escalate");
+  else if(a==="fw_block")r=await lapi("POST","/api/action",{type:"fw_block",args:{key:$("lfw").value}});
+  else if(a==="block_source")r=await lapi("POST","/api/action",{type:"block_source"});
+  else if(a==="move_target"){const n=$("lnode").value;r=await lapi("POST","/api/action",{type:"move_target",args:{node:n,ip:lipFor(n)}})}
+  else if(a==="set_mac")r=await lapi("POST","/api/action",{type:"set_mac",args:{node:$("lnode").value,mac:lnewMac()}});
+  else if(a==="spoof")r=await lapi("POST","/api/action",{type:"spoof",args:{ip:lipFor("kali"),mac:lnewMac()}});
+  else if(a==="run_script")r=await lapi("POST","/api/action",{type:"run_script",args:{name:$("lscript").value||"scan.py"}});
+  else if(a==="request"){const v=$("lreq").value;
+    if(v==="spoof")r=await lapi("POST","/api/request",{type:"spoof",args:{ip:lipFor("kali"),mac:lnewMac()},label:"طلب تزييف الهوية"});
+    else if(v.startsWith("fw:"))r=await lapi("POST","/api/request",{type:"fw_block",args:{key:v.slice(3)},label:"طلب حجب مسار"});
+    else{const n=v.slice(3);r=await lapi("POST","/api/request",{type:"move_target",args:{node:n,ip:lipFor(n)},label:"طلب نقل IP لـ "+n})}}
+  if(r){lmsg(r.ok?(r.data.label||r.data.result&&r.data.result.label||"تم"):(r.data.error||"فشل"),r.ok);pollLive()}
+}
+
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+detectController();
 </script>
 </body>
 </html>

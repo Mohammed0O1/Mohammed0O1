@@ -30,6 +30,7 @@ DATA = os.environ.get("LAB_DATA", "/data")
 EVE = os.environ.get("LAB_EVE", "/var/log/suricata/eve.json")
 PORT = int(os.environ.get("LAB_PORT", "8080"))
 HERE = os.path.dirname(os.path.abspath(__file__))
+DASHBOARD = os.environ.get("LAB_DASHBOARD", os.path.join(HERE, "dashboard", "index.html"))
 
 _lock = threading.Lock()
 _state = {"changelog": [], "requests": [], "escalated": {"red": False, "blue": False}, "req_id": 1}
@@ -149,7 +150,7 @@ def alerts(limit=15):
                 except json.JSONDecodeError:
                     continue
                 if e.get("event_type") == "alert":
-                    out.append({"t": e.get("timestamp"), "src": e.get("src_ip"),
+                    out.append({"t": e.get("timestamp"), "src": e.get("src_ip"), "dst": e.get("dest_ip"),
                                 "sig": e.get("alert", {}).get("signature"),
                                 "sid": e.get("alert", {}).get("signature_id")})
     except OSError:
@@ -233,6 +234,8 @@ class H(BaseHTTPRequestHandler):
         p = urlparse(self.path).path
         if p in ("/", "/console", "/console.html"):
             return self._serve_file(os.path.join(HERE, "console.html"), "text/html; charset=utf-8")
+        if p in ("/live", "/live/", "/live/index.html"):
+            return self._serve_file(DASHBOARD, "text/html; charset=utf-8")
         if p == "/api/health":
             return self._json(200, {"ok": True, "level": LEVEL, "execute": EXECUTE, "sim": SIM})
         u = self._auth()
