@@ -3,48 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة قيادة المختبر</title>
-<meta name="claude:search" content="لوحة قيادة تفاعلية بالعربية لمحاكاة تمرين الفريق الأحمر ضد الفريق الأزرق في مختبر أمن سيبراني. تعرض خريطة الشبكة والنقاط والتنبيهات وسجل الأحداث ومقاييس MTTD وMTTR وتغطية MITRE ATT&CK، وتشغّل سيناريو محاكى بمستويين وتحكم في مهارة الأزرق وحقن الأحداث. تشبه غرفة SOC أو لوحة تحكيم CTF.">
+<title>لوحات أدوار المختبر</title>
+<meta name="claude:search" content="لوحة قيادة تفاعلية بالعربية لمحاكاة تمرين الفريق الأحمر ضد الأزرق في مختبر أمن سيبراني، بخمس لوحات حسب الدور: المدرّب والمهاجم وقائد الأحمر والمدافع وقائد الأزرق. كل قائد ينفّذ تغييرات الشبكة (IP وMAC) ويرفع صلاحياته، والأحمر يضيف سكربتات هجوم، والمدرّب يبدّل السيناريو كاملاً. تعرض خريطة الشبكة والنقاط وMTTD وMTTR وتغطية MITRE ATT&CK وجرد الأجهزة وسجل التغييرات وقائمة الموافقات. تشبه غرفة SOC أو لوحة تحكيم CTF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* التخطيط: شريط تحكم علوي، بلاطات ملخص، ثم عمودان (خريطة+منحنى | سجل أحداث)، ثم جداول التغطية والأعلام */
+/* التخطيط: شريط دور + تحكم، لوحة الدور، بلاطات، عمودان (خريطة+منحنى | سجل)، ثم جرد + سجل تغييرات + تغطية + أعلام */
 :root{
   --bg:#f3f4f7; --surface:#ffffff; --ink:#13171f; --muted:#5a6472; --line:#dde1e8; --soft:#eceff4;
-  --red:#c1352b; --red-bg:#fbeceb; --blue:#1f66d6; --blue-bg:#e8f0fc; --amber:#a86a00; --amber-bg:#fbf1dd; --ok:#17794a; --ok-bg:#e6f4ec;
+  --red:#c1352b; --red-bg:#fbeceb; --blue:#1f66d6; --blue-bg:#e8f0fc; --amber:#a86a00; --amber-bg:#fbf1dd; --ok:#17794a; --ok-bg:#e6f4ec; --violet:#6b3fa0; --violet-bg:#f0e9f8;
   --font:"IBM Plex Sans Arabic",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0b0f15; --surface:#131923; --ink:#e7ebf1; --muted:#98a3b3; --line:#243042; --soft:#1a2230;
-  --red:#ff6b5e; --red-bg:#2c1717; --blue:#6aa3ff; --blue-bg:#14233d; --amber:#f0b44c; --amber-bg:#2b2210; --ok:#4cc38a; --ok-bg:#102a1e; color-scheme:dark;}}
+  --red:#ff6b5e; --red-bg:#2c1717; --blue:#6aa3ff; --blue-bg:#14233d; --amber:#f0b44c; --amber-bg:#2b2210; --ok:#4cc38a; --ok-bg:#102a1e; --violet:#c6a0ec; --violet-bg:#201733; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#0b0f15; --surface:#131923; --ink:#e7ebf1; --muted:#98a3b3; --line:#243042; --soft:#1a2230;
-  --red:#ff6b5e; --red-bg:#2c1717; --blue:#6aa3ff; --blue-bg:#14233d; --amber:#f0b44c; --amber-bg:#2b2210; --ok:#4cc38a; --ok-bg:#102a1e; color-scheme:dark;}
+  --red:#ff6b5e; --red-bg:#2c1717; --blue:#6aa3ff; --blue-bg:#14233d; --amber:#f0b44c; --amber-bg:#2b2210; --ok:#4cc38a; --ok-bg:#102a1e; --violet:#c6a0ec; --violet-bg:#201733; color-scheme:dark;}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
-.wrap{max-width:1280px;margin:0 auto;padding:16px}
+.wrap{max-width:1300px;margin:0 auto;padding:16px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
 h1{font-size:20px;margin:0;font-weight:700}
 .sub{color:var(--muted);font-size:13px}
 .badge{font:500 12px var(--mono);padding:2px 8px;border-radius:99px;background:var(--amber-bg);color:var(--amber)}
+/* شريط الأدوار */
+.roles{display:flex;flex-wrap:wrap;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;margin-bottom:12px}
+.roles button{flex:1 1 150px;display:flex;flex-direction:column;gap:1px;align-items:center;background:transparent;border:1px solid transparent;border-radius:9px;padding:8px 6px;cursor:pointer;color:var(--muted);font:inherit}
+.roles button b{font-size:14px;font-weight:600;color:var(--ink)}
+.roles button small{font-size:11px}
+.roles button[aria-pressed=true]{background:var(--bg);border-color:var(--sel,var(--line))}
+.roles button.r-white[aria-pressed=true]{--sel:var(--amber)} .roles button.r-white b{color:var(--amber)}
+.roles button.r-red[aria-pressed=true]{--sel:var(--red)} .roles button.r-red b{color:var(--red)}
+.roles button.r-blue[aria-pressed=true]{--sel:var(--blue)} .roles button.r-blue b{color:var(--blue)}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
 .controls label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
 select,button,input[type=range]{font:inherit}
 select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:120px}
-button{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:500}
-button:hover{border-color:var(--blue)}
-button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.act{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:500}
+button.act:hover{border-color:var(--blue)}
+button.act.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.act.red{background:var(--red);border-color:var(--red);color:#fff}
+button.act.ghost{background:transparent}
+button.act:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,.roles button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .clock{direction:ltr;unicode-bidi:isolate;font:500 22px var(--mono);margin-inline-start:auto;font-variant-numeric:tabular-nums;padding:0 8px}
 .scrub{flex:1 1 220px;min-width:180px}
 .scrub input{width:100%}
+/* لوحة الدور */
+.rolepanel{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;background:var(--surface);border-inline-start:4px solid var(--pc,var(--line))}
+.rolepanel.r-white{--pc:var(--amber)} .rolepanel.r-red{--pc:var(--red)} .rolepanel.r-blue{--pc:var(--blue)}
+.rolepanel h2{font-size:14px;margin:0 0 4px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rolepanel .desc{font-size:12px;color:var(--muted);margin-bottom:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.actions .grp{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+.actions .grp .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.actions .grp strong{color:var(--ink);font-size:12px;font-weight:600}
+.chip{font:500 11px var(--mono);padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.chip.on{background:var(--ok-bg);color:var(--ok)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;border-inline-start:4px solid var(--line)}
-.tile.red{border-inline-start-color:var(--red)} .tile.blue{border-inline-start-color:var(--blue)} .tile.amber{border-inline-start-color:var(--amber)}
-.tile .k{font-size:12px;color:var(--muted)} .tile .v{font:600 26px var(--mono);font-variant-numeric:tabular-nums;line-height:1.2}
+.tile.red{border-inline-start-color:var(--red)} .tile.blue{border-inline-start-color:var(--blue)} .tile.amber{border-inline-start-color:var(--amber)} .tile.violet{border-inline-start-color:var(--violet)}
+.tile .k{font-size:12px;color:var(--muted)} .tile .v{font:600 26px var(--mono);font-variant-numeric:tabular-nums;line-height:1.2;direction:ltr;unicode-bidi:isolate;text-align:start}
 .tile .n{font-size:11px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
 @media (max-width:900px){.grid{grid-template-columns:1fr}}
@@ -61,51 +84,55 @@ svg{display:block;width:100%;height:auto}
 .node.scan rect{stroke:var(--amber);stroke-width:3;fill:var(--amber-bg)}
 .node.owned rect{stroke:var(--red);stroke-width:3;fill:var(--red-bg)}
 .node.isolated rect{stroke:var(--blue);stroke-width:3;stroke-dasharray:5 3;fill:var(--blue-bg)}
+.node.moved rect{stroke:var(--violet);stroke-width:3;fill:var(--violet-bg)}
 .node .eye{fill:var(--blue)}
 .pulse{animation:pulse 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
-.feed{max-height:560px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.feed{max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:6px}
 .ev{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:6px 8px;border-radius:8px;border-inline-start:3px solid var(--line);background:var(--bg);font-size:13px}
-.ev .t{font:500 12px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
-.ev.red{border-color:var(--red)} .ev.blue{border-color:var(--blue)} .ev.white{border-color:var(--amber)}
+.ev .t{font:500 12px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ev.red{border-color:var(--red)} .ev.blue{border-color:var(--blue)} .ev.white{border-color:var(--amber)} .ev.op{border-color:var(--violet)}
 .ev .tag{font:500 11px var(--mono);color:var(--muted)}
 .ev.fail .m{text-decoration:line-through;color:var(--muted)}
+.ev.hint{opacity:.85;border-style:dashed}
 .empty{color:var(--muted);font-size:13px;padding:8px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--muted);font-size:12px}
 .wrapx{overflow-x:auto}
+.mono{font-family:var(--mono);font-size:12px;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap}
 .pill.todo{background:var(--soft);color:var(--muted)} .pill.exec{background:var(--red-bg);color:var(--red)}
 .pill.seen{background:var(--amber-bg);color:var(--amber)} .pill.cont{background:var(--blue-bg);color:var(--blue)} .pill.fail{background:var(--ok-bg);color:var(--ok)}
-.mono{font-family:var(--mono);font-size:12px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
 @media (max-width:900px){.two{grid-template-columns:1fr}}
 .cols{columns:2;font-size:13px;color:var(--muted)} @media (max-width:700px){.cols{columns:1}}
 .cols b{color:var(--ink)}
+.hide{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div><h1>لوحة قيادة المختبر <span class="badge">محاكاة</span></h1>
-  <div class="sub">تمرين الفريق الأحمر ضد الفريق الأزرق · بيانات افتراضية قبل النقل إلى الجهاز الحقيقي</div></div>
+  <div><h1>لوحات أدوار المختبر <span class="badge">محاكاة</span></h1>
+  <div class="sub">خمس لوحات بحسب الدور · تمرين الأحمر ضد الأزرق · بيانات افتراضية قبل النقل إلى الجهاز الحقيقي</div></div>
 </header>
 
-<section class="controls" aria-label="التحكم">
-  <label>المستوى<select id="lvl"><option value="1">1 · مبتدئ — احمِ الخادم</option><option value="2" selected>2 · تمهيدي — شبكة مقسّمة</option></select></label>
-  <label>مهارة الفريق الأزرق<select id="skill"><option value="low">مبتدئ</option><option value="mid" selected>متوسط</option><option value="high">متمرّس</option></select></label>
+<nav class="roles" id="roles" aria-label="اختيار الدور"></nav>
+
+<section class="controls" aria-label="التحكم بالزمن">
+  <label>المستوى<select id="lvl"><option value="1">1 · مبتدئ</option><option value="2" selected>2 · تمهيدي</option></select></label>
   <label>السرعة<select id="speed"><option value="2">×2</option><option value="6" selected>×6</option><option value="20">×20</option></select></label>
-  <label>حقن حدث (الفريق الأبيض)<select id="inj"></select></label>
-  <button id="btnInj">حقن</button>
-  <button id="btnPlay" class="primary">تشغيل</button>
-  <button id="btnReset">إعادة</button>
+  <button class="act primary" id="btnPlay">تشغيل</button>
+  <button class="act" id="btnReset">إعادة</button>
   <div class="scrub"><label>الزمن<input type="range" id="scrub" min="0" max="330" value="150" step="1"></label></div>
-  <div class="clock" id="clock" aria-live="off">00:00</div>
+  <div class="clock" id="clock">00:00</div>
 </section>
+
+<section class="rolepanel" id="rolepanel"></section>
 
 <section class="tiles" id="tiles"></section>
 
@@ -114,13 +141,7 @@ th{font-weight:600;color:var(--muted);font-size:12px}
     <div class="card" style="margin-bottom:12px">
       <h2>خريطة الشبكة <small id="mapNote"></small></h2>
       <svg id="map" viewBox="0 0 560 300" role="img" aria-label="خريطة الشبكة وحالة الأجهزة"></svg>
-      <div class="legend">
-        <span><i style="background:var(--surface);border:2px solid var(--muted)"></i>سليم</span>
-        <span><i style="background:var(--amber-bg);border:2px solid var(--amber)"></i>تحت الفحص</span>
-        <span><i style="background:var(--red-bg);border:2px solid var(--red)"></i>مخترق</span>
-        <span><i style="background:var(--blue-bg);border:2px dashed var(--blue)"></i>معزول/محتوى</span>
-        <span><i style="background:var(--blue);border-radius:99px"></i>رُصد بواسطة الأزرق</span>
-      </div>
+      <div class="legend" id="mapLegend"></div>
     </div>
     <div class="card">
       <h2>الهجمات مقابل الكشف <small>تراكمي</small></h2>
@@ -129,141 +150,326 @@ th{font-weight:600;color:var(--muted);font-size:12px}
     </div>
   </div>
   <div class="card">
-    <h2>سجل الأحداث <small id="evCount"></small></h2>
+    <h2 id="feedTitle">سجل الأحداث <small id="evCount"></small></h2>
     <div class="feed" id="feed"></div>
   </div>
 </div>
 
 <div class="two">
+  <div class="card"><h2>جرد الأجهزة <small>IP / MAC — يعدّله القائد</small></h2><div class="wrapx"><table id="inv"></table></div></div>
+  <div class="card"><h2>سجل التغييرات <small>من غيّر ماذا ومتى</small></h2><div class="feed" id="chlog" style="max-height:300px"></div></div>
+</div>
+
+<div class="two">
   <div class="card"><h2>تغطية MITRE ATT&amp;CK</h2><div class="wrapx"><table id="cov"></table></div></div>
-  <div class="card"><h2>الأعلام (Flags) <small>للمدرّب</small></h2><div class="wrapx"><table id="flags"></table></div>
-    <h2 style="margin-top:14px">آخر تنبيهات المستشعر</h2><div class="wrapx"><table id="alerts"></table></div></div>
+  <div class="card"><h2>الأعلام (Flags) <small>للمدرّب</small></h2><div class="wrapx"><table id="flags"></table></div></div>
 </div>
 
 <section class="card">
-  <h2>الربط بالمختبر الحقيقي</h2>
+  <h2>الربط بالمختبر الحقيقي عند النقل</h2>
   <div class="cols">
-    <p><b>التنبيهات</b> ← <span class="mono">/var/log/suricata/eve.json</span> (event_type=alert)</p>
-    <p><b>الاحتواء</b> ← <span class="mono">/fw/apply.log</span> وتغيّر <span class="mono">/fw/rules.sh</span></p>
-    <p><b>الأعلام والنقاط</b> ← لوحة CTFd (واجهة REST)</p>
-    <p><b>حالة الأجهزة</b> ← <span class="mono">docker inspect</span> وفحص المنافذ</p>
-    <p><b>MTTD / MTTR</b> ← فرق الزمن بين أول فحص، أول تنبيه، وتطبيق القاعدة</p>
-    <p><b>التبديل</b> ← تُستبدل دالة <span class="mono">build()</span> بقراءة هذه المصادر عبر خادم صغير.</p>
+    <p><b>الأدوار والدخول</b> ← حساب لكل فريق: أحمر عبر Kali، أزرق عبر blue-console، المدرّب على الخادم.</p>
+    <p><b>تغيير IP/MAC</b> ← خدمة «متحكّم المختبر»: قائمة أوامر محددة (<span class="mono">ip addr</span>, <span class="mono">ip link set address</span>) على حاويات المختبر فقط.</p>
+    <p><b>رفع الصلاحية</b> ← القائد يملك دور sudo موسّعاً عبر المتحكّم؛ الأعضاء لا يملكون Docker.</p>
+    <p><b>سكربتات الأحمر</b> ← مجلد <span class="mono">~/work/scripts</span> في Kali، تُشغَّل ضمن النطاق.</p>
+    <p><b>الجدار الناري</b> ← <span class="mono">/fw/rules.sh</span> و<span class="mono">/fw/apply.log</span>.</p>
+    <p><b>التنبيهات والأعلام</b> ← <span class="mono">eve.json</span> وCTFd. تُستبدل دالة <span class="mono">build()</span> بقراءة هذه المصادر.</p>
   </div>
 </section>
 </div>
 
 <script>
 "use strict";
-/* ---------- السيناريوهات ---------- */
+/* ============ النماذج ============ */
 const SK={low:{p:.55,m:2.2},mid:{p:.85,m:1.2},high:{p:.97,m:.6}};
-const SCEN={
- 1:{len:300,
-  zones:[{x:150,y:20,w:400,h:260,l:"lab-net 10.10.10.0/24"}],
-  nodes:{kali:{x:60,y:150,n:"kali",ip:"10.10.10.10"},sw:{x:200,y:150,n:"switch",ip:"",hub:true},
-         blue:{x:360,y:150,n:"blue-server",ip:"10.10.10.30",eye:true},dvwa:{x:480,y:60,n:"dvwa",ip:".21"},juice:{x:480,y:150,n:"juiceshop",ip:".22"},msf:{x:480,y:240,n:"metasploitable",ip:".23"}},
-  edges:[["kali","sw"],["sw","blue"],["sw","dvwa"],["sw","juice"],["sw","msf"]],
-  steps:[
-   {id:"a1",t:5,tech:"T1046",tn:"استكشاف الخدمات",node:"blue",text:"nmap -sV -p- على 10.10.10.30",detect:40,sig:"LAB Port scan (tcpdump/ss)"},
-   {id:"a2",t:45,tech:"T1595.003",tn:"فحص المسارات (gobuster)",node:"blue",text:"gobuster يجد /backup عبر robots.txt",detect:35,sig:"LAB Directory brute-force",result:1,flag:"web",pts:10,rtext:"قراءة علم الويب من /backup/flag.txt"},
-   {id:"a3",t:100,tech:"T1190",tn:"استغلال تطبيق ويب (LFI)",node:"blue",text:"?page=../../../../etc/passwd",detect:45,sig:"LAB LFI attempt in access.log"},
-   {id:"a4",t:150,tech:"T1110.001",tn:"تخمين كلمة المرور (hydra)",node:"blue",text:"hydra -l admin على SSH",dur:50,detect:30,sig:"LAB SSH brute-force (auth.log)",needs:["ssh"],result:1,flag:"user",pts:20,rtext:"hydra ينجح: admin:admin123 ← علم المستخدم",
-     contain:{delay:20,blocks:["ssh"],text:"تفعيل fail2ban وحجب مصدر التخمين"}},
-   {id:"a5",t:230,tech:"T1548.003",tn:"تصعيد عبر sudo",node:"blue",text:"sudo less ← صدفة root",detect:30,sig:"LAB sudo less by admin",needsFlag:"user",result:1,flag:"root",pts:30,rtext:"صلاحية root ← علم الجذر",compromise:1,
-     contain:{delay:25,blocks:[],text:"إزالة sudo less وتغيير كلمات المرور",node:1}}],
-  flags:{web:{n:"LAB{L1_web_flag_hidden_directory}",p:10},user:{n:"LAB{L1_user_flag_ssh_weak_password}",p:20},root:{n:"LAB{L1_root_flag_blue_server}",p:30}},
-  injects:[{text:"المدرّب: كلمة مرور المستخدم backup تسرّبت في بريد داخلي",red:5},{text:"المدرّب: اطلب من الأزرق إثبات من دخل النظام ومتى",blue:10},{text:"المدرّب: أُعيد تشغيل SSH بإعدادات افتراضية",unblock:["ssh"]}]},
- 2:{len:330,
-  zones:[{x:10,y:110,w:110,h:80,l:"attack-net"},{x:230,y:15,w:200,h:100,l:"DMZ 10.20.10.0/24"},{x:230,y:175,w:320,h:115,l:"الشبكة الداخلية 10.20.20.0/24"}],
-  nodes:{kali:{x:65,y:150,n:"kali",ip:"10.20.0.10"},fw:{x:175,y:150,n:"firewall",ip:"10.20.x.254",eye:true},web:{x:330,y:65,n:"web",ip:"10.20.10.20"},db:{x:320,y:235,n:"db",ip:"10.20.20.30"},files:{x:470,y:235,n:"files",ip:"10.20.20.40"}},
-  edges:[["kali","fw"],["fw","web"],["fw","db"],["fw","files"]],
-  steps:[
-   {id:"b1",t:5,tech:"T1046",tn:"استكشاف الخدمات",node:"web",text:"nmap -sS -sV 10.20.10.20",detect:20,sig:"LAB Port scan - many SYN (1000001)"},
-   {id:"b2",t:45,tech:"T1595",tn:"مسح نشط (nikto)",node:"web",text:"nikto -h http://10.20.10.20",detect:25,sig:"LAB Scanner user-agent Nikto (1000003)"},
-   {id:"b3",t:95,tech:"T1190",tn:"استغلال تطبيق ويب (SQLi)",node:"web",text:"' OR 1=1 و UNION SELECT في صفحة الدخول",detect:15,sig:"LAB SQLi UNION SELECT (1000002)"},
-   {id:"b4",t:140,tech:"T1059",tn:"حقن أوامر (ping.php)",node:"web",text:"ping.php?host=127.0.0.1;cat /var/www/flag.txt",detect:30,sig:"LAB Command injection ping.php (1000005)",result:1,flag:"web",pts:20,compromise:1,rtext:"قراءة العلم وتثبيت موطئ قدم على web",
-     contain:{delay:20,blocks:["dmz_db","dmz_smb"],text:"عزل web: حجب DMZ→الداخلية في /fw/rules.sh",node:1}},
-   {id:"b5",t:200,tech:"T1021",tn:"خدمات بعيدة (DB من DMZ)",node:"db",text:"mysql -h 10.20.20.30 -u webapp",detect:40,sig:"LAB DMZ to DB connection (1000006)",needs:["dmz_db"],needsFlag:"web",result:1,flag:"db",pts:25,rtext:"قراءة shop.secrets ← علم قاعدة البيانات",compromise:1,
-     contain:{delay:20,blocks:["dmz_db"],text:"حجب المنفذ 3306 من DMZ",node:1}},
-   {id:"b6",t:260,tech:"T1021.002",tn:"مشاركات SMB",node:"files",text:"smbclient //10.20.20.40/backup -N",detect:50,sig:"LAB DMZ to SMB connection (1000007)",needs:["dmz_smb"],needsFlag:"web",result:1,flag:"files",pts:30,rtext:"تنزيل flag.txt و db_credentials.txt",compromise:1,
-     contain:{delay:20,blocks:["dmz_smb"],text:"حجب المنفذ 445 من DMZ",node:1}}],
-  flags:{web:{n:"LAB{L2_web_flag_foothold_on_dmz}",p:20},db:{n:"LAB{L2_db_flag_sqli_data_theft}",p:25},files:{n:"LAB{L2_files_flag_lateral_movement_smb}",p:30}},
-  injects:[{text:"المدرّب: خطأ إداري أعاد فتح مسار SMB (445) في الجدار",unblock:["dmz_smb"]},{text:"المدرّب: ملف db_credentials.txt ظهر في بريد تصيّد",red:10},{text:"المدرّب: اكتب موجز الحادثة للإدارة خلال دقيقتين",blue:10}]}
+const ROLES=[
+ {id:"white",team:"white",cls:"r-white",name:"المدرّب",desc:"قائد اللوحة · رؤية كاملة"},
+ {id:"redm", team:"red",  cls:"r-red", name:"المهاجم",desc:"عضو الفريق الأحمر"},
+ {id:"redl", team:"red",  cls:"r-red", name:"قائد الأحمر",desc:"يقود الهجوم ويرفع الصلاحية"},
+ {id:"bluem",team:"blue", cls:"r-blue",name:"المدافع",desc:"عضو الفريق الأزرق"},
+ {id:"bluel",team:"blue", cls:"r-blue",name:"قائد الأزرق",desc:"يقود الدفاع ويرفع الصلاحية"},
+];
+/* الطوبولوجيا مشتركة لكل مستوى، والخطط تغيّر الخطوات */
+const TOPO={
+ 1:{len:300,zones:[{x:150,y:20,w:400,h:260,l:"lab-net 10.10.10.0/24"}],
+    nodes:{kali:{x:60,y:150,n:"kali",ip:"10.10.10.10",z:"المهاجم",red:true},sw:{x:200,y:150,n:"switch",ip:"",hub:true},
+           blue:{x:360,y:150,n:"blue-server",ip:"10.10.10.30",z:"lab-net"},dvwa:{x:480,y:60,n:"dvwa",ip:"10.10.10.21",z:"lab-net"},juice:{x:480,y:150,n:"juiceshop",ip:"10.10.10.22",z:"lab-net"},msf:{x:480,y:240,n:"metasploitable",ip:"10.10.10.23",z:"lab-net"}},
+    edges:[["kali","sw"],["sw","blue"],["sw","dvwa"],["sw","juice"],["sw","msf"]],
+    fwkeys:[["ssh","منفذ SSH (22)"],["http","منفذ HTTP (80)"]], movable:["blue","dvwa","juice","msf"]},
+ 2:{len:330,zones:[{x:10,y:110,w:110,h:80,l:"attack-net"},{x:230,y:15,w:200,h:100,l:"DMZ 10.20.10.0/24"},{x:230,y:175,w:320,h:115,l:"الداخلية 10.20.20.0/24"}],
+    nodes:{kali:{x:65,y:150,n:"kali",ip:"10.20.0.10",z:"attack-net",red:true},fw:{x:175,y:150,n:"firewall",ip:"10.20.x.254",eye:true,z:"الحدود"},web:{x:330,y:65,n:"web",ip:"10.20.10.20",z:"DMZ"},db:{x:320,y:235,n:"db",ip:"10.20.20.30",z:"الداخلية"},files:{x:470,y:235,n:"files",ip:"10.20.20.40",z:"الداخلية"}},
+    edges:[["kali","fw"],["fw","web"],["fw","db"],["fw","files"]],
+    fwkeys:[["dmz_db","DMZ ← DB (3306)"],["dmz_smb","DMZ ← SMB (445)"],["icmp","ICMP بين الشبكات"]], movable:["web","db","files"]},
 };
+/* الخطط: لكل مستوى خطة A وخطة B، يبدّلها المدرّب */
+const PLANS={
+ 1:{
+  A:{name:"A · اختراق الخادم (أساسي)",
+   steps:[
+    {id:"a1",t:5,tech:"T1046",tn:"استكشاف الخدمات",node:"blue",text:"nmap -sV -p- 10.10.10.30",detect:40,sig:"LAB Port scan"},
+    {id:"a2",t:45,tech:"T1595.003",tn:"فحص المسارات",node:"blue",text:"gobuster يجد /backup عبر robots.txt",detect:35,sig:"LAB Directory brute-force",result:1,flag:"web",pts:10,rtext:"قراءة علم الويب من /backup"},
+    {id:"a3",t:100,tech:"T1190",tn:"استغلال LFI",node:"blue",text:"?page=../../etc/passwd",detect:45,sig:"LAB LFI attempt"},
+    {id:"a4",t:150,tech:"T1110.001",tn:"تخمين كلمة المرور",node:"blue",text:"hydra -l admin ssh://10.10.10.30",dur:50,detect:30,sig:"LAB SSH brute-force",needs:["ssh"],result:1,flag:"user",pts:20,rtext:"hydra ينجح admin:admin123 ← علم المستخدم",contain:{delay:20,blocks:["ssh"],text:"fail2ban + حجب المصدر",node:1}},
+    {id:"a5",t:230,tech:"T1548.003",tn:"تصعيد عبر sudo",node:"blue",text:"sudo less ← صدفة root",detect:30,sig:"LAB sudo less by admin",needsFlag:"user",result:1,flag:"root",pts:30,rtext:"صلاحية root ← علم الجذر",compromise:1,contain:{delay:25,blocks:[],text:"إزالة sudo less وتدوير كلمات المرور",node:1}}],
+   flags:{web:{n:"LAB{L1_web_hidden_dir}",p:10},user:{n:"LAB{L1_ssh_weak_pass}",p:20},root:{n:"LAB{L1_root_blue_server}",p:30}}},
+  B:{name:"B · باب خلفي وإعادة استخدام كلمة مرور",
+   steps:[
+    {id:"c1",t:5,tech:"T1046",tn:"استكشاف الخدمات",node:"msf",text:"nmap -sV 10.10.10.23",detect:35,sig:"LAB Port scan"},
+    {id:"c2",t:55,tech:"T1210",tn:"استغلال خدمة ضعيفة",node:"msf",text:"vsftpd 2.3.4 backdoor ← شِل",detect:40,sig:"LAB Known-CVE exploit",result:1,flag:"foot",pts:20,rtext:"شِل على metasploitable ← علم الموطئ",compromise:1},
+    {id:"c3",t:130,tech:"T1552.001",tn:"بيانات اعتماد في ملفات",node:"msf",text:"grep -r password /home ← كلمة مرور مُعاد استخدامها",detect:45,sig:"LAB Credential access"},
+    {id:"c4",t:200,tech:"T1021.004",tn:"حركة جانبية SSH",node:"blue",text:"ssh admin@10.10.10.30 بكلمة المرور المُعادة",dur:20,detect:30,sig:"LAB Lateral SSH login",needs:["ssh"],result:1,flag:"root",pts:30,rtext:"دخول blue-server ← علم الجذر",compromise:1,contain:{delay:20,blocks:["ssh"],text:"حجب SSH + تدوير كل كلمات المرور",node:1}}],
+   flags:{foot:{n:"LAB{L1B_backdoor_foothold}",p:20},root:{n:"LAB{L1B_reused_password}",p:30}}}},
+ 2:{
+  A:{name:"A · سرقة بيانات (DMZ ← داخلية)",
+   steps:[
+    {id:"b1",t:5,tech:"T1046",tn:"استكشاف الخدمات",node:"web",text:"nmap -sS -sV 10.20.10.20",detect:20,sig:"LAB Port scan - many SYN (1000001)"},
+    {id:"b2",t:45,tech:"T1595",tn:"مسح نشط",node:"web",text:"nikto -h http://10.20.10.20",detect:25,sig:"LAB Scanner Nikto (1000003)"},
+    {id:"b3",t:95,tech:"T1190",tn:"استغلال SQLi",node:"web",text:"' OR 1=1 و UNION SELECT",detect:15,sig:"LAB SQLi UNION SELECT (1000002)"},
+    {id:"b4",t:140,tech:"T1059",tn:"حقن أوامر",node:"web",text:"ping.php?host=127.0.0.1;cat flag",detect:30,sig:"LAB Command injection (1000005)",result:1,flag:"web",pts:20,compromise:1,rtext:"موطئ قدم على web + العلم",contain:{delay:20,blocks:["dmz_db","dmz_smb"],text:"عزل web: حجب DMZ←الداخلية",node:1}},
+    {id:"b5",t:200,tech:"T1021",tn:"خدمات بعيدة (DB)",node:"db",text:"mysql -h 10.20.20.30 -u webapp",detect:40,sig:"LAB DMZ to DB (1000006)",needs:["dmz_db"],needsFlag:"web",result:1,flag:"db",pts:25,rtext:"قراءة shop.secrets ← علم القاعدة",compromise:1,contain:{delay:20,blocks:["dmz_db"],text:"حجب 3306 من DMZ",node:1}},
+    {id:"b6",t:260,tech:"T1021.002",tn:"مشاركات SMB",node:"files",text:"smbclient //10.20.20.40/backup -N",detect:50,sig:"LAB DMZ to SMB (1000007)",needs:["dmz_smb"],needsFlag:"web",result:1,flag:"files",pts:30,rtext:"تنزيل الملفات ← علم الحركة الجانبية",compromise:1,contain:{delay:20,blocks:["dmz_smb"],text:"حجب 445 من DMZ",node:1}}],
+   flags:{web:{n:"LAB{L2_web_foothold}",p:20},db:{n:"LAB{L2_db_sqli_theft}",p:25},files:{n:"LAB{L2_files_lateral_smb}",p:30}}},
+  B:{name:"B · فدية داخلية (تشفير المشاركة)",
+   steps:[
+    {id:"d1",t:5,tech:"T1046",tn:"استكشاف الخدمات",node:"web",text:"nmap -sS 10.20.10.20",detect:20,sig:"LAB Port scan - many SYN (1000001)"},
+    {id:"d2",t:50,tech:"T1190",tn:"رفع ويب‑شِل",node:"web",text:"رفع shell.php عبر ثغرة الرفع",detect:25,sig:"LAB Webshell upload",result:1,flag:"web",pts:20,compromise:1,rtext:"ويب‑شِل على web + العلم",contain:{delay:20,blocks:["dmz_smb"],text:"عزل DMZ عن SMB الداخلي",node:1}},
+    {id:"d3",t:120,tech:"T1021.002",tn:"الوصول للمشاركة",node:"files",text:"mount //10.20.20.40/backup",detect:35,sig:"LAB DMZ to SMB (1000007)",needs:["dmz_smb"],needsFlag:"web",result:1,flag:"files",pts:25,rtext:"الوصول لمشاركة الملفات",compromise:1},
+    {id:"d4",t:200,tech:"T1486",tn:"تشفير للابتزاز",node:"files",text:"تشفير backup/* وترك مذكرة فدية",detect:25,sig:"LAB Mass file rename (ransomware)",needs:["dmz_smb"],needsFlag:"files",result:1,flag:"impact",pts:35,rtext:"تشفير المشاركة ← أثر الفدية",contain:{delay:20,blocks:["dmz_smb"],text:"فصل files + استعادة من نسخة",node:1}}],
+   flags:{web:{n:"LAB{L2B_webshell}",p:20},files:{n:"LAB{L2B_share_access}",p:25},impact:{n:"LAB{L2B_ransomware_impact}",p:35}}}},
+};
+const INJECTS={
+ 1:[{text:"المدرّب: كلمة مرور المستخدم backup تسرّبت في بريد داخلي",red:5},{text:"المدرّب: اطلب من الأزرق إثبات من دخل النظام ومتى",blue:10},{text:"المدرّب: أُعيد تشغيل SSH بإعدادات افتراضية",unblock:["ssh"]}],
+ 2:[{text:"المدرّب: خطأ إداري أعاد فتح مسار SMB (445)",unblock:["dmz_smb"]},{text:"المدرّب: db_credentials.txt ظهر في بريد تصيّد",red:10},{text:"المدرّب: اكتب موجز الحادثة للإدارة خلال دقيقتين",blue:10}]};
 
-/* ---------- محرك المحاكاة (حتمي بحسب البذرة) ---------- */
+/* ============ أدوات ============ */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function build(level,skill,seed,injects){
-  const S=SCEN[level],k=SK[skill],rng=mulberry32(seed),ev=[],blk=[],flags=new Set();
-  injects.forEach(i=>{ev.push({t:i.t,kind:"inject",team:"white",text:i.text,red:i.red||0,blue:i.blue||0});(i.unblock||[]).forEach(key=>blk.push({t:i.t,key,on:false}))});
-  const blocked=(keys,t)=>(keys||[]).some(key=>{let st=false,lt=-1;blk.forEach(b=>{if(b.key===key&&b.t<=t&&b.t>=lt){st=b.on;lt=b.t}});return st});
+function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+const h2=n=>(n&255).toString(16).padStart(2,"0");
+function macFor(node,seed){let x=hash(node+":"+seed);const p=[2];for(let i=0;i<5;i++){p.push((x>>>(i*5))&255)}return p.map(h2).join(":")}
+function newMac(seed){let x=hash("mac"+seed);const p=[2];for(let i=0;i<5;i++){p.push((x>>>(i*4))&255)}return p.map(h2).join(":")}
+function newIp(base,seed){const o=base.split(".");o[3]=String(50+(hash("ip"+seed)%180));return o.join(".")}
+function plan(l,id){const t=TOPO[l],p=PLANS[l][id];return Object.assign({},t,p)}
+
+/* ============ المحرّك ============ */
+function build(level,planId,skill,seed,injects,iv){
+  const S=plan(level,planId),k=SK[skill],rng=mulberry32(seed),ev=[],flags=new Set();
+  const pathBlocks=[],srcBlocks=[],spoofs=[],moves={};
+  injects.forEach(i=>(i.unblock||[]).forEach(key=>pathBlocks.push({t:i.t,key,on:false})));
+  iv.forEach(x=>{
+    if(x.type==="fw_block")pathBlocks.push({t:x.t,key:x.key,on:true});
+    if(x.type==="move_target"&&moves[x.node]==null)moves[x.node]=x.t;
+    if(x.type==="block_source")srcBlocks.push({t:x.t});
+    if(x.type==="spoof")spoofs.push({t:x.t});
+  });
+  const pathBlocked=(keys,t)=>(keys||[]).some(key=>{let st=false,lt=-1;pathBlocks.forEach(b=>{if(b.key===key&&b.t<=t&&b.t>=lt){st=b.on;lt=b.t}});return st});
+  const srcBlockedAt=t=>{let b=false;srcBlocks.filter(x=>x.t<=t).forEach(x=>{if(!spoofs.some(s=>s.t>=x.t&&s.t<=t))b=true});return b};
+  const moved=(node,t)=>moves[node]!=null&&moves[node]<=t;
+  const evAt=t=>{let dm=1,dp=1;iv.forEach(x=>{if(x.type==="add_script"&&x.variant==="evasion"&&x.t<=t){dm*=1.5;dp*=.7}});return{dm,dp}};
+  iv.filter(x=>x.type==="add_script"&&x.variant==="exploit").forEach(x=>ev.push({t:x.t,kind:"ok",team:"red",text:"سكربت استغلال مخصّص ("+x.actor+")",node:x.node||S.steps[0].node,pts:15,script:1}));
+  iv.forEach(x=>ev.push({t:x.t,kind:"op",team:x.role,text:x.label,node:x.node||null,op:x.type,actor:x.actor}));
+  injects.forEach(i=>ev.push({t:i.t,kind:"inject",team:"white",text:i.text,red:i.red||0,blue:i.blue||0}));
   S.steps.forEach(s=>{
     const lacks=s.needsFlag&&!flags.has(s.needsFlag);
-    ev.push({t:s.t,kind:"red",team:"red",text:s.text,tech:s.tech,node:s.node,id:s.id});
-    if(!s.dur&&s.result&&(lacks||blocked(s.needs,s.t))){ev.push({t:s.t+.5,kind:"fail",team:"red",text:"حُجبت المحاولة: "+s.text.split(" ")[0]+" لم تصل للهدف",node:s.node,id:s.id,byBlock:true});return}
-    if(rng()<k.p){
-      const td=s.t+s.detect*k.m*(.8+.4*rng());
+    ev.push({t:s.t,kind:"red",team:"red",text:s.text,tech:s.tech,tn:s.tn,node:s.node,id:s.id});
+    const stop=t=>lacks||pathBlocked(s.needs,t)||srcBlockedAt(t)||moved(s.node,t);
+    const {dm,dp}=evAt(s.t);
+    if(!s.dur&&s.result&&stop(s.t)){ev.push({t:s.t+.5,kind:"fail",team:"red",text:"حُجبت: "+s.tn,node:s.node,id:s.id});return}
+    if(rng()<k.p*dp){
+      const td=s.t+s.detect*k.m*dm*(.8+.4*rng());
       ev.push({t:td,kind:"detect",team:"blue",text:s.sig,tech:s.tech,node:s.node,id:s.id,early:td-s.t<=30,lag:td-s.t});
       if(s.contain){const tc=td+s.contain.delay*k.m*(.8+.4*rng());
         ev.push({t:tc,kind:"contain",team:"blue",text:s.contain.text,node:s.contain.node?s.node:null,id:s.id,lag:tc-td});
-        s.contain.blocks.forEach(key=>blk.push({t:tc,key,on:true}))}}
+        s.contain.blocks.forEach(key=>pathBlocks.push({t:tc,key,on:true}))}}
     if(s.result){const tr=s.t+(s.dur||0);
-      if(lacks||blocked(s.needs,tr)){ev.push({t:tr,kind:"fail",team:"red",text:"فشل: "+s.rtext.split(":")[0].split("←")[0]+" (حُجب قبل الاكتمال)",node:s.node,id:s.id,byBlock:true})}
+      if(stop(tr))ev.push({t:tr,kind:"fail",team:"red",text:"فشل: "+s.tn+" (حُجب قبل الاكتمال)",node:s.node,id:s.id});
       else{ev.push({t:tr,kind:"ok",team:"red",text:s.rtext,node:s.node,id:s.id,flag:s.flag,pts:s.pts,own:!!s.compromise});flags.add(s.flag)}}
   });
-  return ev.sort((a,b)=>a.t-b.t);
+  return ev.sort((a,b)=>a.t-b.t||(a.kind==="red"?-1:1));
 }
-function fold(ev,clock,level){
-  const S=SCEN[level],st={nodes:{},red:0,blue:0,alerts:[],mttd:[],mttr:[],cov:{},flags:{},acts:0,dets:0,last:null,series:[]};
+function fold(ev,clock,level,planId){
+  const S=plan(level,planId),st={nodes:{},red:0,blue:0,uptime:100,alerts:[],mttd:[],mttr:[],cov:{},flags:{},acts:0,dets:0,last:null,series:[],escR:false,escB:false,scripts:0};
   Object.keys(S.nodes).forEach(k=>st.nodes[k]={s:"ok",seen:false});
   S.steps.forEach(s=>st.cov[s.id]={ex:false,det:false,con:false,fail:false});
   ev.forEach(e=>{if(e.t>clock)return;st.last=e;
-    if(e.kind==="red"){st.acts++;st.cov[e.id].ex=true;if(st.nodes[e.node].s==="ok")st.nodes[e.node].s="scan"}
-    if(e.kind==="ok"){st.red+=e.pts||0;st.flags[e.flag]=e.t;if(e.own)st.nodes[e.node].s="owned"}
-    if(e.kind==="fail"){st.blue+=20;st.cov[e.id].fail=true}
-    if(e.kind==="detect"){st.dets++;st.blue+=5+(e.early?5:0);st.cov[e.id].det=true;st.nodes[e.node].seen=true;st.mttd.push(e.lag);st.alerts.push(e)}
-    if(e.kind==="contain"){st.blue+=10;st.cov[e.id].con=true;st.mttr.push(e.lag);if(e.node)st.nodes[e.node].s="isolated"}
+    if(e.kind==="red"){st.acts++;if(st.cov[e.id])st.cov[e.id].ex=true;if(st.nodes[e.node]&&st.nodes[e.node].s==="ok")st.nodes[e.node].s="scan"}
+    if(e.kind==="ok"){st.red+=e.pts||0;if(e.flag){st.flags[e.flag]=e.t}if(e.script)st.scripts++;if(e.own&&st.nodes[e.node])st.nodes[e.node].s="owned"}
+    if(e.kind==="fail"){st.blue+=20;if(st.cov[e.id])st.cov[e.id].fail=true}
+    if(e.kind==="detect"){st.dets++;st.blue+=5+(e.early?5:0);if(st.cov[e.id])st.cov[e.id].det=true;if(st.nodes[e.node])st.nodes[e.node].seen=true;st.mttd.push(e.lag);st.alerts.push(e)}
+    if(e.kind==="contain"){st.blue+=10;if(st.cov[e.id])st.cov[e.id].con=true;st.mttr.push(e.lag);if(e.node&&st.nodes[e.node])st.nodes[e.node].s="isolated"}
     if(e.kind==="inject"){st.red+=e.red;st.blue+=e.blue}
+    if(e.kind==="op"){
+      if(e.op==="escalate"&&e.team==="red")st.escR=true;
+      if(e.op==="escalate"&&e.team==="blue")st.escB=true;
+      if(e.op==="move_target"){st.uptime-=5;if(st.nodes[e.node]&&st.nodes[e.node].s!=="owned")st.nodes[e.node].s="moved"}
+      if(e.op==="set_mac")st.blue+=3;
+    }
     st.series.push({t:e.t,a:st.acts,d:st.dets});
   });
   return st;
 }
 
-/* ---------- الحالة والواجهة ---------- */
+/* ============ الحالة ============ */
 const $=id=>document.getElementById(id);
-const S0={level:2,skill:"mid",speed:6,clock:150,injects:[],seed:7,playing:false};
-let S=Object.assign({},S0),EV=[],timer=null;
+const DEF={role:"white",level:2,plan:"A",skill:"mid",speed:6,clock:150,injects:[],interventions:[],requests:[],seed:7,playing:false};
+let S=Object.assign({},DEF),EV=[],timer=null,reqId=1;
 const fmt=t=>{t=Math.max(0,Math.floor(t));return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
 const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
-function rebuild(){EV=build(S.level,S.skill,S.seed,S.injects)}
-function fillInjects(){$("inj").innerHTML=SCEN[S.level].injects.map((x,i)=>`<option value="${i}">${x.text.replace("المدرّب: ","")}</option>`).join("")}
-function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const role=()=>ROLES.find(r=>r.id===S.role);
+const curActor=()=>({white:"المدرّب",redm:"مهاجم",redl:"قائد الأحمر",bluem:"مدافع",bluel:"قائد الأزرق"}[S.role]);
+function rebuild(){EV=build(S.level,S.plan,S.skill,S.seed,S.injects,S.interventions)}
+function addIv(o){S.interventions.push(Object.assign({t:Math.max(S.clock,1),actor:curActor(),role:role().team},o));rebuild();render()}
+function snap(){window.claude?.hot?.snapshot&&window.claude.hot.snapshot(()=>({role:S.role,level:S.level,plan:S.plan,skill:S.skill,speed:S.speed,clock:S.clock,injects:S.injects,interventions:S.interventions,requests:S.requests,seed:S.seed}))}
 
+/* ============ لوحة الدور ============ */
+function opts(arr){return arr.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}
+function rolePanel(st){
+  const r=role(),P=plan(S.level,S.plan),mv=P.movable.map(k=>[k,P.nodes[k].n]),fw=P.fwkeys;
+  const p=$("rolepanel");p.className="rolepanel "+r.cls;
+  let body="";
+  if(S.role==="white"){
+    body=`<div class="actions">
+      <div class="grp"><strong>السيناريو والخطة</strong><div class="row">
+        <select id="selPlan">${opts(Object.keys(PLANS[S.level]).map(id=>[id,PLANS[S.level][id].name]))}</select>
+        <button class="act primary" id="btnSwap">تبديل السيناريو كاملاً</button></div>
+        <div class="row"><span class="chip">الخطة الحالية: ${esc(P.name)}</span></div></div>
+      <div class="grp"><strong>ضبط التمرين</strong><div class="row">
+        مهارة الأزرق <select id="selSkill">${opts([["low","مبتدئ"],["mid","متوسط"],["high","متمرّس"]])}</select>
+        <button class="act" id="btnNewSeed">بذرة جديدة</button></div></div>
+      <div class="grp"><strong>حقن حدث (الفريق الأبيض)</strong><div class="row">
+        <select id="selInj">${opts(INJECTS[S.level].map((x,i)=>[i,x.text.replace("المدرّب: ","")]))}</select>
+        <button class="act" id="btnInj">حقن الآن</button></div></div>
+      <div class="grp"><strong>الموافقات (${S.requests.filter(q=>q.status==="pending").length})</strong>
+        <div id="reqBox">${reqList(true)}</div></div>
+    </div>`;
+  } else if(r.team==="red"){
+    const leader=S.role==="redl";
+    body=`<div class="actions">
+      <div class="grp"><strong>سكربتات الهجوم</strong><div class="row">
+        <select id="selScript">${opts([["evasion","تفادي الكشف (evasion)"],["exploit","استغلال مخصّص (+15)"]])}</select>
+        <select id="selSNode">${opts([["",""]].concat(Object.entries(P.nodes).filter(([k,n])=>!n.hub).map(([k,n])=>[k,n.n])))}</select>
+        <button class="act red" id="btnScript">إضافة وتشغيل</button></div>
+        <div class="row"><span class="chip ${st.scripts?"on":""}">سكربتات مُنفّذة: ${st.scripts}</span></div></div>
+      <div class="grp"><strong>الهوية والتخفّي</strong>
+        <div class="row">
+          <button class="act ${leader?"":""}" id="btnSpoof" ${leader?"":"disabled"}>تزييف MAC/IP لـ kali</button>
+          ${leader?"":'<span class="chip">يحتاج قائد الأحمر</span>'}</div>
+        ${leader?`<div class="row"><button class="act" id="btnEscR">${st.escR?"الصلاحية مرفوعة ✓":"رفع الصلاحية"}</button>
+          <button class="act" id="btnRescan">إعادة مسح بعد تغيّر الهدف</button></div>`:""}</div>
+      ${leader?`<div class="grp"><strong>قيادة الفريق</strong><div class="row">
+        <select id="selTask">${opts([["ركّز على web","مهمة: ركّز على web"],["جهّز reverse shell","مهمة: جهّز reverse shell"],["وثّق كل خطوة","مهمة: وثّق كل خطوة"]])}</select>
+        <button class="act" id="btnTask">إسناد مهمة</button></div>
+        <div id="reqBoxR">${reqList(true,"red")}</div></div>`
+       :`<div class="grp"><strong>رفع طلب للقائد</strong><div class="row">
+        <select id="selReqR">${opts([["spoof","طلب تزييف الهوية"],["script_ex","طلب سكربت استغلال"]])}</select>
+        <button class="act" id="btnReqR">إرسال الطلب</button></div></div>`}
+    </div>`;
+  } else {
+    const leader=S.role==="bluel";
+    body=`<div class="actions">
+      <div class="grp"><strong>الجدار الناري</strong><div class="row">
+        <select id="selFw">${opts(fw)}</select>
+        <button class="act ${leader?"primary":""}" id="btnFw" ${leader?"":"disabled"}>حجب المسار</button>
+        ${leader?"":'<span class="chip">قدّمه كطلب ↙</span>'}</div></div>
+      <div class="grp"><strong>الدفاع المتحرّك (IP/MAC)</strong>
+        <div class="row">
+          <select id="selNode">${opts(mv)}</select>
+          <button class="act" id="btnMove" ${leader?"":"disabled"}>نقل IP</button>
+          <button class="act" id="btnMac" ${leader?"":"disabled"}>تثبيت/تغيير MAC</button></div>
+        ${leader?"":'<div class="row"><span class="chip">تنفيذ القائد فقط — ارفع طلباً</span></div>'}</div>
+      ${leader?`<div class="grp"><strong>صلاحيات القائد</strong><div class="row">
+        <button class="act" id="btnEscB">${st.escB?"الصلاحية مرفوعة ✓":"رفع الصلاحية"}</button>
+        <button class="act red" id="btnBlock" ${st.escB?"":"disabled"}>حجب مصدر المهاجم</button></div>
+        ${st.escB?"":'<div class="row"><span class="chip">رفع الصلاحية يفتح حجب المصدر</span></div>'}
+        <div id="reqBoxB">${reqList(true,"blue")}</div></div>`
+       :`<div class="grp"><strong>رفع طلب للقائد</strong><div class="row">
+        <select id="selReqB">${opts(fw.map(([k,t])=>["fw_"+k,"طلب حجب: "+t]).concat(mv.map(([k,t])=>["mv_"+k,"طلب نقل: "+t])))}</select>
+        <button class="act" id="btnReqB">إرسال الطلب</button></div></div>`}
+    </div>`;
+  }
+  p.innerHTML=`<h2>لوحة: ${r.name} <span class="chip">${r.team==="red"?"هجوم":r.team==="blue"?"دفاع":"تحكيم"}</span>
+    ${r.team==="red"&&st.escR?'<span class="chip on">صلاحية مرفوعة</span>':""}${r.team==="blue"&&st.escB?'<span class="chip on">صلاحية مرفوعة</span>':""}</h2>
+    <div class="desc">${r.desc} · الإجراءات تُسجَّل باسمك في «سجل التغييرات» وتؤثّر في النقاط.</div>${body}`;
+  wirePanel();
+}
+function reqList(forLeader,team){
+  let q=S.requests.filter(x=>x.status==="pending");
+  if(team)q=q.filter(x=>x.team===team);
+  if(!q.length)return '<span class="chip">لا طلبات معلّقة</span>';
+  return q.map(x=>`<div class="row" style="margin-top:4px"><span class="chip">${esc(x.actor)}: ${esc(x.label)}</span>
+    <button class="act ghost" data-ok="${x.id}">اعتماد</button><button class="act ghost" data-no="${x.id}">رفض</button></div>`).join("");
+}
+function wirePanel(){
+  const P=plan(S.level,S.plan);
+  const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+  // white
+  if($("selPlan"))$("selPlan").value=S.plan;
+  if($("selSkill"))$("selSkill").value=S.skill;
+  on("btnSwap",()=>{const v=$("selPlan").value;if(v!==S.plan){S.plan=v;S.clock=0;S.injects=[];S.interventions=[];S.requests=[];S.meta;rebuild();render()}});
+  on("btnNewSeed",()=>{S.seed=Math.floor(Math.random()*9999)+1;rebuild();render()});
+  on("btnInj",()=>{const i=INJECTS[S.level][+$("selInj").value];S.injects.push(Object.assign({t:Math.max(S.clock,1)},i));rebuild();render()});
+  if($("selSkill"))$("selSkill").onchange=e=>{S.skill=e.target.value;rebuild();render()};
+  // red
+  on("btnScript",()=>{const v=$("selScript").value,nd=$("selSNode").value;
+    addIv({type:"add_script",variant:v,node:nd||null,label:(v==="evasion"?"إضافة سكربت تفادي الكشف":"تشغيل سكربت استغلال مخصّص")+(nd?" على "+P.nodes[nd].n:"")})});
+  on("btnSpoof",()=>addIv({type:"spoof",node:"kali",ip:newIp(P.nodes.kali.ip,S.seed+S.clock),mac:newMac(S.seed+S.clock),label:"تزييف هوية kali (MAC/IP) للتخفّي"}));
+  on("btnEscR",()=>addIv({type:"escalate",label:"رفع صلاحيات الفريق الأحمر"}));
+  on("btnRescan",()=>addIv({type:"rescan",label:"إعادة مسح لاكتشاف الهدف بعد نقله"}));
+  on("btnTask",()=>addIv({type:"task",label:$("selTask").value}));
+  on("btnReqR",()=>{const v=$("selReqR").value;pushReq("red",v==="spoof"?"طلب تزييف الهوية":"طلب سكربت استغلال",v==="spoof"?{type:"spoof",node:"kali"}:{type:"add_script",variant:"exploit"})});
+  // blue
+  on("btnFw",()=>{const k=$("selFw").value;addIv({type:"fw_block",key:k,label:"حجب مسار بالجدار: "+label(P.fwkeys,k)})});
+  on("btnMove",()=>{const nd=$("selNode").value;addIv({type:"move_target",node:nd,ip:newIp(P.nodes[nd].ip,S.seed+S.clock),label:"نقل IP لـ "+P.nodes[nd].n+" (دفاع متحرّك)"})});
+  on("btnMac",()=>{const nd=$("selNode").value;addIv({type:"set_mac",node:nd,mac:newMac(S.seed+S.clock+nd),label:"تغيير MAC لـ "+P.nodes[nd].n+" (Port Security)"})});
+  on("btnEscB",()=>addIv({type:"escalate",label:"رفع صلاحيات الفريق الأزرق"}));
+  on("btnBlock",()=>addIv({type:"block_source",label:"حجب مصدر المهاجم (block source IP)"}));
+  on("btnReqB",()=>{const v=$("selReqB").value;const isFw=v.startsWith("fw_");const key=v.slice(3);
+    if(isFw)pushReq("blue","طلب حجب: "+label(P.fwkeys,key),{type:"fw_block",key});
+    else pushReq("blue","طلب نقل: "+P.nodes[key].n,{type:"move_target",node:key,ip:newIp(P.nodes[key].ip,S.seed+S.clock)})});
+  // approvals
+  document.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>approve(+b.dataset.ok,true));
+  document.querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>approve(+b.dataset.no,false));
+}
+function label(arr,k){const f=arr.find(x=>x[0]===k);return f?f[1]:k}
+function pushReq(team,lbl,payload){S.requests.push({id:reqId++,team,actor:curActor(),label:lbl,payload,status:"pending",t:S.clock});render()}
+function approve(id,ok){const q=S.requests.find(x=>x.id===id);if(!q)return;q.status=ok?"approved":"denied";
+  if(ok)addIv(Object.assign({},q.payload,{label:q.label+" (اعتُمد)",actor:curActor(),role:role().team}));else render()}
+
+/* ============ العرض ============ */
 function renderTiles(st){
-  const m=avg(st.mttd),r=avg(st.mttr);
-  $("tiles").innerHTML=[
-   ["red","نقاط الأحمر",st.red,`${Object.keys(st.flags).length} من ${Object.keys(SCEN[S.level].flags).length} أعلام`],
-   ["blue","نقاط الأزرق",st.blue,`${st.alerts.length} تنبيه · ${st.mttr.length} احتواء`],
-   ["amber","MTTD",m===null?"—":m+"ث","متوسط زمن الكشف"],
-   ["amber","MTTR",r===null?"—":r+"ث","متوسط زمن الاحتواء بعد الكشف"],
-   ["","إجراءات الأحمر",st.acts,`رُصد منها ${st.dets}`]
-  ].map(t=>`<div class="tile ${t[0]}"><div class="k">${t[1]}</div><div class="v">${t[2]}</div><div class="n">${t[3]}</div></div>`).join("");
+  const r=role(),m=avg(st.mttd),rr=avg(st.mttr),T=[];
+  const flagsN=Object.keys(st.flags).length,flagsT=Object.keys(plan(S.level,S.plan).flags).length;
+  if(r.team==="red"||S.role==="white")T.push(["red","نقاط الأحمر",st.red,`${flagsN} من ${flagsT} أعلام · ${st.scripts} سكربت`]);
+  if(r.team==="blue"||S.role==="white")T.push(["blue","نقاط الأزرق",st.blue,`${st.alerts.length} تنبيه · ${st.mttr.length} احتواء`]);
+  if(S.role==="white"){T.push(["amber","MTTD",m===null?"—":m+"ث","زمن الكشف"]);T.push(["amber","MTTR",rr===null?"—":rr+"ث","زمن الاحتواء"]);T.push(["violet","جاهزية الخدمة",st.uptime+"%","يقلّ مع النقل المتكرر"]);}
+  if(r.team==="red"){T.push(["amber","خطر الكشف",st.acts?Math.round(st.dets/st.acts*100)+"%":"0%","نسبة ما رُصد من إجراءاتك"]);T.push(["violet","إجراءات نُفّذت",st.acts,`رُصد منها ${st.dets}`]);}
+  if(r.team==="blue"){T.push(["amber","MTTD",m===null?"—":m+"ث","زمن الكشف"]);T.push(["amber","MTTR",rr===null?"—":rr+"ث","زمن الاحتواء"]);T.push(["violet","جاهزية الخدمة",st.uptime+"%","أثر إجراءاتك الدفاعية"]);}
+  $("tiles").innerHTML=T.map(t=>`<div class="tile ${t[0]}"><div class="k">${t[1]}</div><div class="v">${t[2]}</div><div class="n">${t[3]}</div></div>`).join("");
 }
 function renderMap(st){
-  const sc=SCEN[S.level],nd=sc.nodes;
-  let h=sc.zones.map(z=>`<rect class="zone" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10"/><text class="zlabel" x="${z.x+z.w-8}" y="${z.y+16}">${z.l}</text>`).join("");
-  h+=sc.edges.map(([a,b])=>`<line class="edge" x1="${nd[a].x}" y1="${nd[a].y}" x2="${nd[b].x}" y2="${nd[b].y}"/>`).join("");
-  const lastNode=st.last&&st.last.node;
+  const r=role(),P=plan(S.level,S.plan),nd=P.nodes,inv=inventory();
+  const showEye=r.team!=="red",showOwn=S.role==="white"||r.team==="red"||true;
+  let h=P.zones.map(z=>`<rect class="zone" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10"/><text class="zlabel" x="${z.x+8}" y="${z.y+16}">${z.l}</text>`).join("");
+  h+=P.edges.map(([a,b])=>`<line class="edge" x1="${nd[a].x}" y1="${nd[a].y}" x2="${nd[b].x}" y2="${nd[b].y}"/>`).join("");
+  const last=st.last&&st.last.node;
   h+=Object.entries(nd).map(([k,n])=>{
     const s=st.nodes[k];
     if(n.hub)return `<circle cx="${n.x}" cy="${n.y}" r="16" fill="var(--soft)" stroke="var(--muted)" stroke-width="1.5"/><text x="${n.x}" y="${n.y+30}" class="zlabel" text-anchor="middle">${n.n}</text>`;
-    const pulse=lastNode===k&&st.last.team!=="white"?`<rect class="pulse" x="${n.x-44}" y="${n.y-22}" width="88" height="44" rx="8" fill="none" stroke="${st.last.team==="red"?"var(--red)":"var(--blue)"}" stroke-width="2"/>`:"";
-    return `<g class="node ${s.s}">${pulse}<rect x="${n.x-42}" y="${n.y-20}" width="84" height="40" rx="8"/><text x="${n.x}" y="${n.y-3}">${n.n}</text><text class="ip" x="${n.x}" y="${n.y+12}">${n.ip}</text>${s.seen?`<circle class="eye" cx="${n.x+42}" cy="${n.y-20}" r="6"/>`:""}</g>`}).join("");
+    let cls=s.s;
+    if(r.team==="blue"&&cls==="owned"&&!s.seen)cls="scan"; // الأزرق لا يرى الاختراق غير المكتشف
+    const pulse=last===k&&st.last.team!=="white"?`<rect class="pulse" x="${n.x-44}" y="${n.y-22}" width="88" height="44" rx="8" fill="none" stroke="${st.last.team==="red"?"var(--red)":st.last.team==="blue"?"var(--blue)":"var(--violet)"}" stroke-width="2"/>`:"";
+    const ip=inv[k]?inv[k].ip:n.ip;
+    return `<g class="node ${cls}">${pulse}<rect x="${n.x-42}" y="${n.y-20}" width="84" height="40" rx="8"/><text x="${n.x}" y="${n.y-3}">${n.n}</text><text class="ip" x="${n.x}" y="${n.y+12}">${ip}</text>${showEye&&s.seen?`<circle class="eye" cx="${n.x+42}" cy="${n.y-20}" r="6"/>`:""}</g>`}).join("");
   $("map").innerHTML=h;
-  $("mapNote").textContent=S.level==1?"شبكة مسطّحة":"ثلاث مناطق يفصلها الجدار الناري";
+  $("mapNote").textContent=S.level==1?"شبكة مسطّحة":"ثلاث مناطق يفصلها الجدار";
+  const L=[["var(--surface);border:2px solid var(--muted)","سليم"],["var(--amber-bg);border:2px solid var(--amber)","تحت الفحص"]];
+  if(r.team!=="blue")L.push(["var(--red-bg);border:2px solid var(--red)","مخترق"]);
+  L.push(["var(--blue-bg);border:2px dashed var(--blue)","معزول"]);L.push(["var(--violet-bg);border:2px solid var(--violet)","نُقل (دفاع متحرّك)"]);
+  if(showEye)L.push(["var(--blue);border-radius:99px","رُصد"]);
+  $("mapLegend").innerHTML=L.map(x=>`<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join("");
 }
 function renderChart(st){
-  const len=SCEN[S.level].len,W=560,H=190,L=34,R=8,T=10,B=24,mx=Math.max(8,...st.series.map(p=>Math.max(p.a,p.d)),6);
+  const len=plan(S.level,S.plan).len,W=560,H=190,L=34,R=8,T=10,B=24,mx=Math.max(8,...st.series.map(p=>Math.max(p.a,p.d)),6);
   const X=t=>L+(W-L-R)*t/len,Y=v=>H-B-(H-B-T)*v/mx;
   let g="";for(let i=0;i<=4;i++){const v=Math.round(mx*i/4),y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-6}" y="${y+4}" text-anchor="end" fill="var(--muted)" font-size="10" font-family="var(--mono)">${v}</text>`}
   for(let t=0;t<=len;t+=60)g+=`<text x="${X(t)}" y="${H-6}" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--mono)">${fmt(t)}</text>`;
@@ -274,41 +480,97 @@ function renderChart(st){
   g+=`<line x1="${X(S.clock)}" x2="${X(S.clock)}" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
   $("chart").innerHTML=g;
 }
+function feedFor(role_){ // منظور الدور
+  const all=EV.filter(e=>e.t<=S.clock);
+  if(S.role==="white")return all;
+  if(role_==="red"){
+    const out=[];
+    all.forEach(e=>{
+      if(e.team==="red"||e.kind==="inject"||(e.kind==="op"&&e.team==="red"))out.push(e);
+      else if(e.kind==="detect")out.push({t:e.t,kind:"hint",team:"blue",text:"⚠ مؤشر: قد يكون نشاطك على "+nodeName(e.node)+" مكشوفاً",hint:1});
+      else if(e.kind==="contain")out.push({t:e.t,kind:"hint",team:"blue",text:"⚠ فقدتَ مساراً — تحقّق من الوصول إلى "+nodeName(e.node),hint:1});
+    });
+    return out;
+  }
+  // blue: تنبيهات + احتواء + عملياتهم + injects (لا يرى أوامر الأحمر الخام)
+  return all.filter(e=>["detect","contain","inject"].includes(e.kind)||(e.kind==="op"&&e.team==="blue")||(e.kind==="fail"));
+}
+function nodeName(k){const n=plan(S.level,S.plan).nodes[k];return n?n.n:k}
 function renderFeed(){
-  const list=EV.filter(e=>e.t<=S.clock).reverse(),lbl={red:"أحمر",blue:"أزرق",white:"أبيض"};
-  $("evCount").textContent=list.length+" حدثاً";
-  $("feed").innerHTML=list.length?list.slice(0,40).map(e=>`<div class="ev ${e.team} ${e.kind==="fail"?"fail":""}"><div class="t">${fmt(e.t)}</div><div><span class="m">${esc(e.text)}</span><div class="tag">${lbl[e.team]}${e.tech?" · "+e.tech:""}${e.kind==="detect"?" · كشف بعد "+Math.round(e.lag)+"ث":""}${e.kind==="contain"?" · احتواء بعد "+Math.round(e.lag)+"ث":""}${e.kind==="fail"?" · الأزرق +20":""}</div></div></div>`).join(""):`<div class="empty">لم يبدأ التمرين بعد. اضغط تشغيل.</div>`;
+  const r=role(),list=feedFor(r.team).slice().reverse(),lbl={red:"أحمر",blue:"أزرق",white:"أبيض"};
+  $("feedTitle").firstChild.textContent="سجل الأحداث ";
+  $("evCount").textContent=list.length+" حدثاً · منظور "+r.name;
+  $("feed").innerHTML=list.length?list.slice(0,45).map(e=>{
+    const k=e.kind==="op"?"op":e.kind==="hint"?"hint "+e.team:e.team;
+    let tag=lbl[e.team]||"";
+    if(e.tech)tag+=" · "+e.tech;
+    if(e.kind==="detect")tag+=" · كشف بعد "+Math.round(e.lag)+"ث";
+    if(e.kind==="contain")tag+=" · احتواء بعد "+Math.round(e.lag)+"ث";
+    if(e.kind==="fail")tag+=" · الأزرق +20";
+    if(e.kind==="op")tag="إجراء "+(lbl[e.team]||"");
+    return `<div class="ev ${k} ${e.kind==="fail"?"fail":""} ${e.hint?"hint":""}"><div class="t">${fmt(e.t)}</div><div><span class="m">${esc(e.text)}</span><div class="tag">${tag}</div></div></div>`}).join(""):`<div class="empty">لا أحداث في منظور هذا الدور بعد. اضغط تشغيل.</div>`;
+}
+function inventory(){
+  const P=plan(S.level,S.plan),inv={};
+  for(const [k,n] of Object.entries(P.nodes)){if(n.hub)continue;inv[k]={name:n.n,ip:n.ip,mac:macFor(k,S.seed),zone:n.z,change:null}}
+  S.interventions.filter(x=>x.t<=S.clock).forEach(x=>{const c=inv[x.node];if(!c)return;
+    if(x.type==="spoof"){c.ip=x.ip;c.mac=x.mac;c.change={t:x.t,by:x.actor,w:"تزييف هوية"}}
+    if(x.type==="move_target"){c.ip=x.ip;c.change={t:x.t,by:x.actor,w:"نقل IP"}}
+    if(x.type==="set_mac"){c.mac=x.mac;c.change={t:x.t,by:x.actor,w:"تغيير MAC"}}});
+  return inv;
+}
+function renderInv(){
+  const inv=inventory();
+  $("inv").innerHTML=`<tr><th>الجهاز</th><th>IP</th><th>MAC</th><th>المنطقة</th><th>آخر تغيير</th></tr>`+
+    Object.values(inv).map(c=>`<tr><td>${esc(c.name)}</td><td class="mono">${c.ip}</td><td class="mono">${c.mac}</td><td>${esc(c.zone)}</td><td>${c.change?`<span class="pill cont">${esc(c.change.w)} · ${esc(c.change.by)} · ${fmt(c.change.t)}</span>`:'<span class="pill todo">—</span>'}</td></tr>`).join("");
+}
+function changelog(){
+  const out=[];
+  S.injects.forEach(i=>out.push({t:i.t,team:"white",actor:"المدرّب",text:i.text.replace("المدرّب: ","حقن حدث: ")}));
+  S.interventions.forEach(x=>out.push({t:x.t,team:x.role,actor:x.actor,text:x.label}));
+  S.requests.filter(q=>q.status!=="pending").forEach(q=>out.push({t:q.t,team:q.team,actor:"قائد "+(q.team==="red"?"الأحمر":"الأزرق"),text:(q.status==="approved"?"اعتمد":"رفض")+" طلب "+q.actor+": "+q.label}));
+  return out.filter(x=>x.t<=S.clock).sort((a,b)=>b.t-a.t);
+}
+function renderChlog(){
+  const l=changelog(),lbl={red:"أحمر",blue:"أزرق",white:"أبيض"};
+  $("chlog").innerHTML=l.length?l.map(e=>`<div class="ev op"><div class="t">${fmt(e.t)}</div><div><span class="m">${esc(e.text)}</span><div class="tag">${esc(e.actor)} · ${lbl[e.team]}</div></div></div>`).join(""):'<div class="empty">لا تغييرات بعد. نفّذ إجراءً من لوحة الدور.</div>';
 }
 function renderTables(st){
-  const sc=SCEN[S.level];
-  $("cov").innerHTML=`<tr><th>التقنية</th><th>الاسم</th><th>الحالة</th></tr>`+sc.steps.map(s=>{const c=st.cov[s.id];
+  const P=plan(S.level,S.plan);
+  $("cov").innerHTML=`<tr><th>التقنية</th><th>الاسم</th><th>الحالة</th></tr>`+P.steps.map(s=>{const c=st.cov[s.id]||{};
     const p=!c.ex?["todo","لم تُنفَّذ"]:c.fail&&!c.det?["fail","حُجبت"]:c.con?["cont","رُصدت واحتُويت"]:c.det?["seen","رُصدت"]:["exec","نُفّذت ولم تُرصد"];
     return `<tr><td class="mono">${s.tech}</td><td>${s.tn}</td><td><span class="pill ${p[0]}">${p[1]}</span></td></tr>`}).join("");
-  $("flags").innerHTML=`<tr><th>العلم</th><th>النقاط</th><th>الحالة</th></tr>`+Object.entries(sc.flags).map(([k,f])=>{const t=st.flags[k];
-    return `<tr><td class="mono">${f.n}</td><td>${f.p}</td><td>${t!==undefined?`<span class="pill exec">استُولي عليه ${fmt(t)}</span>`:`<span class="pill todo">لم يُؤخذ</span>`}</td></tr>`}).join("");
-  $("alerts").innerHTML=`<tr><th>الزمن</th><th>التوقيع</th></tr>`+(st.alerts.length?st.alerts.slice(-5).reverse().map(a=>`<tr><td class="mono">${fmt(a.t)}</td><td>${esc(a.text)}</td></tr>`).join(""):`<tr><td colspan="2" class="empty">لا تنبيهات بعد</td></tr>`);
+  const hideFlags=role().team==="blue"; // الأزرق لا يرى قيم الأعلام
+  $("flags").innerHTML=`<tr><th>العلم</th><th>النقاط</th><th>الحالة</th></tr>`+Object.entries(P.flags).map(([k,f])=>{const t=st.flags[k];
+    const name=hideFlags&&S.role!=="white"?"— (مخفي عن الأزرق)":f.n;
+    return `<tr><td class="mono">${name}</td><td>${f.p}</td><td>${t!==undefined?`<span class="pill exec">أُخذ ${fmt(t)}</span>`:`<span class="pill todo">لم يُؤخذ</span>`}</td></tr>`}).join("");
+}
+function renderRoles(){
+  $("roles").innerHTML=ROLES.map(r=>`<button class="${r.cls}" data-role="${r.id}" aria-pressed="${r.id===S.role}"><b>${r.name}</b><small>${r.desc}</small></button>`).join("");
+  document.querySelectorAll("#roles button").forEach(b=>b.onclick=()=>{S.role=b.dataset.role;render()});
 }
 function render(){
-  const st=fold(EV,S.clock,S.level);
-  $("clock").textContent=fmt(S.clock)+" / "+fmt(SCEN[S.level].len);
-  $("scrub").max=SCEN[S.level].len;$("scrub").value=S.clock;
-  $("btnPlay").textContent=S.playing?"إيقاف مؤقت":(S.clock>=SCEN[S.level].len?"انتهى":"تشغيل");
-  renderTiles(st);renderMap(st);renderChart(st);renderFeed();renderTables(st);
-  window.claude?.hot?.snapshot&&window.claude.hot.snapshot(()=>({level:S.level,skill:S.skill,speed:S.speed,clock:S.clock,injects:S.injects,seed:S.seed}));
+  const st=fold(EV,S.clock,S.level,S.plan);
+  const len=plan(S.level,S.plan).len;
+  $("clock").textContent=fmt(S.clock)+" / "+fmt(len);
+  $("scrub").max=len;$("scrub").value=S.clock;
+  $("btnPlay").textContent=S.playing?"إيقاف مؤقت":(S.clock>=len?"انتهى":"تشغيل");
+  $("lvl").value=S.level;$("speed").value=S.speed;
+  renderRoles();rolePanel(st);renderTiles(st);renderMap(st);renderChart(st);renderFeed();renderInv();renderChlog();renderTables(st);
+  snap();
 }
 function stop(){S.playing=false;clearInterval(timer)}
-function tick(){S.clock=Math.min(SCEN[S.level].len,S.clock+.25*S.speed);if(S.clock>=SCEN[S.level].len)stop();render()}
+function tick(){S.clock=Math.min(plan(S.level,S.plan).len,S.clock+.25*S.speed);if(S.clock>=plan(S.level,S.plan).len)stop();render()}
 function start(d){
-  if(d&&d.level){Object.assign(S,{level:d.level,skill:d.skill,speed:d.speed,clock:d.clock,injects:d.injects||[],seed:d.seed})}
-  $("lvl").value=S.level;$("skill").value=S.skill;$("speed").value=S.speed;fillInjects();rebuild();render();
+  if(d&&d.level){Object.assign(S,d)}
+  reqId=(S.requests.reduce((m,q)=>Math.max(m,q.id),0)||0)+1;
+  rebuild();render();
 }
-$("btnPlay").onclick=()=>{if(S.playing){stop()}else{if(S.clock>=SCEN[S.level].len)return;S.playing=true;timer=setInterval(tick,250)}render()};
-$("btnReset").onclick=()=>{stop();S.clock=0;S.injects=[];S.seed=Math.floor(Math.random()*9999)+1;rebuild();render()};
-$("lvl").onchange=e=>{stop();S.level=+e.target.value;S.clock=0;S.injects=[];fillInjects();rebuild();render()};
-$("skill").onchange=e=>{S.skill=e.target.value;rebuild();render()};
+$("btnPlay").onclick=()=>{const len=plan(S.level,S.plan).len;if(S.playing)stop();else{if(S.clock>=len)return;S.playing=true;timer=setInterval(tick,250)}render()};
+$("btnReset").onclick=()=>{stop();S.clock=0;S.injects=[];S.interventions=[];S.requests=[];S.seed=Math.floor(Math.random()*9999)+1;rebuild();render()};
+$("lvl").onchange=e=>{stop();S.level=+e.target.value;S.plan="A";S.clock=0;S.injects=[];S.interventions=[];S.requests=[];rebuild();render()};
 $("speed").onchange=e=>{S.speed=+e.target.value;render()};
 $("scrub").oninput=e=>{S.clock=+e.target.value;render()};
-$("btnInj").onclick=()=>{const i=SCEN[S.level].injects[+$("inj").value];S.injects.push(Object.assign({t:Math.max(S.clock,1)},i));rebuild();render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 </script>
 </body>
