@@ -15,6 +15,7 @@ make status LEVEL=1
 make reset LEVEL=1       # تنظيف بين الجلسات
 ```
 المتطلبات: Docker + Compose. المستوى 1: 8GB RAM، المستوى 2: 16GB. الأهداف معزولة عن الإنترنت (`internal`).
+المتحكّم الحقيقي (تنفيذ تغييرات IP/MAC والجدار): [docs/controller.md](docs/controller.md) — الكونسول على `:8080`.
 تجربة اللوحة الافتراضية: افتح `dashboard/index.html` في المتصفح (بيانات محاكاة).
 قبل الجلسة الأولى: [الميثاق](docs/charter.md) · المسار الكامل: [WORKFLOW](docs/WORKFLOW.md)
 

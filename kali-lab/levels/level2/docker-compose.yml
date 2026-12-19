@@ -94,4 +94,22 @@ services:
     environment: { GW_ROUTE: "10.20.0.0/16 via 10.20.20.254" }
     networks: { int-net: { ipv4_address: 10.20.20.40 } }
 
-volumes: { kali-work: {}, blue-work: {}, fw-rules: {}, suricata-logs: {}, sensor-rules: {} }
+  controller:           # متحكّم المختبر: ينفّذ تغييرات IP/MAC والجدار عبر docker exec بصلاحيات أدوار
+    restart: unless-stopped
+    build: ../../servers/controller
+    image: kali-lab/controller:latest
+    container_name: l2-controller
+    environment:
+      LAB_LEVEL: "2"
+      LAB_EXECUTE: "${LAB_EXECUTE:-1}"    # 0 = وضع تجريبي بلا تنفيذ
+      LAB_EVE: "/var/log/suricata/eve.json"
+    ports: ["${L2_CTL:-8080}:8080"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # صلاحية قوية: احصر المتحكّم في mgmt-net فقط
+      - suricata-logs:/var/log/suricata:ro
+      - controller-data:/data
+      - ../../servers/controller/tokens.json:/data/tokens.json:ro
+    networks: { mgmt-net: {} }       # ليس على lab-net — الطلاب لا يصلونه إلا عبر منفذ الـ API المنشور
+    depends_on: [firewall]
+
+volumes: { kali-work: {}, blue-work: {}, fw-rules: {}, suricata-logs: {}, sensor-rules: {}, controller-data: {} }
