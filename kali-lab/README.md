@@ -17,6 +17,6 @@ make reset               # تنظيف بين الجلسات
 ```
 المتطلبات: Docker + Docker Compose، 8GB RAM، 20GB قرص.
 
-**المسار الكامل:** [docs/WORKFLOW.md](docs/WORKFLOW.md)
+**المسار الكامل (أحمر/أزرق، 3 مستويات):** [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
 > للاستخدام التعليمي داخل هذا المختبر فقط.
