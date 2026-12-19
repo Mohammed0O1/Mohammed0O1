@@ -1,0 +1,61 @@
+# المستوى 1 (مبتدئ): شبكة مسطحة. أحمر يهاجم، أزرق يحمي خادمه (blue-server).
+name: lab-l1
+networks:
+  lab-net: { driver: bridge, internal: true, ipam: { config: [{ subnet: 10.10.10.0/24 }] } }
+  mgmt-net: { driver: bridge }
+
+x-restart: &r { restart: unless-stopped }
+
+services:
+  kali:
+    <<: *r
+    build: ../../kali
+    image: kali-lab/kali:latest
+    container_name: l1-kali
+    hostname: kali
+    environment: { STUDENT_PASSWORD: "${STUDENT_PASSWORD:?set in .env}" }
+    cap_add: [NET_ADMIN, NET_RAW]
+    ports: ["${L1_KALI_SSH:-2222}:22"]
+    volumes:
+      - ../../labs:/home/student/labs:ro
+      - kali-work:/home/student/work
+    networks:
+      lab-net: { ipv4_address: 10.10.10.10 }
+      mgmt-net: {}
+
+  blue-server:          # خادم الفريق الأزرق: يحصّنه ويراقبه، والأحمر يهاجمه
+    <<: *r
+    build: ../../servers/blue-server
+    image: kali-lab/blue-server:latest
+    container_name: l1-blue-server
+    hostname: blue-server
+    environment: { STUDENT_PASSWORD: "${STUDENT_PASSWORD:?set in .env}" }
+    cap_add: [NET_ADMIN, NET_RAW]     # iptables / fail2ban / tcpdump
+    ports: ["${L1_BLUE_SSH:-2223}:22"]
+    volumes: ["../../labs:/home/blue/labs:ro"]
+    networks:
+      lab-net: { ipv4_address: 10.10.10.30 }
+      mgmt-net: {}
+
+  dvwa:
+    <<: *r
+    image: vulnerables/web-dvwa
+    container_name: l1-dvwa
+    networks: { lab-net: { ipv4_address: 10.10.10.21 } }
+
+  juiceshop:
+    <<: *r
+    image: bkimminich/juice-shop
+    container_name: l1-juiceshop
+    networks: { lab-net: { ipv4_address: 10.10.10.22 } }
+
+  metasploitable:
+    <<: *r
+    image: tleemcjr/metasploitable2
+    container_name: l1-metasploitable
+    tty: true
+    stdin_open: true
+    command: sh -c "/bin/services.sh && sleep infinity"
+    networks: { lab-net: { ipv4_address: 10.10.10.23 } }
+
+volumes: { kali-work: {} }

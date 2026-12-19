@@ -1,0 +1,7 @@
+#!/bin/bash
+# قواعد الكشف في مجلد قابل للتعديل من الفريق الأزرق: /etc/suricata/lab/local.rules
+mkdir -p /etc/suricata/lab /var/log/suricata
+[ -f /etc/suricata/lab/local.rules ] || cp /opt/local.rules /etc/suricata/lab/local.rules
+IFACES=$(ip -o link show | awk -F': ' '{print $2}' | cut -d@ -f1 | grep -v '^lo$')
+ARGS=""; for i in $IFACES; do ARGS="$ARGS -i $i"; done
+exec suricata -c /etc/suricata/suricata.yaml -S /etc/suricata/lab/local.rules -l /var/log/suricata -k none $ARGS

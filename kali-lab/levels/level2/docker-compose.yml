@@ -1,0 +1,97 @@
+# المستوى 2 (متقدم): شبكات مقسّمة + جدار ناري + مستشعر Suricata.
+#   attack-net 10.20.0.0/24  ──[firewall]──  dmz-net 10.20.10.0/24  ──[firewall]──  int-net 10.20.20.0/24
+name: lab-l2
+networks:
+  attack-net: { driver: bridge, internal: true, ipam: { config: [{ subnet: 10.20.0.0/24 }] } }
+  dmz-net:    { driver: bridge, internal: true, ipam: { config: [{ subnet: 10.20.10.0/24 }] } }
+  int-net:    { driver: bridge, internal: true, ipam: { config: [{ subnet: 10.20.20.0/24 }] } }
+  mgmt-net:   { driver: bridge }
+
+x-target: &target
+  restart: unless-stopped
+  cap_add: [NET_ADMIN]          # لإضافة مسار الرجوع عبر الجدار الناري عند الإقلاع فقط
+
+services:
+  kali:
+    restart: unless-stopped
+    build: ../../kali
+    image: kali-lab/kali:latest
+    container_name: l2-kali
+    hostname: kali
+    environment:
+      STUDENT_PASSWORD: "${STUDENT_PASSWORD:?set in .env}"
+      LAB_ROUTE: "10.20.0.0/16 via 10.20.0.254"
+    cap_add: [NET_ADMIN, NET_RAW]
+    ports: ["${L2_KALI_SSH:-2232}:22"]
+    volumes: ["../../labs:/home/student/labs:ro", "kali-work:/home/student/work"]
+    networks:
+      attack-net: { ipv4_address: 10.20.0.10 }
+      mgmt-net: {}
+
+  firewall:
+    restart: unless-stopped
+    build: ../../servers/firewall
+    image: kali-lab/firewall:latest
+    container_name: l2-firewall
+    cap_add: [NET_ADMIN]
+    sysctls: { net.ipv4.ip_forward: "1" }
+    volumes: ["fw-rules:/fw"]
+    networks:
+      attack-net: { ipv4_address: 10.20.0.254 }
+      dmz-net:    { ipv4_address: 10.20.10.254 }
+      int-net:    { ipv4_address: 10.20.20.254 }
+
+  sensor:               # Suricata يشارك شبكة الجدار الناري فيرى كل المرور
+    restart: unless-stopped
+    build: ../../servers/sensor
+    image: kali-lab/sensor:latest
+    container_name: l2-sensor
+    network_mode: "service:firewall"
+    cap_add: [NET_ADMIN, NET_RAW, SYS_NICE]
+    volumes: ["suricata-logs:/var/log/suricata", "sensor-rules:/etc/suricata/lab"]
+    depends_on: [firewall]
+
+  blue-console:         # محطة الفريق الأزرق
+    restart: unless-stopped
+    build: ../../servers/blue-console
+    image: kali-lab/blue-console:latest
+    container_name: l2-blue-console
+    hostname: blue-console
+    environment: { STUDENT_PASSWORD: "${STUDENT_PASSWORD:?set in .env}" }
+    ports: ["${L2_BLUE_SSH:-2233}:22"]
+    volumes:
+      - suricata-logs:/var/log/suricata:ro
+      - sensor-rules:/etc/suricata/lab
+      - fw-rules:/fw
+      - ../../labs:/home/blue/labs:ro
+      - blue-work:/home/blue/work
+    networks: { mgmt-net: {} }
+
+  web:
+    <<: *target
+    build: ../../servers/l2-web
+    image: kali-lab/l2-web:latest
+    container_name: l2-web
+    hostname: web
+    environment: { GW_ROUTE: "10.20.0.0/16 via 10.20.10.254" }
+    networks: { dmz-net: { ipv4_address: 10.20.10.20 } }
+
+  db:
+    <<: *target
+    build: ../../servers/l2-db
+    image: kali-lab/l2-db:latest
+    container_name: l2-db
+    hostname: db
+    environment: { GW_ROUTE: "10.20.0.0/16 via 10.20.20.254" }
+    networks: { int-net: { ipv4_address: 10.20.20.30 } }
+
+  files:
+    <<: *target
+    build: ../../servers/l2-files
+    image: kali-lab/l2-files:latest
+    container_name: l2-files
+    hostname: files
+    environment: { GW_ROUTE: "10.20.0.0/16 via 10.20.20.254" }
+    networks: { int-net: { ipv4_address: 10.20.20.40 } }
+
+volumes: { kali-work: {}, blue-work: {}, fw-rules: {}, suricata-logs: {}, sensor-rules: {} }

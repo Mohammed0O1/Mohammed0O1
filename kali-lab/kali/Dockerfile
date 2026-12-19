@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       tcpdump tshark ettercap-text-only netcat-traditional socat \
       metasploit-framework exploitdb \
       enum4linux smbclient smbmap \
-      python3 python3-pip python3-scapy \
+      python3 python3-pip python3-scapy python3-sklearn python3-pandas \
       openssh-server sudo iproute2 iputils-ping curl vim nano tmux \
     && gunzip -k /usr/share/wordlists/rockyou.txt.gz || true \
     && mkdir -p /run/sshd \

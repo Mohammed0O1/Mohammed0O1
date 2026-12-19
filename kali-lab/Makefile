@@ -1,6 +1,9 @@
-.PHONY: up down reset shell status
-up:      ; @test -f .env || cp .env.example .env; docker compose up -d --build
-down:    ; docker compose down
-reset:   ; docker compose down -v && docker compose up -d --build   # يعيد المختبر لحالته الأولى
-shell:   ; docker exec -it -u student -w /home/student kali bash
-status:  ; ./scripts/check-lab.sh
+LEVEL ?= 1
+DC = docker compose -f levels/level$(LEVEL)/docker-compose.yml --env-file .env
+.PHONY: up down reset logs status shell
+up:     ; @test -f .env || cp .env.example .env; $(DC) up -d --build
+down:   ; $(DC) down
+reset:  ; $(DC) down -v && $(DC) up -d --build      # يعيد المستوى لحالته الأولى
+logs:   ; $(DC) logs -f --tail=50
+status: ; LEVEL=$(LEVEL) ./scripts/check-lab.sh
+shell:  ; docker exec -it -u student -w /home/student l$(LEVEL)-kali bash

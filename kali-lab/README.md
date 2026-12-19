@@ -1,22 +1,18 @@
-# مختبر Kali Linux التعليمي
+# مختبر Kali: محاكاة الفريق الأحمر والأزرق
 
-مختبر معزول للتدرّب على أدوات Kali داخل أهداف ضعيفة مقصودة.
+| المستوى | الوصف | التشغيل | الدليل |
+|---|---|---|---|
+| 1 مبتدئ | شبكة مسطحة، الأزرق يحمي خادماً | `make up LEVEL=1` | [level1](docs/level1.md) |
+| 2 متقدم | DMZ + شبكة داخلية + جدار ناري + Suricata | `make up LEVEL=2` | [level2](docs/level2.md) |
+| 3 محترف | خادم منفصل (قيد التخطيط) | — | [workflow](docs/WORKFLOW.md) |
 
-```
-الطالب ──SSH:2222──► kali (10.10.10.10) ──► dvwa .21 | juiceshop .22 | metasploitable .23
-                         lab-net: معزولة عن الإنترنت
-```
-
-## تشغيل سريع
 ```bash
-cp .env.example .env     # غيّر كلمة المرور
-make up                  # بناء وتشغيل
-make status              # تحقق
-make shell               # دخول Kali (للمدرّب)
-make reset               # تنظيف بين الجلسات
+cp .env.example .env     # غيّر كلمة المرور أولاً
+make up LEVEL=1          # أو 2
+make status LEVEL=1
+make reset LEVEL=1       # تنظيف بين الجلسات
 ```
-المتطلبات: Docker + Docker Compose، 8GB RAM، 20GB قرص.
-
-**المسار الكامل (أحمر/أزرق، 3 مستويات):** [docs/WORKFLOW.md](docs/WORKFLOW.md)
+المتطلبات: Docker + Compose. المستوى 1: 8GB RAM، المستوى 2: 16GB. الأهداف معزولة عن الإنترنت (`internal`).
+قبل الجلسة الأولى: [الميثاق](docs/charter.md) · المسار الكامل: [WORKFLOW](docs/WORKFLOW.md)
 
 > للاستخدام التعليمي داخل هذا المختبر فقط.
