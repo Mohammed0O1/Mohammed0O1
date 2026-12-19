@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متحكّم المختبر — الكونسول الحيّ</title>
+<style>
+:root{--bg:#0b0f15;--surface:#131923;--ink:#e7ebf1;--muted:#98a3b3;--line:#243042;--soft:#1a2230;
+--red:#ff6b5e;--red-bg:#2c1717;--blue:#6aa3ff;--blue-bg:#14233d;--amber:#f0b44c;--ok:#4cc38a;--ok-bg:#102a1e;--violet:#c6a0ec;
+--mono:ui-monospace,"Cascadia Code",monospace;--font:system-ui,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+h1{font-size:19px;margin:0}
+.badge{font:600 12px var(--mono);padding:2px 8px;border-radius:99px}
+.badge.exec{background:var(--red-bg);color:var(--red)} .badge.dry{background:var(--ok-bg);color:var(--ok)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.card h2{font-size:14px;margin:0 0 8px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.card h2 small{color:var(--muted);font-weight:400}
+input,select,button{font:inherit}
+input,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+button{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer;font-weight:500}
+button:hover{border-color:var(--blue)} button.primary{background:var(--blue);border-color:var(--blue);color:#061222}
+button.red{background:var(--red);border-color:var(--red);color:#2a0d0a} button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:start;padding:5px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px}
+.mono{font-family:var(--mono);font-size:12px;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.pend{background:#2b2210;color:var(--amber)}
+.feed{max-height:280px;overflow:auto;font-size:13px}
+.ev{padding:5px 7px;border-inline-start:3px solid var(--line);border-radius:6px;background:var(--bg);margin-bottom:5px}
+.ev.red{border-color:var(--red)} .ev.blue{border-color:var(--blue)} .ev.white{border-color:var(--amber)}
+.ev .t{font:600 11px var(--mono);color:var(--muted);direction:ltr;unicode-bidi:isolate}
+.msg{font-size:13px;padding:6px 9px;border-radius:8px;margin-top:8px}
+.msg.err{background:var(--red-bg);color:var(--red)} .msg.ok{background:var(--ok-bg);color:var(--ok)}
+.muted{color:var(--muted);font-size:13px}
+.hide{display:none}
+label.f{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>متحكّم المختبر — الكونسول الحيّ</h1>
+  <div class="row"><span id="mode" class="badge dry">—</span><span id="who" class="muted"></span>
+    <button id="logout" class="hide">تبديل الرمز</button></div>
+</header>
+
+<section id="login" class="card">
+  <h2>الدخول <small>أدخل رمز دورك (يوزّعه المدرّب)</small></h2>
+  <div class="row"><input id="tok" type="password" placeholder="X-Lab-Token" style="min-width:260px">
+    <button class="primary" id="btnLogin">دخول</button></div>
+  <div id="loginMsg"></div>
+</section>
+
+<div id="app" class="hide">
+  <section class="card">
+    <h2>إجراءات دورك <small id="escNote"></small></h2>
+    <div id="actionArea" class="row"></div>
+    <div id="actMsg"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card"><h2>جرد الأجهزة <small>IP / MAC حيّ</small></h2>
+      <div style="overflow:auto"><table id="inv"></table></div></section>
+    <section class="card"><h2>الجدار الناري <small>FORWARD</small></h2>
+      <div class="feed mono" id="fw"></div></section>
+  </div>
+  <div class="grid">
+    <section class="card"><h2>تنبيهات Suricata <small>eve.json</small></h2>
+      <div style="overflow:auto"><table id="alerts"></table></div></section>
+    <section class="card"><h2>الطلبات المعلّقة <small id="reqN"></small></h2>
+      <div id="requests"></div></section>
+  </div>
+  <section class="card"><h2>سجل التغييرات <small>من غيّر ماذا ومتى</small></h2>
+    <div class="feed" id="chlog"></div></section>
+</div>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+let TOK=localStorage.getItem("labtok")||"",ME=null,META=null,POLL=null;
+const esc=s=>String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const AR={fw_block:"حجب مسار",block_source:"حجب مصدر المهاجم",move_target:"نقل IP",set_mac:"تغيير MAC",spoof:"تزييف هوية kali",run_script:"تشغيل سكربت"};
+async function api(method,path,body){
+  const h={"Content-Type":"application/json"};if(TOK)h["X-Lab-Token"]=TOK;
+  const r=await fetch(path,{method,headers:h,body:body?JSON.stringify(body):undefined});
+  let d={};try{d=await r.json()}catch(e){}
+  return {ok:r.ok,status:r.status,data:d};
+}
+function rnd(n){return Math.floor(Math.random()*n)}
+function newMac(){return "02:"+Array.from({length:5},()=>rnd(256).toString(16).padStart(2,"0")).join(":")}
+function newIp(net){const b=net.split("/")[0].split(".");b[3]=String(50+rnd(180));return b.join(".")}
+function msg(el,ok,t){el.innerHTML=`<div class="msg ${ok?"ok":"err"}">${esc(t)}</div>`;setTimeout(()=>{el.innerHTML=""},5000)}
+
+async function login(){
+  TOK=$("#tok").value.trim();if(!TOK)return;
+  const w=await api("GET","/api/whoami");
+  if(!w.ok){msg($("#loginMsg"),false,w.data.error||"فشل الدخول");return}
+  localStorage.setItem("labtok",TOK);ME=w.data;
+  $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#logout").classList.remove("hide");
+  $("#who").textContent=ME.name+" · "+ME.role;
+  await loadMeta();refresh();clearInterval(POLL);POLL=setInterval(refresh,4000);
+}
+function logout(){clearInterval(POLL);localStorage.removeItem("labtok");location.reload()}
+async function loadMeta(){const r=await api("GET","/api/actions");if(r.ok)META=r.data;renderActions()}
+
+function renderActions(){
+  const area=$("#actionArea");area.innerHTML="";
+  if(!META){return}
+  $("#escNote").textContent=META.escalated?"الصلاحية مرفوعة ✓":"";
+  const mk=(html)=>{const d=document.createElement("div");d.className="row";d.style.cssText="background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px";d.innerHTML=html;return d};
+  const isLeader=/leader|instructor/.test(ME.role),isMember=/member/.test(ME.role);
+  // رفع الصلاحية
+  if(isLeader&&ME.team!=="white"&&!META.escalated)area.appendChild(mk(`<button data-a="escalate">رفع الصلاحية</button>`));
+  const acts=META.actions||[];
+  if(acts.includes("fw_block")){
+    const opts=Object.entries(META.fw_keys).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join("")||'<option disabled>لا مفاتيح (المستوى 1)</option>';
+    area.appendChild(mk(`<label class="f">الجدار الناري<select id="a_fw">${opts}</select></label><button class="primary" data-a="fw_block">حجب المسار</button>`));
+  }
+  if(acts.includes("block_source"))area.appendChild(mk(`<button class="red" data-a="block_source">حجب مصدر المهاجم</button>`));
+  if(acts.includes("move_target")||acts.includes("set_mac")){
+    const opts=(META.movable||[]).map(n=>`<option>${n}</option>`).join("");
+    let h=`<label class="f">العقدة<select id="a_node">${opts}</select></label>`;
+    if(acts.includes("move_target"))h+=`<button data-a="move_target">نقل IP</button>`;
+    if(acts.includes("set_mac"))h+=`<button data-a="set_mac">تغيير MAC</button>`;
+    area.appendChild(mk(h));
+  }
+  if(acts.includes("spoof"))area.appendChild(mk(`<button class="red" data-a="spoof">تزييف هوية kali (IP/MAC)</button>`));
+  if(acts.includes("run_script"))area.appendChild(mk(`<label class="f">اسم السكربت<input id="a_script" placeholder="arp_spoof.py" style="width:150px"></label><button data-a="run_script">تشغيل</button>`));
+  // الأعضاء: رفع طلب
+  if(isMember){
+    if(ME.team==="blue"){
+      const opts=Object.entries(META.fw_keys||{}).map(([k,v])=>`<option value="fw:${k}">طلب حجب: ${esc(v.label)}</option>`).join("")
+        +(META.movable||[]).map(n=>`<option value="mv:${n}">طلب نقل: ${n}</option>`).join("");
+      area.appendChild(mk(`<label class="f">طلب للقائد<select id="a_req">${opts}</select></label><button data-a="request">إرسال الطلب</button>`));
+    } else {
+      area.appendChild(mk(`<label class="f">طلب للقائد<select id="a_req"><option value="spoof">طلب تزييف الهوية</option></select></label><button data-a="request">إرسال الطلب</button><label class="f">سكربت<input id="a_script2" placeholder="scan.py" style="width:130px"></label><button data-a="run_script2">تشغيل سكربت</button>`));
+    }
+  }
+  area.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>doAction(b.dataset.a));
+}
+
+async function doAction(a){
+  let r;
+  if(a==="escalate")r=await api("POST","/api/escalate");
+  else if(a==="fw_block")r=await api("POST","/api/action",{type:"fw_block",args:{key:$("#a_fw").value}});
+  else if(a==="block_source")r=await api("POST","/api/action",{type:"block_source"});
+  else if(a==="move_target"){const n=$("#a_node").value;r=await api("POST","/api/action",{type:"move_target",args:{node:n,ip:ipFor(n)}})}
+  else if(a==="set_mac")r=await api("POST","/api/action",{type:"set_mac",args:{node:$("#a_node").value,mac:newMac()}});
+  else if(a==="spoof")r=await api("POST","/api/action",{type:"spoof",args:{ip:ipFor("kali"),mac:newMac()}});
+  else if(a==="run_script")r=await api("POST","/api/action",{type:"run_script",args:{name:$("#a_script").value||"scan.py"}});
+  else if(a==="run_script2")r=await api("POST","/api/action",{type:"run_script",args:{name:$("#a_script2").value||"scan.py"}});
+  else if(a==="request"){const v=$("#a_req").value;r=await sendReq(v)}
+  if(r){msg($("#actMsg"),r.ok,r.ok?(r.data.label||r.data.result?.label||"تم"):(r.data.error||"فشل"));if(r.ok){await loadMeta();refresh()}}
+}
+function ipFor(node){const c=(window._inv||{})[node];return newIp(c?c.net:(node==="kali"?"10.20.0.0/24":"10.20.10.0/24"))}
+async function sendReq(v){
+  if(v==="spoof")return api("POST","/api/request",{type:"spoof",args:{ip:ipFor("kali"),mac:newMac()},label:"طلب تزييف الهوية"});
+  if(v.startsWith("fw:"))return api("POST","/api/request",{type:"fw_block",args:{key:v.slice(3)},label:"طلب حجب مسار"});
+  if(v.startsWith("mv:")){const n=v.slice(3);return api("POST","/api/request",{type:"move_target",args:{node:n,ip:ipFor(n)},label:"طلب نقل IP لـ "+n})}
+}
+
+async function refresh(){
+  const r=await api("GET","/api/state");if(!r.ok){return}
+  const st=r.data;window._inv=st.inventory;
+  $("#mode").className="badge "+(st.execute?"exec":"dry");$("#mode").textContent=st.execute?"تنفيذ فعلي":"تجريبي (dry-run)";
+  // inventory
+  $("#inv").innerHTML="<tr><th>الجهاز</th><th>IP</th><th>MAC</th><th>الشبكة</th></tr>"+
+    Object.values(st.inventory).map(c=>`<tr><td>${esc(c.name)}</td><td class="mono">${esc(c.ip)}</td><td class="mono">${esc(c.mac)}</td><td class="mono">${esc(c.net)}</td></tr>`).join("");
+  // firewall
+  $("#fw").innerHTML=st.firewall.length?st.firewall.map(l=>`<div>${esc(l)}</div>`).join(""):'<div class="muted">لا لقطة (المستوى 1 أو وضع تجريبي)</div>';
+  // alerts
+  $("#alerts").innerHTML="<tr><th>الوقت</th><th>المصدر</th><th>التوقيع</th></tr>"+
+    (st.alerts.length?st.alerts.map(a=>`<tr><td class="mono">${esc((a.t||"").slice(11,19))}</td><td class="mono">${esc(a.src)}</td><td>${esc(a.sig)}</td></tr>`).join(""):'<tr><td colspan="3" class="muted">لا تنبيهات</td></tr>');
+  // requests
+  const pend=st.requests.filter(q=>q.status==="pending");
+  $("#reqN").textContent=pend.length+" معلّق";
+  const canApprove=/leader|instructor/.test(ME.role);
+  $("#requests").innerHTML=pend.length?pend.map(q=>`<div class="row" style="margin-bottom:6px"><span class="pill pend">${esc(q.actor)}: ${esc(q.label)} (${AR[q.type]||q.type})</span>${canApprove?`<button data-ok="${q.id}">اعتماد</button><button data-no="${q.id}">رفض</button>`:'<span class="muted">بانتظار القائد</span>'}</div>`).join(""):'<div class="muted">لا طلبات معلّقة</div>';
+  $("#requests").querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const r=await api("POST",`/api/request/${b.dataset.ok}/approve`);msg($("#actMsg"),r.ok,r.ok?"اعتُمد ونُفّذ":r.data.error);refresh()});
+  $("#requests").querySelectorAll("[data-no]").forEach(b=>b.onclick=async()=>{await api("POST",`/api/request/${b.dataset.no}/deny`);refresh()});
+  // changelog
+  $("#chlog").innerHTML=st.changelog.length?st.changelog.slice(0,40).map(e=>`<div class="ev ${e.team}"><span class="t">${new Date(e.t*1000).toLocaleTimeString("ar")}</span> — ${esc(e.label)} <span class="muted">(${esc(e.actor)})</span>${e.ok===false?' <span class="pill" style="background:var(--red-bg);color:var(--red)">فشل</span>':""}</div>`).join(""):'<div class="muted">لا تغييرات بعد</div>';
+}
+
+$("#btnLogin").onclick=login;$("#tok").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+$("#logout").onclick=logout;
+api("GET","/api/health").then(r=>{if(r.ok){$("#mode").className="badge "+(r.data.execute?"exec":"dry");$("#mode").textContent=r.data.execute?"تنفيذ فعلي":"تجريبي (dry-run)"}});
+if(TOK){$("#tok").value=TOK;login()}
+</script>
+</body>
+</html>
