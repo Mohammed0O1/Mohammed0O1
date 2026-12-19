@@ -14,6 +14,8 @@ make up LEVEL=1          # أو 2
 make status LEVEL=1
 make reset LEVEL=1       # تنظيف بين الجلسات
 ```
+**دليل التنصيب والتشغيل الكامل للجهاز الأول (خطوة بخطوة):** [docs/INSTALL.md](docs/INSTALL.md)
+
 المتطلبات: Docker + Compose. المستوى 1: 8GB RAM، المستوى 2: 16GB. الأهداف معزولة عن الإنترنت (`internal`).
 المتحكّم الحقيقي: [docs/controller.md](docs/controller.md) — الكونسول على `:8080/` واللوحة الحيّة على `:8080/live`.
 تجربة اللوحة الافتراضية: افتح `dashboard/index.html` في المتصفح (بيانات محاكاة).
