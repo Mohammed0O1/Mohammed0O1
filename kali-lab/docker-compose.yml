@@ -1,0 +1,59 @@
+# مختبر Kali Linux التعليمي — شبكة معزولة بالكامل عن الإنترنت للأهداف
+name: kali-lab
+
+networks:
+  lab-net:            # شبكة المختبر: internal = لا خروج للإنترنت ولا وصول من خارج الحاويات
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
+  mgmt-net:           # شبكة إدارة لـ Kali فقط (تحديث الأدوات + SSH للطلاب)
+    driver: bridge
+
+services:
+  kali:
+    build: ./kali
+    image: kali-lab/kali:latest
+    container_name: kali
+    hostname: kali
+    environment:
+      STUDENT_PASSWORD: ${STUDENT_PASSWORD:-ChangeMe!2026}
+    cap_add: [NET_ADMIN, NET_RAW]   # مطلوبة لـ nmap/tcpdump/arp-scan
+    ports:
+      - "${SSH_PORT:-2222}:22"
+    volumes:
+      - ./labs:/home/student/labs:ro
+      - student-data:/home/student/work
+    networks:
+      lab-net:  { ipv4_address: 10.10.10.10 }
+      mgmt-net: {}
+    restart: unless-stopped
+
+  dvwa:                 # تطبيق ويب ضعيف: SQLi / XSS / Command Injection / Brute-force
+    image: vulnerables/web-dvwa
+    container_name: dvwa
+    networks:
+      lab-net: { ipv4_address: 10.10.10.21 }
+    restart: unless-stopped
+
+  juiceshop:            # OWASP Juice Shop: تحديات ويب حديثة
+    image: bkimminich/juice-shop
+    container_name: juiceshop
+    networks:
+      lab-net: { ipv4_address: 10.10.10.22 }
+    restart: unless-stopped
+
+  metasploitable:       # خادم Linux ضعيف: FTP/SSH/Telnet/SMB/MySQL ... لتمارين nmap و metasploit و hydra
+    image: tleemcjr/metasploitable2
+    container_name: metasploitable
+    hostname: metasploitable
+    tty: true
+    stdin_open: true
+    command: sh -c "/bin/services.sh && sleep infinity"
+    networks:
+      lab-net: { ipv4_address: 10.10.10.23 }
+    restart: unless-stopped
+
+volumes:
+  student-data:
