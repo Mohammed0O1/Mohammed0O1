@@ -104,18 +104,29 @@ def inventory():
         _apply_sim_changes(inv)
         return inv
     for k, n in nodes.items():
-        rc, out, _ = docker(["inspect", "-f", "{{json .NetworkSettings.Networks}}", n["ctr"]])
-        ip, mac = n["ip"], "?"
+        ip, mac = None, None
+        # الحالة الحيّة الحقيقية داخل الحاوية (تعكس نقل IP / تزييف MAC)
+        rc, out, _ = docker(["exec", n["ctr"], "ip", "-o", "addr", "show", n["iface"]], timeout=6)
         if rc == 0:
-            try:
-                nets = json.loads(out)
-                for net in nets.values():
-                    if A.in_scope(net.get("IPAddress", "")):
-                        ip, mac = net["IPAddress"], net.get("MacAddress", "?")
-                        break
-            except (json.JSONDecodeError, AttributeError):
-                pass
-        inv[k] = {"name": k, "ip": ip, "mac": mac, "net": n["net"]}
+            for part in out.split():
+                if part.count(".") == 3 and A.in_scope(part.split("/")[0]):
+                    ip = part.split("/")[0]
+                    break
+        rc2, out2, _ = docker(["exec", n["ctr"], "cat", f"/sys/class/net/{n['iface']}/address"], timeout=6)
+        if rc2 == 0 and out2.strip():
+            mac = out2.strip()
+        if not ip or not mac:  # تعذّر exec: ارجع إلى بيانات docker inspect
+            rc3, out3, _ = docker(["inspect", "-f", "{{json .NetworkSettings.Networks}}", n["ctr"]])
+            if rc3 == 0:
+                try:
+                    for net in json.loads(out3).values():
+                        if A.in_scope(net.get("IPAddress", "")):
+                            ip = ip or net["IPAddress"]
+                            mac = mac or net.get("MacAddress", "?")
+                            break
+                except (json.JSONDecodeError, AttributeError):
+                    pass
+        inv[k] = {"name": k, "ip": ip or n["ip"], "mac": mac or "?", "net": n["net"]}
     return inv
 
 

@@ -137,11 +137,11 @@ def build_commands(level, atype, args, inv):
         n = v_node(level, args.get("node"), movable=True)
         new = v_ip(args.get("ip"), net=n["net"])
         old = (inv.get(args["node"]) or {}).get("ip") or n["ip"]
-        v_ip(old, net=n["net"])
         pfx = n["net"].split("/")[1]
+        # flush ثم add: يتجنّب حذف العنوان الجديد بالتتالي عند إزالة العنوان الأساسي
         return {"ctr": n["ctr"], "cmds": [
-            ["ip", "addr", "add", f"{new}/{pfx}", "dev", n["iface"]],
-            ["ip", "addr", "del", f"{old}/{pfx}", "dev", n["iface"]],
+            ["ip", "-4", "addr", "flush", "dev", n["iface"]],
+            ["ip", "addr", "add", f"{new}/{pfx}", "brd", "+", "dev", n["iface"]],
         ], "label": f"نقل IP لـ {args['node']}: {old} ← {new} (دفاع متحرّك)"}
 
     if atype == "set_mac":
@@ -158,15 +158,14 @@ def build_commands(level, atype, args, inv):
         new = v_ip(args.get("ip"), net=n["net"])
         mac = v_mac(args.get("mac"))
         old = (inv.get("kali") or {}).get("ip") or n["ip"]
-        v_ip(old, net=n["net"])
         pfx = n["net"].split("/")[1]
         return {"ctr": n["ctr"], "cmds": [
             ["ip", "link", "set", "dev", n["iface"], "down"],
             ["ip", "link", "set", "dev", n["iface"], "address", mac],
             ["ip", "link", "set", "dev", n["iface"], "up"],
-            ["ip", "addr", "add", f"{new}/{pfx}", "dev", n["iface"]],
-            ["ip", "addr", "del", f"{old}/{pfx}", "dev", n["iface"]],
-        ], "label": f"تزييف هوية kali: IP {new} / MAC {mac}"}
+            ["ip", "-4", "addr", "flush", "dev", n["iface"]],
+            ["ip", "addr", "add", f"{new}/{pfx}", "brd", "+", "dev", n["iface"]],
+        ], "label": f"تزييف هوية kali: IP {new} / MAC {mac} (قديم {old})"}
 
     if atype == "run_script":
         name = v_name(args.get("name"))

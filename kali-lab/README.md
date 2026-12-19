@@ -19,4 +19,6 @@ make reset LEVEL=1       # تنظيف بين الجلسات
 تجربة اللوحة الافتراضية: افتح `dashboard/index.html` في المتصفح (بيانات محاكاة).
 قبل الجلسة الأولى: [الميثاق](docs/charter.md) · المسار الكامل: [WORKFLOW](docs/WORKFLOW.md)
 
+تقرير التحقق الافتراضي: [docs/VERIFY.md](docs/VERIFY.md)
+
 > للاستخدام التعليمي داخل هذا المختبر فقط.

@@ -34,7 +34,7 @@
 |---|---|---|
 | `fw_block` | l2-firewall | `iptables -I FORWARD 1 ... -j DROP` |
 | `block_source` | l2-firewall | `iptables -I FORWARD 1 -s <kali> -j DROP` |
-| `move_target` | العقدة | `ip addr add/del <ip>/24 dev eth0` |
+| `move_target` | العقدة | `ip -4 addr flush` ثم `ip addr add <ip>/24 brd + dev eth0` |
 | `set_mac` | العقدة | `ip link set dev eth0 address <mac>` |
 | `spoof` | l2-kali | تغيير MAC ثم IP لواجهة الهجوم |
 | `run_script` | l2-kali | `bash /home/student/labs/redscripts/<name>` |
