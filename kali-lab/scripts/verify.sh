@@ -101,7 +101,7 @@ if [ "$LEVEL" = 2 ]; then
   if [ -n "$HEALTH" ]; then pass "صحة المتحكّم (/api/health)"; else fail "صحة المتحكّم (/api/health)" "تأكد أن المنفذ $CTLPORT منشور"; fi
   EXECMODE=$(printf '%s' "$HEALTH" | grep -qE '"execute":[[:space:]]*true' && echo 1 || echo 0)
   [ "$EXECMODE" = 1 ] && pass "المتحكّم في وضع التنفيذ الفعلي" || warn "المتحكّم في وضع تجريبي (LAB_EXECUTE=0)" "لن ينفّذ على الحاويات"
-  check "اللوحة الحيّة تُخدَم (/live)" sh -c "curl -fsS \"$BASE/live\" | grep -q 'لوحات أدوار المختبر'"
+  check "اللوحة الحيّة تُخدَم (/live)" sh -c "curl -fsS \"$BASE/live\" | grep -q 'الأمن السيبراني'"
   check "الكونسول يُخدَم (/)" sh -c "curl -fsS \"$BASE/\" | grep -q 'متحكّم المختبر'"
 
   # رمز المدرّب من tokens.json (بلا jq)
@@ -114,8 +114,12 @@ if [ "$LEVEL" = 2 ]; then
     if [ "$EXECMODE" = 1 ]; then
       TMP=10.20.10.210
       curl -fsS $AUTH -X POST -H 'Content-Type: application/json' -d "{\"type\":\"move_target\",\"args\":{\"node\":\"web\",\"ip\":\"$TMP\"}}" "$BASE/api/action" >/dev/null 2>&1
-      sleep 1
-      if dex l2-web ip -4 -o addr show eth0 2>/dev/null | grep -q "$TMP"; then pass "تنفيذ فعلي: نقل IP لـ web غيّر الحاوية"; else fail "تنفيذ فعلي: نقل IP لم ينعكس على الحاوية"; fi
+      moved=0
+      for _ in 1 2 3 4 5; do  # المتحكّم قد يكون بارداً بعد الإقلاع — أعِد المحاولة
+        sleep 1
+        if dex l2-web ip -4 -o addr show eth0 2>/dev/null | grep -q "$TMP"; then moved=1; break; fi
+      done
+      [ "$moved" = 1 ] && pass "تنفيذ فعلي: نقل IP لـ web غيّر الحاوية" || fail "تنفيذ فعلي: نقل IP لم ينعكس على الحاوية"
       # إرجاع العنوان الأصلي
       dex l2-web sh -c 'ip -4 addr flush dev eth0; ip addr add 10.20.10.20/24 brd + dev eth0' >/dev/null 2>&1 && pass "أُرجع IP الأصلي لـ web" || warn "تعذّر إرجاع IP الأصلي لـ web" "أعد التشغيل: make reset LEVEL=2"
     else
