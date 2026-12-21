@@ -20,6 +20,7 @@ make reset LEVEL=1       # تنظيف بين الجلسات
 المتطلبات: Docker + Compose. المستوى 1: 8GB RAM، المستوى 2: 16GB. الأهداف معزولة عن الإنترنت (`internal`).
 المتحكّم الحقيقي: [docs/controller.md](docs/controller.md) — الكونسول على `:8080/` واللوحة الحيّة على `:8080/live`.
 تجربة اللوحة الافتراضية: افتح `dashboard/index.html` في المتصفح (بيانات محاكاة).
+**سيناريو هجوم/دفاع كامل (أدوار + مراحل + توقيت ٤٥د→٦س):** [docs/scenario-l2.md](docs/scenario-l2.md)
 قبل الجلسة الأولى: [الميثاق](docs/charter.md) · المسار الكامل: [WORKFLOW](docs/WORKFLOW.md)
 
 تقرير التحقق الافتراضي: [docs/VERIFY.md](docs/VERIFY.md)
