@@ -91,12 +91,14 @@ if [ "$LEVEL" = 2 ]; then
   else pass "الجدار يحجب attack→internal (DB:3306)"; fi
 
   head "المستشعر (Suricata)"
-  check "Suricata يعمل في l2-sensor" docker exec l2-sensor pgrep -x suricata
+  check "Suricata يعمل في l2-sensor" docker exec l2-sensor pgrep -f suricata   # العملية تُسمّى Suricata-Main
 
   # 6) المتحكّم
   head "المتحكّم (API)"
   CTLPORT=$(grep -E '^L2_CTL=' .env 2>/dev/null | cut -d= -f2); CTLPORT=${CTLPORT:-8080}
   BASE="http://localhost:${CTLPORT}"
+  printf "  انتظار جهوزية المتحكّم"
+  for i in $(seq 1 30); do curl -fsS "$BASE/api/health" >/dev/null 2>&1 && break; printf "."; sleep 2; done; echo
   HEALTH=$(curl -fsS "$BASE/api/health" 2>/dev/null)
   if [ -n "$HEALTH" ]; then pass "صحة المتحكّم (/api/health)"; else fail "صحة المتحكّم (/api/health)" "تأكد أن المنفذ $CTLPORT منشور"; fi
   EXECMODE=$(printf '%s' "$HEALTH" | grep -qE '"execute":[[:space:]]*true' && echo 1 || echo 0)
@@ -113,9 +115,11 @@ if [ "$LEVEL" = 2 ]; then
     # 7) اختبار تنفيذ فعلي: نقل IP لـ web ثم إرجاعه
     if [ "$EXECMODE" = 1 ]; then
       TMP=10.20.10.210
-      curl -fsS $AUTH -X POST -H 'Content-Type: application/json' -d "{\"type\":\"move_target\",\"args\":{\"node\":\"web\",\"ip\":\"$TMP\"}}" "$BASE/api/action" >/dev/null 2>&1
+      # انتظر جهوزية l2-web للتنفيذ (قد تكون أُعيد إنشاؤها للتوّ)
+      for _ in $(seq 1 15); do dex l2-web ip -o addr show eth0 >/dev/null 2>&1 && break; sleep 1; done
       moved=0
-      for _ in 1 2 3 4 5; do  # المتحكّم قد يكون بارداً بعد الإقلاع — أعِد المحاولة
+      for _ in 1 2 3 4 5 6; do  # أعِد الإرسال نفسه — المتحكّم قد يكون بارداً بعد الإقلاع
+        curl -fsS $AUTH -X POST -H 'Content-Type: application/json' -d "{\"type\":\"move_target\",\"args\":{\"node\":\"web\",\"ip\":\"$TMP\"}}" "$BASE/api/action" >/dev/null 2>&1
         sleep 1
         if dex l2-web ip -4 -o addr show eth0 2>/dev/null | grep -q "$TMP"; then moved=1; break; fi
       done
