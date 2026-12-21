@@ -186,6 +186,16 @@ make reset  LEVEL=2          # إعادة المستوى لحالته الأول
 curl -X POST -H "X-Lab-Token: <رمز‑المدرّب>" http://localhost:8080/api/reset
 ```
 
+> ⚠️ **بعد كل إعادة تشغيل للجهاز/الـ VM:** بعض صور الأهداف الجاهزة (مثل DVWA) لا تُقلع
+> خدماتها نظيفةً بعد إعادة التشغيل (يبقى ملف PID قديم لـ Apache فيفشل المنفذ 80). الحل
+> الموصى به: ارجع إلى **Snapshot نظيفة**، أو أعد إنشاء الأهداف:
+> ```bash
+> make reset LEVEL=1     # إعادة نظيفة كاملة
+> # أو أسرع، إعادة إنشاء الأهداف الجاهزة فقط:
+> docker compose -f levels/level1/docker-compose.yml --env-file .env up -d --force-recreate dvwa juiceshop metasploitable
+> ```
+> تحقّق أن الويب يستمع: `docker exec l1-dvwa ss -tlnp | grep :80`.
+
 ---
 
 ## ٧) تأمين الخادم في الصف
