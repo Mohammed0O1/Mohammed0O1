@@ -111,12 +111,13 @@ if [ "$LEVEL" = 2 ]; then
   if [ -z "$ITOK" ]; then warn "لم يُعثر على رمز instructor في tokens.json" "تخطّي فحوص الـ API المصادَق عليها"; else
     AUTH="-H X-Lab-Token:$ITOK"
     check "المصادقة: رفض بلا رمز (401)" sh -c "[ \$(curl -s -o /dev/null -w '%{http_code}' \"$BASE/api/state\") = 401 ]"
-    st_ok=0   # /api/state يقرأ العقد عبر docker exec (~2ث)؛ أعِد المحاولة
+    st_ok=0; st_code=0   # /api/state يقرأ العقد عبر docker exec (~2ث)؛ أعِد المحاولة
     for _ in 1 2 3 4 5; do
-      curl -fsS $AUTH "$BASE/api/state" 2>/dev/null | grep -q '"inventory"' && { st_ok=1; break; }
+      st_code=$(curl -s -o /tmp/lab-state.json -w '%{http_code}' $AUTH "$BASE/api/state" 2>/dev/null)
+      grep -q '"inventory"' /tmp/lab-state.json 2>/dev/null && { st_ok=1; break; }
       sleep 2
     done
-    [ "$st_ok" = 1 ] && pass "الجرد الحيّ (/api/state)" || fail "الجرد الحيّ (/api/state)"
+    [ "$st_ok" = 1 ] && pass "الجرد الحيّ (/api/state)" || fail "الجرد الحيّ (/api/state)" "HTTP=$st_code رمز=[${ITOK}]"
     # 7) اختبار تنفيذ فعلي: نقل IP لـ web ثم إرجاعه
     if [ "$EXECMODE" = 1 ]; then
       TMP=10.20.10.210
