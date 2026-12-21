@@ -2,25 +2,6 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: one app shell. Terminal-dark look by default, clean light look for the school track. A formal paper certificate sits inside it. Progress is gamified with XP, levels and badges. */
-:root{
-  --bg:#050806; --surface:#0B120E; --sunken:#070D0A; --line:#1F3A2A;
-  --ink:#D6F5DF; --muted:#86A592;
-  --accent:#3DDC84; --accent-ink:#04120A; --accent-soft:#0F2A1B;
-  --danger:#FF5C5C; --danger-soft:#2E1114; --warn:#E8B93C; --warn-soft:#2B2410;
-  --display:"Alexandria","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
-  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --r:8px; color-scheme:dark;
-}
-:root.th-school{
-  --bg:#EEF7FB; --surface:#FFFFFF; --sunken:#E2F0F6; --line:#C4DCE8;
-  --ink:#0E2A3B; --muted:#50697A;
-  --accent:#0A7EA4; --accent-ink:#FFFFFF; --accent-soft:#D9EEF6;
-  --danger:#C23636; --danger-soft:#F9E0E0; --warn:#9A6208; --warn-soft:#F7ECD2;
-  --r:14px; color-scheme:light;
-}
-*{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
 h1,h2,h3{font-family:var(--display);line-height:1.4;margin:0;text-wrap:balance}
@@ -39,8 +20,6 @@ button{cursor:pointer}
 .chip{border:1px solid var(--line);background:none;border-radius:999px;padding:3px 12px;font-size:.875rem;color:var(--muted)}
 .chip.on{border-color:var(--accent);color:var(--accent)}
 main.wrap{padding-block:22px 56px;display:flex;flex-direction:column;gap:18px}
-.fx::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:25;background:repeating-linear-gradient(0deg,rgba(61,220,132,.03) 0 1px,transparent 1px 3px)}
-:root.th-school .fx::after{display:none}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .card.hero{padding:28px 20px;gap:16px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
@@ -130,6 +109,126 @@ legend{font-weight:600;padding:0;margin-bottom:6px}
 .paper .fine{font-size:clamp(.65rem,1.5cqw,.78rem);color:#5B6780}
 @media (max-width:520px){.paper .foot{grid-template-columns:1fr}.paper .foot .c{order:-1}}
 @media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+
+/* ===== Hisn v3: institutional identity. Light by default, dark supported, hero band always deep navy. ===== */
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --sunken:#E8EDF1; --line:#D3DCE3;
+  --ink:#0F1E2D; --muted:#546677;
+  --accent:#0B6B57; --accent-ink:#FFFFFF; --accent-soft:#DAEFE8;
+  --danger:#B3202F; --danger-soft:#F7DDE0; --warn:#8F650F; --warn-soft:#F5EACB;
+  --navy:#0E2740; --navy-2:#143556; --band-ink:#EAF1F7; --band-mut:#A9BCCD; --band-acc:#5ED3B1;
+  --ring-bg:var(--sunken); --ring:var(--accent); --ring-ink:var(--ink);
+  --r:12px; --shadow:0 1px 2px rgba(15,30,45,.06),0 6px 20px rgba(15,30,45,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A141E; --surface:#101D2A; --sunken:#0B1722; --line:#223548;
+  --ink:#E7EEF4; --muted:#93A6B7;
+  --accent:#3FC7A3; --accent-ink:#04211A; --accent-soft:#123B33;
+  --danger:#F08A93; --danger-soft:#3A1A1F; --warn:#E3B95A; --warn-soft:#372B12;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A141E; --surface:#101D2A; --sunken:#0B1722; --line:#223548;
+  --ink:#E7EEF4; --muted:#93A6B7;
+  --accent:#3FC7A3; --accent-ink:#04211A; --accent-soft:#123B33;
+  --danger:#F08A93; --danger-soft:#3A1A1F; --warn:#E3B95A; --warn-soft:#372B12;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3); color-scheme:dark}
+
+body{line-height:1.8}
+.wrap{max-width:1120px}
+main.wrap{padding-block:26px 64px;gap:22px}
+.card{box-shadow:var(--shadow)}
+h1{font-size:1.75rem}
+.btn{border-radius:10px;padding:10px 20px}
+.btn.lg{padding:13px 26px;font-size:1.0625rem}
+.btn.light{background:#fff;border-color:#fff;color:#0E2740}
+.btn.outline-l{background:none;border-color:rgba(255,255,255,.45);color:#fff}
+.chip{padding:5px 14px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+
+/* header + nav */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:8px}
+.nav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{border:0;background:none;padding:8px 12px;border-radius:8px;color:var(--muted);font-weight:500;white-space:nowrap}
+.nav button:hover{color:var(--ink);background:var(--sunken)}
+.nav button[aria-current="page"]{color:var(--accent);background:var(--accent-soft);font-weight:600}
+.hdr .tools{display:flex;gap:6px;align-items:center;margin-inline-start:auto}
+@media (max-width:760px){.nav{order:3;flex-basis:100%}.hdr .tools{margin-inline-start:auto}}
+
+/* hero band */
+.band{background:var(--navy);color:var(--band-ink);position:relative;overflow:hidden;--ring-bg:rgba(255,255,255,.14);--ring:var(--band-acc);--ring-ink:#fff}
+.band .pat{position:absolute;inset:0;width:100%;height:100%;opacity:.07;pointer-events:none}
+.hero{position:relative;display:grid;gap:32px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;padding-block:52px 56px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-block:36px 40px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.875rem;color:var(--band-acc);border:1px solid rgba(94,211,177,.4);border-radius:999px;padding:3px 14px;width:fit-content}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--band-acc)}
+.band .mark{font-family:var(--display);font-weight:700;font-size:clamp(3.4rem,10vw,6rem);line-height:1;color:#fff}
+.band .lead{font-size:clamp(1.0625rem,2.4vw,1.375rem);line-height:1.9;color:var(--band-ink);max-width:36em}
+.band .lead b{color:var(--band-acc);font-weight:600}
+.band .row2{display:flex;flex-wrap:wrap;gap:12px}
+.pass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(2px)}
+.pass h3{color:#fff}
+.pass .top2{display:flex;gap:18px;align-items:center}
+.pass .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.pass .mini div{background:rgba(255,255,255,.07);border-radius:10px;padding:8px 4px;font-size:.8125rem;color:var(--band-mut)}
+.pass .mini b{display:block;font-family:var(--display);font-size:1.25rem;color:#fff}
+.stats{background:var(--navy-2);color:var(--band-ink)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 16px;padding-block:16px}
+.stats div{text-align:center;font-size:.875rem;color:var(--band-mut)}
+.stats b{display:block;font-family:var(--display);font-size:1.5rem;color:#fff;font-variant-numeric:tabular-nums}
+
+/* sections */
+.sect{padding-block:44px;display:flex;flex-direction:column;gap:22px}
+.sect.alt{background:var(--surface);border-block:1px solid var(--line)}
+.sh{display:flex;flex-direction:column;gap:6px;max-width:46em}
+.sh .k{font-size:.875rem;color:var(--accent);font-weight:600}
+.sh p{color:var(--muted);font-size:1.0625rem}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cols.c4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:var(--shadow)}
+.sect.alt .tile{background:var(--bg);box-shadow:none}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.tile ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.9375rem;color:var(--muted)}
+.tile ul li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-inline-end:8px;vertical-align:middle}
+.step{font-family:var(--mono);font-size:.8125rem;color:var(--accent);letter-spacing:.1em}
+.cta{background:var(--navy);color:var(--band-ink);border-radius:20px;padding:34px 24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cta h2{color:#fff;font-size:1.5rem}
+.commit{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.commit div{display:flex;gap:10px;align-items:flex-start}
+.commit svg{flex:none;margin-top:5px}
+
+/* footer */
+.ftr{background:var(--navy);color:var(--band-mut);margin-top:24px}
+.ftr .wrap{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));padding-block:32px}
+.ftr h4{margin:0 0 8px;color:#fff;font-family:var(--display);font-size:.9375rem}
+.ftr button{display:block;background:none;border:0;padding:3px 0;color:var(--band-mut);text-align:start}
+.ftr button:hover{color:#fff}
+.ftr .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:14px;font-size:.8125rem}
+
+/* app pages */
+.pg-h{display:flex;flex-direction:column;gap:6px}
+.pg-h p{color:var(--muted);max-width:50em}
+.seg2{display:flex;flex-wrap:wrap;gap:8px}
+.opp{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--surface)}
+@media (max-width:600px){.opp{grid-template-columns:1fr}}
+.opp h3{font-size:1rem}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-family:var(--display);font-size:1.625rem;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.8125rem;color:var(--muted)}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:.9375rem}
+.tbl th,.tbl td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{font-size:.8125rem;color:var(--muted);font-weight:500}
+.rowbar{display:grid;grid-template-columns:minmax(110px,170px) 1fr 3.2ch;gap:12px;align-items:center}
+.res{border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.res.ok{border-color:var(--accent);background:var(--accent-soft)} .res.no{border-color:var(--danger);background:var(--danger-soft)}
+.sw{display:flex;gap:10px;align-items:center}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.prev{border:1px dashed var(--accent);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.badge{background:var(--surface)}
+.paper .fine{color:#5B6780}
 </style>
 
 <div id="app"></div>
@@ -139,7 +238,7 @@ legend{font-weight:600;padding:0;margin-bottom:6px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const B=(ar,en)=>({ar,en});
-const S={lang:'ar',view:'welcome',track:null,cur:0,lessons:{s:{},e:{},p:{}},passed:{},ls:null,G:null,xp:0,aw:{},flags:{},fact:0,
+const S={lang:'ar',view:'home',track:null,cur:0,lessons:{s:{},e:{},p:{}},passed:{},ls:null,G:null,xp:0,aw:{},flags:{},fact:0,
   sv:{rating:null,topics:[],hard:null,sector:'',rec:null,comment:'',email:'',consent:false},
   cert:null,certInfo:null,name:'',responses:[],pw:'',url:''};
 try{const l=localStorage.getItem('hisn-lang');if(l==='ar'||l==='en')S.lang=l}catch(e){}
@@ -631,27 +730,299 @@ function endCard(ok,res,flag){return `<section class="card"><h1>${ok?u('wellDone
 function resetG(){const t=S.track;S.G=t==='s'?{i:0,score:0,fb:null,end:false}:t==='e'?{i:0,risk:0,fb:null,end:false}:{stage:0,frags:[],err:false,end:false,hints:{}}}
 function finishMission(){award('mc'+S.track,50)}
 
-/* ---------- render + events ---------- */
+
+/* =====================================================================
+   Hisn v3: platform shell, new sections and events
+   ===================================================================== */
+const L=(a,e)=>S.lang==='ar'?a:e;
+Object.assign(S,{issued:[],interest:{},cf:'all',pl:{i:0,score:0,picked:null,done:false},vf:'',vfRes:null,orgSent:false,
+  tr:null,share:false});
+const TOP=['home','learn','prove','connect','labs','orgs','trainers','insights','verify','privacy'];
+const SEC_OF={tracks:'learn',track:'learn',lesson:'learn',game:'learn',survey:'learn',place:'learn',cert:'prove',welcome:'home'};
+Object.assign(U,{
+ issuer:B('منصة حصن للتوعية والتدريب السيبراني · سلطنة عُمان','Hisn Platform for Cyber Awareness and Training · Sultanate of Oman'),
+ tagline:B('المنصة العمانية المجانية لتحويل التوعية السيبرانية إلى مهارة مؤثرة موثّقة، ثم إلى فرصة وطنية.','Oman’s free platform that turns cyber awareness into proven, impactful skill, then into a national opportunity.')
+});
+S.tr=S.lang==='ar'
+ ?{title:'مقدمة في كلمات المرور',body:'كلمة المرور هي أول خط دفاع عن حسابك. الطول أهم من التعقيد، لذلك تفضّل جملة من أربع كلمات أو أكثر على كلمة قصيرة مليئة بالرموز. لا تستخدم كلمة المرور نفسها في حسابين مهمين، فإذا تسرّبت واحدة فتحت الأخرى. واستخدم مدير كلمات مرور يحفظها عنك ويولّد كلمات فريدة لكل حساب.',q:'أي كلمة مرور هي الأقوى؟',o:['12345678','محمد2015','قهوة-الصباح-تفتح-الذهن!'],a:2,w:'الجملة الطويلة يصعب تخمينها ويسهل تذكّرها.'}
+ :{title:'Introduction to passwords',body:'A password is the first line of defence for your account. Length matters more than complexity, so prefer a phrase of four or more words over a short word full of symbols. Never reuse a password on two important accounts: if one leaks, it opens the other. Use a password manager to remember them and to generate a unique one for each account.',q:'Which password is strongest?',o:['12345678','mike2015','morning-coffee-wakes-the-mind!'],a:2,w:'A long phrase is hard to guess and easy to remember.'};
+
+/* ---------- small helpers ---------- */
+const ICONS={
+ shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+ book:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+ cert:'<path d="M5 4h14v12H5z"/><path d="M8 8h8M8 11h5"/><circle cx="16" cy="18" r="2.500"/>',
+ flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+ chart:'<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>',
+ lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.500"/><path d="M16 14a5 5 0 0 1 5 6"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ spark:'<path d="M12 3l2.200 5.800L20 11l-5.800 2.200L12 19l-2.200-5.800L4 11l5.800-2.200z"/>',
+ brief:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/>',
+ pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+ check:'<path d="m5 12 4.500 4.500L19 7"/>'
+};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+const fmtDate=d=>d.toLocaleDateString(S.lang==='ar'?'ar-u-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+function readiness(){const n=Object.values(S.lessons).reduce((a,o)=>a+Object.keys(o).length,0),m=Object.keys(S.passed).length;
+ return Math.min(100,n*6+m*12+(S.flags.lab?5:0)+(S.flags.perfect?5:0))}
+function ring(v,size=120){const r=size/2-8,c=2*Math.PI*r;
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${v}/100" style="flex:none"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--ring-bg)" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v/100)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-family="Alexandria,sans-serif" font-size="${size/3.2}" font-weight="700" fill="var(--ring-ink)">${v}</text></svg>`}
+const missionsDone=()=>Object.keys(S.passed).length;
+const lessonsDone=()=>Object.values(S.lessons).reduce((a,o)=>a+Object.keys(o).length,0);
+const badgesOn=()=>BADGES.filter(b=>b[3]()).length;
+const totalLessons=()=>Object.values(LESSONS).reduce((a,l)=>a+l.length,0);
+const totalQs=()=>Object.values(LESSONS).reduce((a,l)=>a+l.reduce((x,y)=>x+y.qs.length,0),0);
+const PAT='<svg class="pat" aria-hidden="true"><defs><pattern id="st" width="64" height="64" patternUnits="userSpaceOnUse"><rect x="16" y="16" width="32" height="32" fill="none" stroke="#fff" stroke-width="1.200"/><rect x="16" y="16" width="32" height="32" fill="none" stroke="#fff" stroke-width="1.200" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5" fill="none" stroke="#fff" stroke-width="1.200"/></pattern></defs><rect width="100%" height="100%" fill="url(#st)"/></svg>';
+
+/* ---------- shell ---------- */
+const NAV=[['home',B('الرئيسية','Home')],['learn',B('تعلّم','Learn')],['prove',B('أثبت','Prove')],['connect',B('تواصل','Connect')],['labs',B('المختبر','Lab')],['orgs',B('للمؤسسات','Organisations')],['trainers',B('للمدربين','Trainers')],['verify',B('تحقق من شهادة','Verify')]];
+function navbar(){const cur=SEC_OF[S.view]||S.view,lv=lvl();return `<header class="hdr"><div class="wrap">
+ <button class="logo" data-go="home" aria-label="${esc(L('حصن - الرئيسية','Hisn - home'))}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 26 6v8c0 7-4.600 11.600-11 14C8.600 25.600 4 21 4 14V6z" fill="var(--accent)"/><path d="m10 15 3.500 3.500L20.500 11" fill="none" stroke="var(--accent-ink)" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${L('حصن','Hisn')}</span><small>HISN</small></button>
+ <nav class="nav" aria-label="${esc(L('أقسام المنصة','Platform sections'))}">${NAV.map(([k,n])=>`<button data-go="${k}" ${cur===k?'aria-current="page"':''}>${T(n)}</button>`).join('')}</nav>
+ <div class="tools"><span class="chip on" title="${esc(u('level'))}">${lvl().name} · <span class="mono">${S.xp}</span> ${u('xp')}</span><button class="chip" data-act="lang" aria-label="Language">${S.lang==='ar'?'English':'العربية'}</button></div></div></header>`}
+function footer(){const col=(h,items)=>`<div><h4>${h}</h4>${items.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('')}</div>`;
+ return `<footer class="ftr"><div class="wrap">
+ <div><h4>${L('منصة حصن','Hisn Platform')}</h4><p>${L('منصة عمانية مجانية للتوعية السيبرانية وبناء المهارات.','A free Omani platform for cyber awareness and skill building.')}</p></div>
+ ${col(L('المنصة','Platform'),[['learn',L('تعلّم','Learn')],['prove',L('أثبت','Prove')],['connect',L('تواصل','Connect')],['labs',L('المختبر','Lab')]])}
+ ${col(L('للجهات','For organisations'),[['orgs',L('حصن للمؤسسات','Hisn for organisations')],['trainers',L('استوديو المدرب','Trainer studio')],['insights',L('مؤشر الاحتياج','Needs insights')]])}
+ ${col(L('الثقة','Trust'),[['privacy',L('الخصوصية والامتثال','Privacy and compliance')],['verify',L('التحقق من شهادة','Verify a certificate')]])}
+ <p class="fine">${u('footer')} · ${L('هذه نسخة تجريبية: لا يُحفظ أو يُرسل أي شيء خارج متصفحك.','This is a pilot: nothing is saved or sent outside your browser.')}</p></div></footer>`}
+
+/* ---------- home ---------- */
+V.home=()=>{const r=readiness();return `
+<section class="band">${PAT}<div class="wrap hero">
+ <div style="display:flex;flex-direction:column;gap:18px">
+  <span class="eyebrow">${L('منصة عمانية مجانية · نسخة تجريبية','Free Omani platform · pilot')}</span>
+  <div class="mark">${L('حصن','Hisn')}</div>
+  <p class="lead">${L('المنصة العمانية المجانية لتحويل <b>التوعية السيبرانية</b> إلى <b>مهارة مؤثرة موثّقة</b>، ثم إلى <b>فرصة وطنية</b>.','Oman’s free platform that turns <b>cyber awareness</b> into <b>proven, impactful skill</b>, then into a <b>national opportunity</b>.')}</p>
+  <div class="row2"><button class="btn light lg" data-go="learn">${L('ابدأ مجاناً','Start for free')}</button><button class="btn outline-l lg" data-go="verify">${L('تحقق من شهادة','Verify a certificate')}</button></div>
+ </div>
+ <aside class="pass" aria-label="${esc(L('جواز المهارات','Skills passport'))}">
+  <div class="row"><h3>${L('جواز مهاراتك','Your skills passport')}</h3><span class="eyebrow" style="padding:1px 10px;font-size:.75rem">${L('مباشر','live')}</span></div>
+  <div class="top2">${ring(r,112)}<div><b style="font-size:1.125rem;color:#fff">${L('مؤشر الجاهزية','Readiness index')}</b><p style="color:var(--band-mut);font-size:.9375rem">${lvl().name} · ${S.xp} ${u('xp')}</p></div></div>
+  <div class="mini"><div><b>${lessonsDone()}</b>${L('دروس','lessons')}</div><div><b>${missionsDone()}</b>${L('مهام','missions')}</div><div><b>${badgesOn()}</b>${L('أوسمة','badges')}</div></div>
+  <button class="btn light" data-go="prove">${L('افتح جواز المهارات','Open the passport')}</button></aside>
+</div></section>
+<section class="stats"><div class="wrap">
+ <div><b>${Object.keys(TRACKS).length}</b>${L('مسارات تدريبية','learning tracks')}</div><div><b>${totalLessons()}</b>${L('دروس موسّعة','in-depth lessons')}</div>
+ <div><b>${totalQs()}</b>${L('سؤال اختبار','quiz questions')}</div><div><b>2</b>${L('لغتان','languages')}</div><div><b>0</b>${L('بيانات شخصية للتعلم','personal data to learn')}</div></div></section>
+
+<section class="sect"><div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+ <div class="sh"><span class="k">${L('رحلة المتدرب','The learner journey')}</span><h2 style="font-size:1.625rem">${L('من الوعي إلى الفرصة في ثلاث خطوات','From awareness to opportunity in three steps')}</h2></div>
+ <div class="cols">
+  <div class="tile"><span class="step">01</span><span class="ico">${ic('book')}</span><h3>${L('تعلّم','Learn')}</h3><p class="sub">${L('دروس عربية موسّعة بأمثلة واقعية واختبارات تشرح كل إجابة.','In-depth lessons with real examples and quizzes that explain every answer.')}</p><ul><li>${L('ثلاثة مسارات حسب فئتك','Three tracks for your group')}</li><li>${L('اختبار تحديد مستوى','A placement quiz')}</li></ul><div><button class="btn ghost" data-go="learn">${L('استعرض المسارات','Browse tracks')}</button></div></div>
+  <div class="tile"><span class="step">02</span><span class="ico">${ic('cert')}</span><h3>${L('أثبت','Prove')}</h3><p class="sub">${L('مهام ومختبرات تقيس ما تعلمته، وشهادة برقم يمكن التحقق منه.','Missions and labs that test what you learned, and a certificate with a verifiable number.')}</p><ul><li>${L('جواز مهارات ومؤشر جاهزية','A skills passport and readiness index')}</li><li>${L('أوسمة ومستويات','Badges and levels')}</li></ul><div><button class="btn ghost" data-go="prove">${L('جواز المهارات','Skills passport')}</button></div></div>
+  <div class="tile"><span class="step">03</span><span class="ico">${ic('brief')}</span><h3>${L('تواصل','Connect')}</h3><p class="sub">${L('تدريب ووظائف ودورات متقدمة تناسب مهارتك، وبموافقتك فقط.','Training, jobs and advanced courses that fit your skills, with your consent only.')}</p><ul><li>${L('مطابقة مع متطلبات الفرص','Matching against opportunity requirements')}</li><li>${L('دورات حضورية متقدمة','Advanced in-person courses')}</li></ul><div><button class="btn ghost" data-go="connect">${L('استعرض الفرص','Browse opportunities')}</button></div></div>
+ </div></div></section>
+
+<section class="sect alt"><div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+ <div class="sh"><span class="k">${L('لمن المنصة','Who it is for')}</span><h2 style="font-size:1.625rem">${L('لكل فرد في المجتمع مسار يناسبه','A track for everyone in the community')}</h2></div>
+ <div class="cols">${Object.entries(TRACKS).map(([k,x])=>`<div class="tile"><span class="tag">${x.tag}</span><h3>${T(x.name)}</h3><span class="sub">${T(x.who)}</span><p>${T(x.desc)}</p><div><button class="btn" data-track="${k}">${L('ابدأ هذا المسار','Start this track')}</button></div></div>`).join('')}</div></div></section>
+
+<section class="sect"><div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+ <div class="sh"><span class="k">${L('ما الذي يميز حصن','What sets Hisn apart')}</span><h2 style="font-size:1.625rem">${L('منظومة كاملة وليست مجرد دروس','A full ecosystem, not just lessons')}</h2></div>
+ <div class="cols c4">${[['book',L('عربية أولاً','Arabic first'),L('محتوى مكتوب بالعربية، وبالإنجليزية بضغطة واحدة.','Written in Arabic, and in English in one tap.')],
+  ['cert',L('شهادات يمكن التحقق منها','Verifiable certificates'),L('لكل شهادة رقم وصفحة تحقق.','Every certificate has a number and a verification page.')],
+  ['flask',L('مختبر عملي','Hands-on lab'),L('أدوات وتحديات تعمل في المتصفح دون تثبيت.','Tools and challenges that run in your browser.')],
+  ['chart',L('مؤشر الجاهزية','Readiness index'),L('رقم واضح يقيس تقدمك ويقارن الإدارات.','A clear number for your progress and for departments.')],
+  ['lock',L('خصوصية بالتصميم','Privacy by design'),L('لا حسابات ولا بيانات شخصية للتعلم.','No accounts and no personal data to learn.')],
+  ['users',L('ثلاثة مسارات','Three tracks'),L('للطلاب والموظفين والمتخصصين.','For students, employees and specialists.')],
+  ['pen',L('استوديو المدرب','Trainer studio'),L('يبني المدرب دروسه واختباراته دون برمجة.','Trainers build lessons and quizzes without code.')],
+  ['globe',L('لوحة للمؤسسات','Organisation dashboard'),L('متابعة الجاهزية ومحاكاة التصيّد.','Track readiness and run phishing drills.')]]
+  .map(f=>`<div class="tile"><span class="ico">${ic(f[0])}</span><h3>${f[1]}</h3><p class="sub">${f[2]}</p></div>`).join('')}</div></div></section>
+
+<section class="sect alt"><div class="wrap" style="display:flex;flex-direction:column;gap:18px">
+ <div class="sh"><span class="k">${L('التزامات الإطلاق','Launch commitments')}</span><h2 style="font-size:1.625rem">${L('منصة وطنية تحترم بياناتك','A national platform that respects your data')}</h2><p>${L('هذه أهداف نلتزم بتحقيقها قبل الإطلاق الرسمي، وليست مطبّقة في النسخة التجريبية.','These are goals we commit to meeting before official launch; they are not live in the pilot.')}</p></div>
+ <div class="commit">${[L('استضافة داخل سلطنة عُمان','Hosting inside the Sultanate of Oman'),L('مراجعة قانونية وفق قانون حماية البيانات الشخصية العماني','Legal review under Oman’s personal data protection law'),L('لا إعلانات ولا أدوات تتبّع','No ads and no trackers'),L('لا تُعرض أي مجموعة أقل من 20 مستجيباً','No group under 20 respondents is shown'),L('محتوى يراجعه مختصون قبل اعتماده','Content reviewed by specialists before approval'),L('ارتباط الدروس بالأطر المعتمدة','Lessons mapped to recognised frameworks')].map(t=>`<div>${CHECK}<span>${t}</span></div>`).join('')}</div></div></section>
+
+<section class="sect"><div class="wrap"><div class="cta"><h2>${L('كن من أوائل المتدربين وشارك في تطوير المنصة','Be among the first learners and help shape the platform')}</h2><p>${u('beta')}</p><div class="row2" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn light lg" data-go="learn">${L('ابدأ التعلّم','Start learning')}</button><button class="btn outline-l lg" data-go="orgs">${L('للمؤسسات','For organisations')}</button></div></div></div></section>`};
+
+/* ---------- learn ---------- */
+const PLANNED=[
+ [B('أساسيات البرمجة بـ Python','Python programming basics'),B('مبتدئ','Beginner')],
+ [B('فهم أكواد JavaScript','Reading JavaScript code'),B('مبتدئ','Beginner')],
+ [B('مقدمة في أمن المعلومات','Introduction to information security'),B('مبتدئ','Beginner')],
+ [B('حماية البيانات الشخصية للأسرة','Protecting your family’s data'),B('للجميع','Everyone')],
+ [B('أساسيات الشبكات','Networking basics'),B('مبتدئ','Beginner')],
+ [B('الاستجابة للحوادث','Incident response'),B('متوسط','Intermediate')]];
+V.learn=()=>`
+<div class="pg-h"><span class="tag">// LEARN</span><h1>${L('تعلّم','Learn')}</h1><p>${u('pickSub')}</p></div>
+<div class="grid">${Object.entries(TRACKS).map(([k,x])=>{const n=Object.keys(S.lessons[k]).length;return `
+ <button class="track" data-track="${k}"><span class="tag">${x.tag}</span><h2>${T(x.name)}</h2><span class="sub">${T(x.who)}</span><p>${T(x.desc)}</p>
+  <div class="meter"><i style="width:${n/3*100}%"></i></div>
+  <span class="meta">${n}/3 ${u('lessons')} · ${x.min} ${u('min')} · ${u('mission')}: ${T(x.mname)}</span></button>`}).join('')}</div>
+<section class="card"><div class="row"><div><h2>${L('لا تعرف من أين تبدأ؟','Not sure where to start?')}</h2><p class="sub">${L('اختبار من 5 أسئلة يقترح عليك المسار المناسب.','Five questions that suggest the right track.')}</p></div><button class="btn" data-act="place">${L('ابدأ اختبار تحديد المستوى','Take the placement quiz')}</button></div></section>
+<div class="pg-h" style="margin-top:8px"><h2>${L('دورات قيد الإعداد','Courses in preparation')}</h2><p>${L('سجّل اهتمامك لنخبرك عند توفرها. يساعدنا ذلك على ترتيب أولويات الإعداد.','Register your interest and we will tell you when they open. It helps us prioritise.')}</p></div>
+<div class="cols c4">${PLANNED.map((c,i)=>`<div class="tile"><span class="pill idle">${T(c[1])}</span><h3>${T(c[0])}</h3><div><button class="chip ${S.interest['pl'+i]?'on':''}" data-nt="pl${i}">${S.interest['pl'+i]?L('تم تسجيل اهتمامك','Interest registered'):L('أخبرني عند التوفر','Notify me')}</button></div></div>`).join('')}</div>
+<section class="fact"><b>${u('factT')}</b><p>${T(FACTS[S.fact%FACTS.length])}</p><div><button class="chip" data-act="fact">${u('anotherFact')}</button></div></section>`;
+V.tracks=V.learn;
+
+/* ---------- placement quiz ---------- */
+const PLACE=[
+ {q:B('أي وصف هو الأدق للتصيّد الاحتيالي؟','Which best describes phishing?'),o:[B('برنامج ضار يعطّل الجهاز','Malware that disables a device'),B('رسالة خادعة تنتحل جهة موثوقة','A deceptive message impersonating a trusted party'),B('عطل في الشبكة','A network fault')],a:1},
+ {q:B('ما الذي يجعل كلمة المرور قوية؟','What makes a password strong?'),o:[B('أن تكون قصيرة مع رموز','Short with symbols'),B('أن تكون طويلة وفريدة','Long and unique'),B('أن تشبه اسم المستخدم','Similar to the username')],a:1},
+ {q:B('ما الفرق الأهم بين HTTP وHTTPS؟','What is the key difference between HTTP and HTTPS?'),o:[B('السرعة فقط','Speed only'),B('HTTPS يشفّر الاتصال','HTTPS encrypts the connection'),B('لا فرق','None')],a:1},
+ {q:B('أي مما يلي يصف التجزئة (Hash)؟','Which describes a hash?'),o:[B('تحويل باتجاه واحد لا يُعكس','A one-way transformation'),B('تشفير يُفك بمفتاح','Encryption reversed with a key'),B('ضغط الملفات','File compression')],a:0},
+ {q:B('ماذا يفعل جدار الحماية (Firewall)؟','What does a firewall do?'),o:[B('يسرّع الإنترنت','Speeds up the internet'),B('يتحكم في حركة الشبكة حسب قواعد','Controls network traffic by rules'),B('يحذف الفيروسات فقط','Only removes viruses')],a:1}];
+V.place=()=>{const p=S.pl;
+ if(p.done){const rec=p.score<=2?'e':p.score<=4?'e':'p';
+  return `<div class="pg-h"><h1>${L('نتيجة تحديد المستوى','Placement result')}</h1></div>
+  <section class="card"><div class="row"><h2>${u('score')}: <span class="mono">${p.score}/5</span></h2>${pill('good',L('المسار المقترح','Suggested track'))}</div>
+  <h3>${T(TRACKS[rec].name)}</h3><p>${p.score<=2?L('ابدأ بالأساسيات وستبني قاعدة متينة.','Start with the basics to build a solid base.'):p.score<=4?L('أساسك جيد. ابدأ بهذا المسار ثم انتقل إلى مختبر القدرات.','Your base is good. Start here, then move on to the Skills Lab.'):L('مستواك متقدم. هذا المسار يناسب قدراتك.','Your level is advanced. This track fits your skills.')}</p>
+  <p class="sub">${L('طلاب المدارس: مسار «حُماة المدينة الرقمية» مصمم لكم.','School students: the «Digital City Guardians» track is made for you.')}</p>
+  <div class="row" style="justify-content:flex-start;gap:10px"><button class="btn" data-track="${rec}">${L('ابدأ المسار','Start the track')}</button><button class="chip" data-act="place">${u('retry')}</button><button class="chip" data-go="learn">${u('back')}</button></div></section>`}
+ const q=PLACE[p.i],a=p.picked;
+ return `<div class="row"><h1>${L('اختبار تحديد المستوى','Placement quiz')}</h1><span class="mono">${p.i+1}/5</span></div>
+ <section class="card"><div class="qhead">${PLACE.map((_,i)=>`<i class="${i<=p.i?'on':''}"></i>`).join('')}</div><h3>${T(q.q)}</h3>
+ <div style="display:flex;flex-direction:column;gap:8px">${q.o.map((o,j)=>`<button class="opt ${a!==null?(j===q.a?'ok':a===j?'no':''):''}" data-pl="${j}" ${a!==null?'disabled':''}>${T(o)}</button>`).join('')}</div>
+ ${a!==null?`<div><button class="btn" data-act="pl-next">${u('next')}</button></div>`:''}</section>`};
+
+/* ---------- prove ---------- */
+V.prove=()=>{const r=readiness(),bd=(k)=>{const x=TRACKS[k],n=Object.keys(S.lessons[k]).length,iss=S.issued.find(i=>i.track===k);
+ return `<div class="rowbar"><span>${T(x.name)}</span><div class="meter"><i style="width:${(n+(S.passed[k]?1:0))/4*100}%"></i></div><b class="mono">${n}/3</b></div>
+ <div class="row" style="justify-content:flex-start;gap:8px;margin-top:-6px">${S.passed[k]?pill('good',L('المهمة مكتملة','Mission done')):pill('idle',L('المهمة لم تكتمل','Mission pending'))}${iss?`<button class="chip mono" data-vf="${iss.code}">${iss.code}</button>`:''}</div>`};
+ return `
+<div class="pg-h"><span class="tag">// PROVE</span><h1>${L('جواز المهارات','Skills passport')}</h1><p>${L('ما أنجزته على المنصة في مكان واحد. شاركه عند التقدم لفرصة، وتُتاح للجهات صفحة للتحقق من شهاداتك.','Everything you have achieved in one place. Share it when applying, and organisations can verify your certificates.')}</p></div>
+<div class="two">
+ <section class="card"><div class="top2" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${ring(r,132)}<div><h2>${L('مؤشر الجاهزية','Readiness index')}</h2><p class="sub">${lvl().name} · ${S.xp} ${u('xp')}</p><p class="sub">${L('يُحسب من الدروس والمهام والمختبر والاختبارات الكاملة.','Calculated from lessons, missions, lab use and perfect quizzes.')}</p></div></div>
+  <div class="row" style="justify-content:flex-start;gap:10px"><button class="btn ghost" data-act="share">${S.share?L('تم النسخ','Copied'):L('انسخ ملخص الجواز','Copy passport summary')}</button></div></section>
+ <section class="card"><h2>${L('التقدم في المسارات','Track progress')}</h2>${Object.keys(TRACKS).map(bd).join('')}</section></div>
+<section class="card"><h2>${L('شهاداتك','Your certificates')}</h2>${S.issued.length?`<ul class="plain">${S.issued.map(i=>`<li class="row"><span><b>${T(TRACKS[i.track].name)}</b><br><span class="sub">${fmtDate(i.date)}</span></span><button class="chip mono" data-vf="${i.code}">${i.code}</button></li>`).join('')}</ul>`:`<p class="sub">${L('لم تُصدر شهادة بعد. أنهِ مساراً كاملاً من الدروس والمهمة والاستبيان لتحصل عليها.','No certificate yet. Finish a full track of lessons, mission and survey to earn one.')}</p>`}</section>
+${profile()}`};
+
+/* ---------- connect ---------- */
+const OPPS=[
+ {k:'train',t:B('برنامج تدريب صيفي في الأمن السيبراني','Summer cyber security internship'),o:B('جهة حكومية (مثال)','Government entity (sample)'),req:'e'},
+ {k:'jobs',t:B('محلل مركز عمليات أمنية (مبتدئ)','Junior SOC analyst'),o:B('قطاع خاص (مثال)','Private sector (sample)'),req:'p'},
+ {k:'jobs',t:B('مسؤول توعية أمنية','Security awareness officer'),o:B('قطاع خاص (مثال)','Private sector (sample)'),req:'e'},
+ {k:'train',t:B('معسكر سيبراني لطلاب المدارس','School cyber camp'),o:B('مبادرة مجتمعية (مثال)','Community initiative (sample)'),req:'s'},
+ {k:'jobs',t:B('أخصائي استجابة للحوادث','Incident response specialist'),o:B('جهة حكومية (مثال)','Government entity (sample)'),req:'p'}];
+const COURSES=[B('أساسيات الجاهزية السيبرانية','Cyber readiness fundamentals'),B('CCNA للضباط','CCNA for officers'),B('Kali Linux والأدوات السيبرانية','Kali Linux and cyber tools'),B('Python للأمن السيبراني','Python for cyber security'),B('الأمن السيبراني الدفاعي','Defensive cyber security'),B('الأمن السيبراني الهجومي','Offensive cyber security')];
+V.connect=()=>{const f=S.cf,tabs=[['all',L('الكل','All')],['train',L('تدريب','Training')],['jobs',L('وظائف','Jobs')],['courses',L('دورات حضورية متقدمة','Advanced in-person courses')]];
+ const opps=OPPS.filter(o=>f==='all'||f===o.k).map((o,i)=>{const ok=S.passed[o.req];return `<div class="opp"><div><h3>${T(o.t)}</h3><span class="sub">${T(o.o)}</span></div>
+  <div class="row" style="gap:8px">${ok?pill('good',L('مؤهل','Qualified')):pill('idle',L('يتطلب: ','Needs: ')+T(TRACKS[o.req].name))}<button class="chip ${S.interest['op'+i+o.k]?'on':''}" data-nt="op${i}${o.k}">${S.interest['op'+i+o.k]?L('تم تسجيل اهتمامك','Interest registered'):L('أبدِ اهتمامك','Express interest')}</button></div></div>`}).join('');
+ const crs=(f==='all'||f==='courses')?COURSES.map((c,i)=>`<div class="opp"><div><h3>${T(c)}</h3><span class="sub">${L('دورة حضورية مع المدرب','In-person course with the trainer')}</span></div><div class="row"><button class="chip ${S.interest['cr'+i]?'on':''}" data-nt="cr${i}">${S.interest['cr'+i]?L('تم تسجيل اهتمامك','Interest registered'):L('اطلب معلومات','Request details')}</button></div></div>`).join(''):'';
+ return `
+<div class="pg-h"><span class="tag">// CONNECT</span><h1>${L('تواصل','Connect')}</h1><p>${L('فرص تدريب ووظائف ودورات متقدمة. لا تُشارَك أي بيانات عنك قبل موافقتك الصريحة.','Training, jobs and advanced courses. Nothing about you is shared before your explicit consent.')}</p></div>
+<p class="note">${L('الفرص المعروضة أمثلة توضيحية لشكل الصفحة، وليست عروضاً حقيقية.','The opportunities shown are illustrative samples, not real offers.')}</p>
+<div class="seg2">${tabs.map(([k,n])=>`<button class="chip ${f===k?'on':''}" data-cf="${k}">${n}</button>`).join('')}</div>
+<div style="display:flex;flex-direction:column;gap:10px">${opps}${crs}</div>
+<section class="card"><h2>${L('ملفك للجهات','Your profile for organisations')}</h2><label class="choice"><input type="checkbox" id="consent-talent" ${S.flags.talent?'checked':''}><span>${L('أسمح للجهات المسجلة بالتواصل معي بشأن فرص تناسب مهاراتي.','I allow registered organisations to contact me about opportunities that fit my skills.')}</span></label>
+ <p class="sub">${S.flags.talent?L('في النسخة التجريبية لا يُرسل شيء. عند الإطلاق ستظهر مهاراتك المثبتة فقط، دون بيانات أخرى، ويمكنك الانسحاب في أي وقت.','In the pilot nothing is sent. At launch only your verified skills appear, nothing else, and you can withdraw any time.'):L('غير مفعّل. لن تظهر لأي جهة.','Off. You are not visible to any organisation.')}</p></section>`};
+
+/* ---------- labs ---------- */
+V.labs=()=>`
+<div class="pg-h"><span class="tag">// LAB</span><h1>${L('مختبر الأدوات','Tools lab')}</h1><p>${u('labSub')}</p></div>
+<div class="two">
+ <section class="card"><h2>${u('pwT')}</h2><p class="note">${u('pwWarn')}</p>
+  <input class="in m" id="pw" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(u('pwPh'))}" value="${esc(S.pw)}" aria-label="${esc(u('pwT'))}">
+  <div id="pwOut" style="display:flex;flex-direction:column;gap:10px">${pwHtml()}</div></section>
+ <section class="card"><h2>${u('urlT')}</h2><p class="sub">${u('urlWarn')}</p>
+  <div class="row" style="justify-content:flex-start;gap:8px"><input class="in m" id="url" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(u('urlPh'))}" value="${esc(S.url)}" aria-label="${esc(u('urlT'))}"><button class="btn" data-act="url-go">${u('inspect')}</button></div>
+  <div class="row" style="justify-content:flex-start;gap:8px"><span class="sub">${u('tryEx')}</span>${['http://secure-login-update.example-bank.top/verify','https://www.example.com/page','https://bit.ly/3xAbC'].map((e,i)=>`<button class="chip mono" data-ex="${i}">${esc(e.replace(/^https?:\/\//,'').slice(0,20))}…</button>`).join('')}</div>
+  <div id="urlOut" style="display:flex;flex-direction:column;gap:10px">${urlHtml()}</div></section>
+ <section class="card"><h2>${L('مختبر التجزئة SHA-256','SHA-256 hash lab')}</h2><p class="sub">${L('غيّر حرفاً واحداً في النص وراقب كيف تتغير البصمة كلياً.','Change one character and watch the fingerprint change completely.')}</p>
+  <input class="in" id="hs" type="text" autocomplete="off" value="${esc(S.hs??'hisn')}" aria-label="SHA-256"><div class="term" id="hsOut" style="white-space:pre-wrap;word-break:break-all">…</div></section>
+ <section class="card"><h2>${L('مختبر شيفرة قيصر','Caesar cipher lab')}</h2><p class="sub">${L('شيفرة تزيح كل حرف لاتيني عدداً ثابتاً من المواضع. تدرّب عليها قبل مهمة «الغرفة المغلقة».','A cipher that shifts each Latin letter by a fixed amount. Practise before «The Sealed Room».')}</p>
+  <input class="in m" id="cs" type="text" autocomplete="off" value="${esc(S.cs??'hello hisn')}" aria-label="Caesar"><div class="sw"><label for="csk">${L('الإزاحة','Shift')}</label><select class="in" id="csk" style="max-width:90px">${Array.from({length:25},(_,i)=>`<option ${(S.csk??3)==i+1?'selected':''}>${i+1}</option>`).join('')}</select>
+  <label class="choice"><input type="radio" name="csm" id="csm-e" value="e" ${(S.csm??'e')==='e'?'checked':''}>${L('تشفير','Encrypt')}</label><label class="choice"><input type="radio" name="csm" id="csm-d" value="d" ${S.csm==='d'?'checked':''}>${L('فك','Decrypt')}</label></div>
+  <div class="term" id="csOut">…</div></section>
+</div>
+<section class="card"><div class="row"><div><h2>${L('دوري التحديات (CTF)','Challenge league (CTF)')}</h2><p class="sub">${L('تحديات أسبوعية ولوحة متصدرين. قيد الإعداد.','Weekly challenges and a leaderboard. In preparation.')}</p></div>${pill('idle',L('قريباً','Soon'))}</div></section>`;
+function caesar(t,k,dec){const s=dec?26-k:k;return t.replace(/[a-z]/gi,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+s)%26+b)})}
+function csRun(){const el=$('#csOut');if(!el)return;S.cs=$('#cs').value;S.csk=+$('#csk').value;S.csm=($('#csm-d')&&$('#csm-d').checked)?'d':'e';el.textContent=caesar(S.cs,S.csk,S.csm==='d')}
+async function hsRun(){const el=$('#hsOut');if(!el)return;S.hs=$('#hs').value;
+ try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(S.hs));el.textContent=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){el.textContent=L('المتصفح لا يدعم هذه الأداة.','Your browser does not support this tool.')}}
+function afterLabs(){csRun();hsRun()}
+
+/* ---------- organisations ---------- */
+const DEPTS=[[B('تقنية المعلومات','IT'),82],[B('الموارد البشرية','HR'),74],[B('المالية','Finance'),69],[B('الشؤون القانونية','Legal'),66],[B('خدمة المتعاملين','Customer service'),52]];
+const PHISH=[[B('الجولة 1','Round 1'),31],[B('الجولة 2','Round 2'),22],[B('الجولة 3','Round 3'),14],[B('الجولة 4','Round 4'),9]];
+V.orgs=()=>{const names=Object.fromEntries(TOPICS.map(t=>[t[0],t[1]]));
+ return `
+<div class="pg-h"><span class="tag">// HISN.ORG</span><h1>${L('حصن للمؤسسات','Hisn for organisations')}</h1><p>${L('لوحة تقيس جاهزية موظفيك، وتجري محاكاة تصيّد، وتتوقع الدورات التي ستحتاجها إداراتك. المنصة مجانية للأفراد، والمؤسسات تستفيد من أدوات المتابعة.','A dashboard that measures staff readiness, runs phishing drills and forecasts the courses your departments will need. Free for individuals; organisations gain tracking tools.')}</p></div>
+<p class="note">${L('كل الأرقام في هذه الصفحة أمثلة توضيحية لشكل اللوحة.','All figures on this page are illustrative samples of the dashboard.')}</p>
+<div class="kpis"><div class="kpi"><b>1,540</b><span>${L('موظف مسجّل','registered staff')}</span></div><div class="kpi"><b>73%</b><span>${L('أتمّوا المسار','completed the track')}</span></div><div class="kpi"><b>71</b><span>${L('مؤشر جاهزية الجهة','organisation readiness index')}</span></div><div class="kpi"><b>31% ← 9%</b><span>${L('النقر على رسائل التصيّد','phishing click rate')}</span></div></div>
+<div class="two">
+ <section class="card"><h2>${L('الجاهزية حسب الإدارة','Readiness by department')}</h2>${DEPTS.map(d=>`<div class="rowbar"><span>${T(d[0])}</span><div class="meter ${d[1]<60?'risk':d[1]<70?'warn':''}"><i style="width:${d[1]}%"></i></div><b class="mono">${d[1]}</b></div>`).join('')}<p class="sub">${pill('bad',L('أقل من 60','Under 60'))} ${L('خدمة المتعاملين تحتاج دفعة إضافية.','Customer service needs an extra push.')}</p></section>
+ <section class="card"><h2>${L('محاكاة التصيّد: نسبة من نقروا','Phishing drill: share who clicked')}</h2>${PHISH.map(d=>`<div class="rowbar"><span>${T(d[0])}</span><div class="meter risk"><i style="width:${d[1]*2}%"></i></div><b class="mono">${d[1]}%</b></div>`).join('')}<p class="sub">${L('تنخفض النسبة مع كل جولة تدريب.','The rate falls with each training round.')}</p></section></div>
+<section class="card"><h2>${L('الدورات المتوقع طلبها','Courses expected to be in demand')}</h2><p class="sub">${L('من الاستبيانات المجهولة. لا تُعرض مجموعة أقل من 20 مستجيباً.','From anonymous surveys. No group under 20 respondents is shown.')}</p><div class="row" style="justify-content:flex-start;gap:10px">${['ai','phish','kids'].map(k=>`<span class="pill good">${T(names[k])}</span>`).join('')}</div><div><button class="btn ghost" data-go="insights">${L('افتح مؤشر الاحتياج','Open needs insights')}</button></div></section>
+<section class="card"><h2>${L('اطلب تجربة لمؤسستك','Request a pilot for your organisation')}</h2>
+ ${S.orgSent?`<p>${pill('good',L('تم','Done'))} ${L('في النسخة التجريبية لا يُرسل الطلب. عند الإطلاق سنتواصل معكم.','In the pilot the request is not sent. At launch we will contact you.')}</p>`:`
+ <div class="two"><label class="f" for="og-n">${L('اسم المؤسسة','Organisation name')}<input class="in" id="og-n" autocomplete="off"></label>
+ <label class="f" for="og-s">${L('القطاع','Sector')}<select class="in" id="og-s"><option>${u('sGov')}</option><option>${u('sPriv')}</option><option>${u('sEdu')}</option></select></label>
+ <label class="f" for="og-z">${L('عدد الموظفين','Staff size')}<select class="in" id="og-z"><option>&lt; 100</option><option>100 - 500</option><option>500 - 2000</option><option>2000+</option></select></label></div>
+ <div><button class="btn" data-act="og-send">${L('أرسل الطلب','Send request')}</button></div>`}</section>`};
+
+/* ---------- trainer studio ---------- */
+function trChecks(){const t=S.tr,w=t.body.trim().split(/\s+/).filter(Boolean).length;return [
+ [L('عنوان واضح (8 أحرف فأكثر)','A clear title (8+ characters)'),t.title.trim().length>=8],
+ [L('شرح لا يقل عن 40 كلمة','Explanation of at least 40 words'),w>=40],
+ [L('سؤال اختبار','A quiz question'),t.q.trim().length>=10],
+ [L('ثلاثة خيارات غير فارغة','Three non-empty options'),t.o.every(x=>x.trim())],
+ [L('شرح للإجابة الصحيحة','An explanation of the answer'),t.w.trim().length>=10]]}
+function trPrev(){const t=S.tr,ch=trChecks(),n=ch.filter(c=>c[1]).length;
+ return `<div class="prev"><span class="tag">${L('معاينة كما يراها المتدرب','Preview as the learner sees it')}</span><h2>${esc(t.title)||'…'}</h2><p style="white-space:pre-wrap">${esc(t.body)||'…'}</p>
+ <h3>${esc(t.q)||'…'}</h3>${t.o.map((o,j)=>`<div class="opt ${j===t.a?'ok':''}">${esc(o)||'…'}</div>`).join('')}<p class="sub">${esc(t.w)}</p></div>
+ <div class="card"><div class="row"><h3>${L('جودة الدرس','Lesson quality')}</h3><b class="mono">${n}/5</b></div><div class="meter ${n<3?'risk':n<5?'warn':''}"><i style="width:${n/5*100}%"></i></div>
+ <ul class="plain">${ch.map(c=>`<li>${c[1]?CHECK:'<span style="width:16px;display:inline-block;color:var(--danger)">–</span>'}<span>${c[0]}</span></li>`).join('')}</ul></div>`}
+V.trainers=()=>{const t=S.tr;return `
+<div class="pg-h"><span class="tag">// TRAINER.STUDIO</span><h1>${L('استوديو المدرب','Trainer studio')}</h1><p>${L('اكتب درساً واختباراً، وشاهد كيف يظهر للمتدرب وما مستوى جودته. هذا نموذج للأداة التي ستُبنى لمدربي المنصة.','Write a lesson and a quiz, and see how learners will see it and how strong it is. A model of the tool that will be built for the platform’s trainers.')}</p></div>
+<div class="two"><section class="card"><label class="f" for="tr-title">${L('عنوان الدرس','Lesson title')}<input class="in" id="tr-title" value="${esc(t.title)}"></label>
+ <label class="f" for="tr-body">${L('الشرح','Explanation')}<textarea class="in" id="tr-body" rows="7" style="max-width:none">${esc(t.body)}</textarea></label>
+ <label class="f" for="tr-q">${L('سؤال الاختبار','Quiz question')}<input class="in" id="tr-q" value="${esc(t.q)}" style="max-width:none"></label>
+ <fieldset><legend>${L('الخيارات (اختر الصحيح)','Options (pick the correct one)')}</legend>${t.o.map((o,j)=>`<div class="sw"><input type="radio" name="tra" id="tra-${j}" value="${j}" ${t.a===j?'checked':''} aria-label="${L('الصحيح','Correct')} ${j+1}"><input class="in" id="tr-o${j}" value="${esc(o)}" style="max-width:none" aria-label="${L('خيار','Option')} ${j+1}"></div>`).join('')}</fieldset>
+ <label class="f" for="tr-w">${L('شرح الإجابة','Answer explanation')}<input class="in" id="tr-w" value="${esc(t.w)}" style="max-width:none"></label>
+ <p class="sub">${L('لا يُحفظ شيء في النسخة التجريبية.','Nothing is saved in the pilot.')}</p></section>
+ <div id="trPrev" style="display:flex;flex-direction:column;gap:14px">${trPrev()}</div></div>`};
+
+/* ---------- verify ---------- */
+function vfCheck(raw){const c=(raw||'').trim().toUpperCase();if(!c)return null;
+ if(!/^HSN-[SEP]-\d{8}-[A-Z0-9]{5}$/.test(c))return {st:'bad',c};
+ const it=S.issued.find(x=>x.code===c);if(it)return {st:'ok',c,track:it.track,date:it.date};
+ if(c==='HSN-E-20261201-DEMO1')return {st:'ok',c,track:'e',date:new Date(2026,11,1),demo:true};
+ return {st:'none',c}}
+V.verify=()=>{const r=S.vfRes;let out='';
+ if(r){out=r.st==='ok'?`<div class="res ok"><div class="row"><h2>${L('الشهادة صحيحة','Certificate is valid')}</h2>${pill('good',L('موثّقة','Verified'))}</div><p>${L('المسار','Track')}: <b>${T(TRACKS[r.track].name)}</b></p><p>${L('تاريخ الإصدار','Issued')}: <b>${fmtDate(r.date)}</b></p><p class="mono">${r.c}</p>${r.demo?`<p class="sub">${L('هذا رقم تجريبي للعرض.','This is a demo number.')}</p>`:''}</div>`
+  :r.st==='none'?`<div class="res no"><h2>${L('الرقم غير موجود في السجل','Number not found in the registry')}</h2><p class="sub">${L('الصيغة صحيحة لكن الرقم غير مسجّل. تأكد من كتابته كما هو على الشهادة.','The format is right but the number is not registered. Check it matches the certificate.')}</p></div>`
+  :`<div class="res no"><h2>${L('صيغة الرقم غير صحيحة','Invalid number format')}</h2><p class="sub">${L('الصيغة المتوقعة: HSN-E-20261201-ABCDE','Expected format: HSN-E-20261201-ABCDE')}</p></div>`}
+ return `
+<div class="pg-h"><span class="tag">// VERIFY</span><h1>${L('التحقق من شهادة','Verify a certificate')}</h1><p>${L('أدخل الرقم المطبوع على الشهادة للتأكد من صحتها. تُستخدم هذه الصفحة من جهات التوظيف والتدريب.','Enter the number printed on the certificate to confirm it. Employers and training bodies use this page.')}</p></div>
+<section class="card"><label class="f" for="vf-in">${L('رقم الشهادة','Certificate number')}<div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><input class="in m" id="vf-in" autocomplete="off" spellcheck="false" placeholder="HSN-E-20261201-ABCDE" value="${esc(S.vf)}"><button class="btn" data-act="vf-go">${L('تحقق','Verify')}</button></div></label>
+ <p class="sub">${L('جرّب الرقم التجريبي:','Try the demo number:')} <button class="chip mono" data-vf="HSN-E-20261201-DEMO1">HSN-E-20261201-DEMO1</button></p>${out}
+ <p class="sub">${L('في النسخة التجريبية يتحقق من الشهادات التي أصدرتَها في هذه الجلسة. عند الإطلاق يتصل بسجل مركزي.','In the pilot this checks certificates you issued in this session. At launch it queries a central registry.')}</p></section>`};
+
+/* ---------- privacy additions ---------- */
+
+/* ---------- render + routing ---------- */
 function render(){
- const school=S.track==='s'&&['track','lesson','game','survey','cert'].includes(S.view);
- document.documentElement.classList.toggle('th-school',school);
  document.documentElement.lang=S.lang;document.documentElement.dir=dir();
- $('#app').innerHTML=`<div class="fx" dir="${dir()}">${topbar()}<main class="wrap">${V[S.view]()}</main>
-  <footer class="wrap sub" style="padding-block:0 24px;font-size:.8125rem">${u('footer')}</footer></div>`;
+ const home=S.view==='home';
+ $('#app').innerHTML=`<div dir="${dir()}">${navbar()}<main class="${home?'':'wrap'}" ${home?'':'style="padding-top:26px"'}>${V[S.view]()}</main>${footer()}</div>`;
+ if(S.view==='labs')afterLabs();
 }
-function go(v){S.view=v;render();window.scrollTo(0,0)}
+function go(v){S.view=v;try{if(TOP.includes(v)&&location.hash!=='#'+v)location.hash=v}catch(e){}render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TOP.includes(h)&&S.view!==h){S.view=h;render();window.scrollTo(0,0)}});
+try{const h=location.hash.slice(1);if(TOP.includes(h))S.view=h}catch(e){}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.go){if(d.go==='lab')S.flags.lab=true;return go(d.go)}
+ if(d.go){if(d.go==='labs')S.flags.lab=S.flags.lab||false;return go(d.go)}
  if(d.track){S.track=d.track;return go('track')}
  if(d.lesson!==undefined){S.cur=+d.lesson;S.ls={phase:'read',qi:0,picked:null,correct:0};return go('lesson')}
  if(d.qa!==undefined){const l=LESSONS[S.track][S.cur],p=S.ls,q=l.qs[p.qi],j=+d.qa;if(p.picked!==null)return;p.picked=j;if(j===q.a){p.correct++;award(`q${S.track}${S.cur}${p.qi}`,10)}return render()}
  if(d.pick!==undefined){const o=SCEN[S.G.i].o[+d.pick];S.G.risk+=o[1];S.G.fb=o;if(o[1]===0)award(`m${S.track}${S.G.i}`,10);return render()}
  if(d.ex!==undefined){S.url=['http://secure-login-update.example-bank.top/verify','https://www.example.com/page','https://bit.ly/3xAbC'][+d.ex];S.flags.lab=true;return render()}
+ if(d.pl!==undefined){const p=S.pl;if(p.picked!==null)return;p.picked=+d.pl;if(+d.pl===PLACE[p.i].a)p.score++;return render()}
+ if(d.cf){S.cf=d.cf;return render()}
+ if(d.nt){S.interest[d.nt]=!S.interest[d.nt];return render()}
+ if(d.vf){S.vf=d.vf;S.vfRes=vfCheck(S.vf);return go('verify')}
  switch(d.act){
   case 'lang':S.lang=S.lang==='ar'?'en':'ar';try{localStorage.setItem('hisn-lang',S.lang)}catch(x){}return render();
   case 'fact':S.fact++;return render();
+  case 'place':S.pl={i:0,score:0,picked:null,done:false};return go('place');
+  case 'pl-next':{const p=S.pl;p.i++;p.picked=null;if(p.i>=PLACE.length){p.done=true;p.i=PLACE.length-1}return render()}
   case 'read-done':award(`r${S.track}${S.cur}`,10);S.ls.phase='quiz';window.scrollTo(0,0);return render();
   case 'q-next':{const l=LESSONS[S.track][S.cur],p=S.ls;p.qi++;p.picked=null;
     if(p.qi>=l.qs.length){p.phase='result';if(p.correct>=2){if(S.lessons[S.track][S.cur]===undefined)S.lessons[S.track][S.cur]=p.correct;award(`p${S.track}${S.cur}`,20);if(p.correct===l.qs.length)S.flags.perfect=true}}
@@ -669,8 +1040,11 @@ document.addEventListener('click',e=>{
     const d2=new Date(),ymd=d2.getFullYear()+String(d2.getMonth()+1).padStart(2,'0')+String(d2.getDate()).padStart(2,'0');
     S.cert=`HSN-${S.track.toUpperCase()}-${ymd}-${rnd(5)}`;
     const sc=Object.values(S.lessons[S.track]);const pct=Math.round(sc.reduce((a,v)=>a+v,0)/(3*3)*100);
-    S.certInfo={date:d2,pct:Math.min(100,pct)};return go('cert')}
+    S.certInfo={date:d2,pct:Math.min(100,pct)};S.issued.push({code:S.cert,track:S.track,date:d2});return go('cert')}
   case 'copy':{const c=S.cert;try{navigator.clipboard.writeText(c).then(()=>{b.textContent=u('copied')},()=>{})}catch(x){}return}
+  case 'share':{const txt=`Hisn passport · readiness ${readiness()}/100 · ${lessonsDone()} lessons · ${missionsDone()} missions · ${S.issued.map(i=>i.code).join(', ')}`;try{navigator.clipboard.writeText(txt).then(()=>{S.share=true;render()},()=>{})}catch(x){}return}
+  case 'og-send':S.orgSent=true;return render();
+  case 'vf-go':{S.vf=$('#vf-in').value;S.vfRes=vfCheck(S.vf);return render()}
  }
 });
 document.addEventListener('change',e=>{const t=e.target,s=S.sv;
@@ -678,15 +1052,23 @@ document.addEventListener('change',e=>{const t=e.target,s=S.sv;
  if(t.dataset&&t.dataset.topic){const k=t.dataset.topic;s.topics=t.checked?[...s.topics,k]:s.topics.filter(x=>x!==k);return render()}
  if(t.id==='sector'){s.sector=t.value;return render()}
  if(t.id==='consent'){s.consent=t.checked}
+ if(t.id==='consent-talent'){S.flags.talent=t.checked;return render()}
+ if(t.name==='tra'){S.tr.a=+t.value;$('#trPrev').innerHTML=trPrev()}
+ if(t.id==='csk'||t.name==='csm')csRun();
 });
 document.addEventListener('input',e=>{const t=e.target;
- if(t.id==='nm'){S.name=t.value;$('#nmOut').textContent=t.value||' '}
+ if(t.id==='nm'){S.name=t.value;$('#nmOut').textContent=t.value||'\u00a0'}
  if(t.id==='comment')S.sv.comment=t.value;
  if(t.id==='email')S.sv.email=t.value;
  if(t.id==='pw'){S.pw=t.value;S.flags.lab=true;$('#pwOut').innerHTML=pwHtml()}
+ if(t.id==='hs'){S.flags.lab=true;hsRun()}
+ if(t.id==='cs'){S.flags.lab=true;csRun()}
+ if(t.id&&t.id.startsWith('tr-')){const k=t.id.slice(3);if(k==='title')S.tr.title=t.value;else if(k==='body')S.tr.body=t.value;else if(k==='q')S.tr.q=t.value;else if(k==='w')S.tr.w=t.value;else if(/^o\d$/.test(k))S.tr.o[+k[1]]=t.value;$('#trPrev').innerHTML=trPrev()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='pz'){e.preventDefault();pzCheck()}if(e.target.id==='url'){e.preventDefault();document.querySelector('[data-act="url-go"]').click()}}});
-
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){
+ if(e.target.id==='pz'){e.preventDefault();pzCheck()}
+ if(e.target.id==='url'){e.preventDefault();document.querySelector('[data-act="url-go"]').click()}
+ if(e.target.id==='vf-in'){e.preventDefault();document.querySelector('[data-act="vf-go"]').click()}}});
 function pzCheck(){const g=S.G,v=($('#pz').value||'').trim().toLowerCase();
  const ans=[B64.a,CAE.a,'185.22.9.4','3'][g.stage];
  if(v===ans){award(`m${S.track}${g.stage}`,10);g.frags.push(['sentinel','firewall','ip185','line3'][g.stage]);g.stage++;g.err=false;if(g.stage>=4){g.end=true;finishMission()}}else{g.err=true}
