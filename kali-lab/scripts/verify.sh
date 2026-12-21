@@ -107,7 +107,8 @@ if [ "$LEVEL" = 2 ]; then
   check "الكونسول يُخدَم (/)" sh -c "curl -fsS \"$BASE/\" | grep -q 'متحكّم المختبر'"
 
   # رمز المدرّب من tokens.json (بلا jq)
-  ITOK=$(grep -oE '"[^"]+"[[:space:]]*:[[:space:]]*"instructor"' servers/controller/tokens.json 2>/dev/null | head -1 | sed -E 's/^"([^"]+)".*/\1/')
+  # ملاحظة: hed() دالة معرّفة أدناه تظلّل الأمر head، لذا نستخدم grep -m1 لأول تطابق
+  ITOK=$(grep -m1 -oE '"[^"]+"[[:space:]]*:[[:space:]]*"instructor"' servers/controller/tokens.json 2>/dev/null | sed -E 's/^"([^"]+)".*/\1/')
   if [ -z "$ITOK" ]; then warn "لم يُعثر على رمز instructor في tokens.json" "تخطّي فحوص الـ API المصادَق عليها"; else
     AUTH="-H X-Lab-Token:$ITOK"
     check "المصادقة: رفض بلا رمز (401)" sh -c "[ \$(curl -s -o /dev/null -w '%{http_code}' \"$BASE/api/state\") = 401 ]"
@@ -117,7 +118,7 @@ if [ "$LEVEL" = 2 ]; then
       grep -q '"inventory"' /tmp/lab-state.json 2>/dev/null && { st_ok=1; break; }
       sleep 2
     done
-    [ "$st_ok" = 1 ] && pass "الجرد الحيّ (/api/state)" || fail "الجرد الحيّ (/api/state)" "HTTP=$st_code رمز=[${ITOK}]"
+    [ "$st_ok" = 1 ] && pass "الجرد الحيّ (/api/state)" || fail "الجرد الحيّ (/api/state)" "HTTP=$st_code"
     # 7) اختبار تنفيذ فعلي: نقل IP لـ web ثم إرجاعه
     if [ "$EXECMODE" = 1 ]; then
       TMP=10.20.10.210
