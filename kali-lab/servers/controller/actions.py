@@ -169,8 +169,16 @@ def build_commands(level, atype, args, inv):
 
     if atype == "run_script":
         name = v_name(args.get("name"))
+        path = f"{SCRIPT_DIR}/{name}"
+        # اختر المفسّر حسب الامتداد (لا نفترض bash دائماً): .py→python3، .sh→bash، غير ذلك→تنفيذ مباشر بالـ shebang
+        if name.endswith(".py"):
+            argv = ["python3", path]
+        elif name.endswith(".sh"):
+            argv = ["bash", path]
+        else:
+            argv = [path]
         return {"ctr": NODES[level]["kali"]["ctr"],
-                "cmds": [["bash", f"{SCRIPT_DIR}/{name}"]],
+                "cmds": [argv],
                 "label": f"تشغيل سكربت هجوم: {name}"}
 
     raise ValidationError(f"نوع إجراء غير معروف: {atype!r}")
