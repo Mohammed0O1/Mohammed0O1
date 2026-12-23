@@ -1,5 +1,11 @@
 # خارطة تصميم المختبر (المخطّط المعماري)
 
+> مخطّطات مصمّمة (صور) في `docs/diagrams/`: `level2-topology.png` · `level1-topology.png`
+> · `action-flow.png` · `roles.png`. المولّد: `docs/diagrams/diagrams.html` (افتحه في متصفّح
+> أو صوّره بـ Chromium لإعادة التوليد).
+
+![طوبولوجيا المستوى ٢](diagrams/level2-topology.png)
+
 ## نظرة عامة
 مختبر أحمر/أزرق قائم على Docker، معزول عن الإنترنت، يُدار عبر **متحكّم** (controller)
 يوزّع الصلاحيات على خمسة أدوار عبر رموز (tokens)، ويخدم **لوحة حيّة** للطلاب و**كونسولاً**

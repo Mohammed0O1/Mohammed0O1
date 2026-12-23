@@ -1,0 +1,144 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DejaVu Sans', sans-serif; background: #fff; }
+  .diagram { background: #fff; padding: 34px 38px; width: 1180px; }
+  .title { font-size: 30px; font-weight: bold; color: #1e3a8a; margin-bottom: 6px; }
+  .sub { font-size: 18px; color: #64748b; margin-bottom: 26px; }
+  .row { display: flex; gap: 18px; justify-content: center; align-items: stretch; }
+  .zone { flex: 1; border-radius: 16px; padding: 16px; border: 2px solid; }
+  .zone h3 { font-size: 20px; margin-bottom: 4px; }
+  .zone .net { font-size: 15px; font-family: 'DejaVu Sans Mono', monospace; margin-bottom: 12px; opacity: .85; }
+  .z-attack { background: #fef2f2; border-color: #ef4444; } .z-attack h3 { color: #b91c1c; }
+  .z-dmz    { background: #fffbeb; border-color: #f59e0b; } .z-dmz h3    { color: #b45309; }
+  .z-int    { background: #eff6ff; border-color: #3b82f6; } .z-int h3    { color: #1d4ed8; }
+  .z-mgmt   { background: #f1f5f9; border-color: #64748b; } .z-mgmt h3   { color: #334155; }
+  .node { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .node:last-child { margin-bottom: 0; }
+  .node .n { font-weight: bold; font-size: 17px; color: #0f172a; }
+  .node .ip { font-family: 'DejaVu Sans Mono', monospace; font-size: 14px; color: #475569; }
+  .node .r { font-size: 14px; color: #64748b; }
+  .fw { margin: 20px auto 0; background: #0f766e; color: #fff; border-radius: 14px; padding: 16px 22px; text-align: center; width: 72%; }
+  .fw .t { font-size: 21px; font-weight: bold; } .fw .d { font-size: 15px; opacity: .9; margin-top: 4px; }
+  .sensor { margin: 16px auto 0; background: #7c3aed; color: #fff; border-radius: 14px; padding: 14px 22px; text-align: center; width: 60%; }
+  .sensor .t { font-size: 19px; font-weight: bold; } .sensor .d { font-size: 14px; opacity: .9; }
+  .arrow { text-align: center; color: #94a3b8; font-size: 26px; line-height: 1; margin: 8px 0; }
+  .legend { margin-top: 22px; font-size: 14px; color: #64748b; text-align: center; }
+  .chip { display: inline-block; padding: 3px 12px; border-radius: 999px; margin: 0 4px; color: #fff; font-size: 13px; }
+
+  /* flow */
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .fbox { width: 70%; border-radius: 12px; padding: 14px 18px; text-align: center; border: 2px solid; }
+  .fbox .t { font-size: 19px; font-weight: bold; } .fbox .d { font-size: 14px; opacity: .85; margin-top: 3px; }
+  .fb1 { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+  .fb2 { background: #ecfdf5; border-color: #10b981; color: #047857; }
+  .fb3 { background: #fef2f2; border-color: #ef4444; color: #b91c1c; }
+  .fb4 { background: #faf5ff; border-color: #a855f7; color: #7c2d92; }
+  .fb5 { background: #f1f5f9; border-color: #64748b; color: #334155; }
+
+  /* roles */
+  .roles { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .role { width: 350px; border-radius: 14px; padding: 16px; border: 2px solid #e2e8f0; background: #fff; }
+  .role .rh { font-size: 20px; font-weight: bold; margin-bottom: 2px; }
+  .role .team { display: inline-block; font-size: 13px; color: #fff; border-radius: 999px; padding: 2px 12px; margin-bottom: 10px; }
+  .role ul { list-style: none; } .role li { font-size: 15px; color: #334155; padding: 4px 0; border-bottom: 1px dashed #e2e8f0; }
+  .t-white { background: #64748b; } .t-red { background: #ef4444; } .t-blue { background: #3b82f6; }
+  .rc-white { border-color: #94a3b8; } .rc-red { border-color: #fca5a5; } .rc-blue { border-color: #93c5fd; }
+</style></head>
+<body>
+
+<!-- ======= المستوى 2 ======= -->
+<div class="diagram" id="d_l2">
+  <div class="title">المستوى ٢ — الطوبولوجيا المجزّأة (DMZ + داخلية + جدار + استشعار)</div>
+  <div class="sub">ثلاث شبكات معزولة عن الإنترنت، يربطها جدار ناري يفرض الحجب افتراضياً، ومستشعر Suricata يراقب</div>
+  <div class="row">
+    <div class="zone z-attack">
+      <h3>🔴 شبكة الهجوم</h3><div class="net">attack-net · 10.20.0.0/24</div>
+      <div class="node"><div class="n">l2-kali</div><div class="ip">10.20.0.10</div><div class="r">المهاجم (الفريق الأحمر)</div></div>
+    </div>
+    <div class="zone z-dmz">
+      <h3>🟠 المنطقة منزوعة السلاح</h3><div class="net">dmz-net · 10.20.10.0/24</div>
+      <div class="node"><div class="n">l2-web</div><div class="ip">10.20.10.20</div><div class="r">موقع ويب ضعيف (حقن أوامر)</div></div>
+    </div>
+    <div class="zone z-int">
+      <h3>🔵 الشبكة الداخلية</h3><div class="net">int-net · 10.20.20.0/24</div>
+      <div class="node"><div class="n">l2-db</div><div class="ip">10.20.20.30</div><div class="r">قاعدة بيانات (بيانات حسّاسة)</div></div>
+      <div class="node"><div class="n">l2-files</div><div class="ip">10.20.20.40</div><div class="r">مشاركة ملفات SMB</div></div>
+    </div>
+  </div>
+  <div class="arrow">↓ &nbsp;&nbsp;&nbsp; ↓ &nbsp;&nbsp;&nbsp; ↓</div>
+  <div class="fw"><div class="t">🧱 l2-firewall — الجدار الناري</div><div class="d">iptables: FORWARD DROP افتراضياً · ip_forward=1 · يوجّه ويحجب بين الشبكات · عنوان .254 على كل شبكة</div></div>
+  <div class="arrow">↓</div>
+  <div class="sensor"><div class="t">🛡️ l2-sensor — Suricata (IDS)</div><div class="d">يراقب المرور ويكتب التنبيهات إلى eve.json</div></div>
+  <div class="arrow">↓ شبكة الإدارة mgmt-net (الطلاب لا يصلونها مباشرة)</div>
+  <div class="row">
+    <div class="zone z-mgmt"><h3>⚙️ l2-controller</h3><div class="net">المتحكّم · المنفذ 8080</div>
+      <div class="node"><div class="n">الكونسول / واللوحة الحيّة</div><div class="r">docker.sock + eve.json + tokens.json — المدخل الوحيد للطلاب</div></div></div>
+    <div class="zone z-mgmt"><h3>🖥️ l2-blue-console</h3><div class="net">طرفية الفريق الأزرق</div>
+      <div class="node"><div class="n">أدوات الدفاع</div><div class="r">مراقبة وتحليل</div></div></div>
+  </div>
+  <div class="legend">
+    <span class="chip" style="background:#ef4444">هجوم</span>
+    <span class="chip" style="background:#f59e0b">DMZ</span>
+    <span class="chip" style="background:#3b82f6">داخلية</span>
+    <span class="chip" style="background:#0f766e">جدار</span>
+    <span class="chip" style="background:#7c3aed">استشعار</span>
+    <span class="chip" style="background:#64748b">إدارة</span>
+  </div>
+</div>
+
+<!-- ======= المستوى 1 ======= -->
+<div class="diagram" id="d_l1">
+  <div class="title">المستوى ١ — شبكة مسطّحة (مبتدئ)</div>
+  <div class="sub">شبكة واحدة معزولة 10.10.10.0/24 — المهاجم مقابل خادم محمي وثلاثة أهداف ضعيفة</div>
+  <div class="row">
+    <div class="zone z-attack" style="flex:0 0 260px"><h3>🔴 المهاجم</h3><div class="net">10.10.10.0/24</div>
+      <div class="node"><div class="n">l1-kali</div><div class="ip">10.10.10.10</div><div class="r">Kali — أدوات الهجوم</div></div></div>
+    <div class="zone z-int" style="flex:0 0 260px"><h3>🔵 المدافع</h3><div class="net">خادم محمي</div>
+      <div class="node"><div class="n">l1-blue-server</div><div class="ip">10.10.10.30</div><div class="r">مراقبة وحماية</div></div></div>
+    <div class="zone z-dmz"><h3>🟠 الأهداف الضعيفة</h3><div class="net">تدريب الاستغلال</div>
+      <div class="node"><div class="n">l1-dvwa</div><div class="ip">10.10.10.21</div></div>
+      <div class="node"><div class="n">l1-juiceshop</div><div class="ip">10.10.10.22</div></div>
+      <div class="node"><div class="n">l1-metasploitable</div><div class="ip">10.10.10.23</div></div></div>
+  </div>
+  <div class="legend">SSH للإدارة: kali على المنفذ 2222 · blue-server على 2223</div>
+</div>
+
+<!-- ======= تدفق الفعل ======= -->
+<div class="diagram" id="d_flow">
+  <div class="title">تدفّق الفعل — كيف يُنفَّذ أمر طالب بأمان</div>
+  <div class="sub">الطالب لا يملك Docker؛ كل فعل يمرّ عبر المتحكّم الذي يتحقّق من الدور قبل التنفيذ</div>
+  <div class="flow">
+    <div class="fbox fb1"><div class="t">① الطالب (متصفّح) → /live</div><div class="d">يلصق رمز دوره، يضغط فعلاً (حجب / نقل IP / تشغيل سكربت)</div></div>
+    <div class="arrow">↓ POST /api/action (X-Lab-Token)</div>
+    <div class="fbox fb2"><div class="t">② المتحكّم l2-controller (app.py)</div><div class="d">يتحقّق من الرمز والدور مقابل allowlist في actions.py</div></div>
+    <div class="arrow">↓ docker exec (وسائط argv فقط — لا shell، لا حقن)</div>
+    <div class="fbox fb3"><div class="t">③ الحاوية الهدف</div><div class="d">تغيير IP/MAC · قاعدة جدار · تشغيل سكربت — داخل نطاق المختبر فقط</div></div>
+    <div class="arrow">↓ يترك أثراً في المرور</div>
+    <div class="fbox fb4"><div class="t">④ Suricata يرصد → eve.json</div><div class="d">يحوّل الأثر إلى تنبيه</div></div>
+    <div class="arrow">↓ GET /api/state</div>
+    <div class="fbox fb5"><div class="t">⑤ اللوحة تعرض التنبيه والتغيير</div><div class="d">الأزرق يرى، يقيس MTTD/MTTR، يحتوي</div></div>
+  </div>
+</div>
+
+<!-- ======= الأدوار ======= -->
+<div class="diagram" id="d_roles">
+  <div class="title">الأدوار الخمسة وصلاحياتها</div>
+  <div class="sub">كل دور له رمز (token) يفتح أدواته فقط — مبدأ أقل صلاحية</div>
+  <div class="roles">
+    <div class="role rc-white"><div class="rh">👤 المدرّب</div><span class="team t-white">أبيض</span>
+      <ul><li>تحكّم كامل بكل الأفعال</li><li>إعادة ضبط المختبر</li><li>اعتماد/رفض طلبات التصعيد</li><li>ضبط الصعوبة والتدخّل</li></ul></div>
+    <div class="role rc-red"><div class="rh">⚔️ قائد الأحمر</div><span class="team t-red">أحمر</span>
+      <ul><li>تشغيل سكربتات الهجوم</li><li>تزييف الهوية (spoof)</li><li>طلب التصعيد</li><li>قيادة فريق الهجوم</li></ul></div>
+    <div class="role rc-red"><div class="rh">🗡️ المهاجم</div><span class="team t-red">أحمر</span>
+      <ul><li>تشغيل سكربتات الهجوم</li><li>المسح والاستطلاع</li><li>تنفيذ تعليمات القائد</li></ul></div>
+    <div class="role rc-blue"><div class="rh">🛡️ قائد الأزرق</div><span class="team t-blue">أزرق</span>
+      <ul><li>حجب المسارات (fw_block)</li><li>حجب المصدر (تصعيد)</li><li>نقل IP وتغيير MAC</li><li>قيادة فريق الدفاع</li></ul></div>
+    <div class="role rc-blue"><div class="rh">👁️ المدافع</div><span class="team t-blue">أزرق</span>
+      <ul><li>المراقبة والتحليل</li><li>الحجب الأساسي</li><li>متابعة التنبيهات</li></ul></div>
+  </div>
+</div>
+
+</body></html>
