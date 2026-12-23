@@ -16,6 +16,7 @@ make reset LEVEL=1       # تنظيف بين الجلسات
 ```
 **دليل التنصيب والتشغيل الكامل للجهاز الأول (خطوة بخطوة):** [docs/INSTALL.md](docs/INSTALL.md)
 **تشغيله على VMware (تجربة حقيقية + لقطات):** [docs/VMWARE.md](docs/VMWARE.md)
+**التدريب الافتراضي عن بُعد (وصول من أي شبكة عبر نفق آمن):** [docs/REMOTE.md](docs/REMOTE.md) — `make tunnel`
 
 المتطلبات: Docker + Compose. المستوى 1: 8GB RAM، المستوى 2: 16GB. الأهداف معزولة عن الإنترنت (`internal`).
 المتحكّم الحقيقي: [docs/controller.md](docs/controller.md) — الكونسول على `:8080/` واللوحة الحيّة على `:8080/live`.
